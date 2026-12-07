@@ -29,9 +29,9 @@
 | 章节 | 标题 | 状态 |
 |------|------|------|
 | 第一章 | 热量传递的基本方式及传热过程 | 🚧 作业已转录 |
-| 第二章 | 导热的理论基础及稳态导热计算 | 🚧 |
-| 第三章 | 非稳态导热的计算 | 🚧 |
-| 第四章 | 导热问题的数值解法 | 🚧 |
+| 第二章 | 导热的理论基础及稳态导热计算 | 🚧 笔记和作业已转录 |
+| 第三章 | 非稳态导热的计算 | 🚧 笔记和作业已转录 |
+| 第四章 | 导热问题的数值解法 | 🚧 笔记和作业已转录 |
 | 第五章 | 对流传热的理论基础 | 🚧 |
 | 第六章 | 单相对流传热的实验关联式 | 🚧 |
 | 第七章 | 相变对流传热的计算 | 🚧 |
@@ -151,7 +151,585 @@
     傅里叶定律、导热微分方程、一维稳态导热、肋片。2.2.5、2.4.3、2.6 等前人整理为不考。
 
 !!! warning "施工中"
-    本章笔记正在整理中，敬请期待。
+    正文讲解还没写，目前先转录了笔记扫描件里的理论要点、推导、作业和考研真题，原样转录，题号和出处沿用笔记；标“补算”“核对”的是转录时补充的内容。
+
+### 傅里叶定律与导热微分方程
+
+!!! definition "傅里叶定律"
+
+    $$
+    \boldsymbol{q}=\frac{\Phi}{A}=-\lambda\,\mathrm{grad}\,t=-\lambda\frac{\partial t}{\partial n}\boldsymbol{n}\ \ (\mathrm{W/m^2}),\qquad
+    \Phi=-\lambda A\,\mathrm{grad}\,t=-\lambda A\frac{\partial t}{\partial n}\boldsymbol{n}\ \ (\mathrm{W})
+    $$
+
+    - 负号表示热量传递指向温度降低的方向；$\boldsymbol{n}$ 是通过该点的等温线上法向单位矢量，指向温度升高的方向。
+    - 热流方向总是与等温线（面）垂直。
+    - 导热系数 $\lambda=\dfrac{|\boldsymbol{q}|}{\left|\dfrac{\partial t}{\partial n}\boldsymbol{n}\right|}$，单位 $\mathrm{W/(m\cdot K)}$。
+    - 热流密度矢量 $\boldsymbol{q}=q_x\boldsymbol{i}+q_y\boldsymbol{j}+q_z\boldsymbol{k}=-\lambda\nabla t=-\lambda\left(\dfrac{\partial t}{\partial x}\boldsymbol{i}+\dfrac{\partial t}{\partial y}\boldsymbol{j}+\dfrac{\partial t}{\partial z}\boldsymbol{k}\right)$，$\nabla t$ 即空间温度梯度。
+
+!!! key-point "导热微分方程（直角坐标，常考推导）"
+    利用能量守恒定律并借助傅里叶定律，对各向同性的导热物体：
+
+    $$
+    \rho c\frac{\partial t}{\partial\tau}=\frac{\partial}{\partial x}\left(\lambda\frac{\partial t}{\partial x}\right)+\frac{\partial}{\partial y}\left(\lambda\frac{\partial t}{\partial y}\right)+\frac{\partial}{\partial z}\left(\lambda\frac{\partial t}{\partial z}\right)+\dot{\Phi}
+    $$
+
+    ① 微元体热力学能的增量；② 导入微元体的净热流量（“导进”与“导出”之差）；③ 内热源的生成热（$\dot\Phi$ 单位 $\mathrm{W/m^3}$，产热为正，消耗为负）。
+
+    - $\lambda=\text{const}$：$\rho c\dfrac{\partial t}{\partial\tau}=\lambda\left(\dfrac{\partial^2 t}{\partial x^2}+\dfrac{\partial^2 t}{\partial y^2}+\dfrac{\partial^2 t}{\partial z^2}\right)+\dot\Phi$，即 $\dfrac{\partial t}{\partial\tau}=a\nabla^2 t+\dfrac{\dot\Phi}{\rho c}$。
+    - 常物性、稳态（$\partial t/\partial\tau=0$）、无内热源，得拉普拉斯方程：$\dfrac{\partial^2 t}{\partial x^2}+\dfrac{\partial^2 t}{\partial y^2}+\dfrac{\partial^2 t}{\partial z^2}=0$。
+
+!!! note "推导：直角坐标下的微元体能量守恒"
+    取微元体 $\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$，x 方向导入、导出的热流量：
+
+    $$
+    \Phi_x=-\lambda\frac{\partial t}{\partial x}\mathrm{d}y\,\mathrm{d}z,\qquad
+    \Phi_{x+\mathrm{d}x}=\Phi_x+\frac{\partial\Phi_x}{\partial x}\mathrm{d}x=\Phi_x+\frac{\partial}{\partial x}\left[-\lambda\frac{\partial t}{\partial x}\mathrm{d}y\,\mathrm{d}z\right]\mathrm{d}x
+    $$
+
+    所以
+
+    $$
+    \Phi_x-\Phi_{x+\mathrm{d}x}=\frac{\partial}{\partial x}\left(\lambda\frac{\partial t}{\partial x}\right)\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z
+    $$
+
+    对 $y$、$z$ 方向同理。能量守恒（热力学能增量 = 内热源产热 + 各方向净导入热量）：
+
+    $$
+    \rho c\frac{\partial t}{\partial\tau}\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z=\dot\Phi\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z+\sum_{x,y,z}\left(\Phi_i-\Phi_{i+\mathrm{d}i}\right)
+    $$
+
+    两边除以微元体积即得导热微分方程。
+
+!!! definition "热扩散率"
+
+    $$
+    a=\frac{\lambda}{\rho c}\quad(\text{热扩散率，也叫导温系数})
+    $$
+
+    - $\lambda$ 越大，在相同温度梯度下可以传导更多的热量。
+    - $\rho c$ 是单位体积的物体温度升高 1℃ 所需的热量。$\rho c$ 越小，温度升高 1℃ 所吸收的热量越少，剩下更多的热量继续向物体内部传递，使物体内各点的温度更快随界面温度的升高而升高。
+    - 所以 $a$ 越大，表示内部各点温度趋于一致的能力越大；$a$ 越大，表示物体中温度变化传播得越迅速。**$a$ 是材料传播温度变化能力大小的指标。**
+
+!!! note "圆柱坐标与球坐标的导热微分方程（推导思路同上）"
+    圆柱坐标 $(r,\varphi,z)$：
+
+    $$
+    \rho c\frac{\partial t}{\partial\tau}=\frac{1}{r}\frac{\partial}{\partial r}\left(\lambda r\frac{\partial t}{\partial r}\right)+\frac{1}{r^2}\frac{\partial}{\partial\varphi}\left(\lambda\frac{\partial t}{\partial\varphi}\right)+\frac{\partial}{\partial z}\left(\lambda\frac{\partial t}{\partial z}\right)+\dot\Phi
+    $$
+
+    推导中三个方向的热流量为：$\Phi_r=-\lambda\dfrac{\partial t}{\partial r}\,r\,\mathrm{d}\varphi\,\mathrm{d}z$，$\Phi_\varphi=-\lambda\dfrac{1}{r}\dfrac{\partial t}{\partial\varphi}\mathrm{d}r\,\mathrm{d}z$，$\Phi_z=-\lambda\dfrac{\partial t}{\partial z}\,r\,\mathrm{d}r\,\mathrm{d}\varphi$，微元体积 $r\,\mathrm{d}r\,\mathrm{d}\varphi\,\mathrm{d}z$。
+
+    球坐标 $(r,\theta,\varphi)$：
+
+    $$
+    \rho c\frac{\partial t}{\partial\tau}=\frac{1}{r^2}\frac{\partial}{\partial r}\left(\lambda r^2\frac{\partial t}{\partial r}\right)+\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\lambda\sin\theta\frac{\partial t}{\partial\theta}\right)+\frac{1}{r^2\sin^2\theta}\frac{\partial}{\partial\varphi}\left(\lambda\frac{\partial t}{\partial\varphi}\right)+\dot\Phi
+    $$
+
+!!! tip "四类边界条件"
+    - Ⅰ 类：边界温度 $t_w=\text{const}$
+    - Ⅱ 类：边界热流密度 $q_w=\text{const}$
+    - Ⅲ 类：给定与周围流体的 $h$、$t_f$：$h(t_w-t_f)=-\lambda\left(\dfrac{\partial t}{\partial n}\right)_w$
+    - Ⅳ 类（界面连续条件）：$t_1=t_2$，$\lambda_1\dfrac{\partial t_1}{\partial n}=\lambda_2\dfrac{\partial t_2}{\partial n}$
+
+### 一维稳态导热
+
+!!! key-point "单层平壁（无内热源、常物性）"
+    $\dfrac{\mathrm{d}^2 t}{\mathrm{d}x^2}=0\Rightarrow t=c_1x+c_2$。边界 $x=0,\ t=t_1$；$x=\delta,\ t=t_2$，得
+
+    $$
+    t=\frac{t_2-t_1}{\delta}x+t_1,\qquad q=-\lambda\frac{\mathrm{d}t}{\mathrm{d}x}=\frac{\lambda(t_1-t_2)}{\delta},\qquad \Phi=\frac{\Delta t}{R}
+    $$
+
+    导热热阻 $R=\dfrac{\delta}{A\lambda}$，单位面积热阻 $r=\dfrac{\delta}{\lambda}$。
+
+!!! key-point "多层平壁（层间接触良好，忽略接触热阻）"
+
+    $$
+    \Phi=\frac{t_1-t_{n+1}}{\sum_{i=1}^{n}\dfrac{\delta_i}{\lambda_iA}}\ \ (\text{总热阻，K/W}),\qquad
+    q=\frac{t_1-t_{n+1}}{\sum_{i=1}^{n}\dfrac{\delta_i}{\lambda_i}}\ \ (\text{单位面积热阻})
+    $$
+
+!!! key-point "圆筒壁（无内热源、常物性、一维）"
+    微分方程 $\dfrac{\mathrm{d}}{\mathrm{d}r}\left(r\dfrac{\mathrm{d}t}{\mathrm{d}r}\right)=0$，得 $\dfrac{\mathrm{d}t}{\mathrm{d}r}=\dfrac{c}{r}$，$t=c\ln r+k$。边界 $r=r_1,\ t=t_1$；$r=r_2,\ t=t_2$，解出 $c=\dfrac{t_2-t_1}{\ln(r_2/r_1)}$，
+
+    $$
+    q=-\lambda\frac{\mathrm{d}t}{\mathrm{d}r}=\frac{\lambda(t_1-t_2)}{r\ln(r_2/r_1)},\qquad
+    \Phi=qA=q\cdot2\pi rl=\frac{2\pi\lambda l(t_1-t_2)}{\ln(r_2/r_1)}
+    $$
+
+    导热热阻 $R=\dfrac{\ln(d_2/d_1)}{2\pi\lambda l}=\dfrac{\ln(r_2/r_1)}{2\pi\lambda l}$。
+
+    - 圆柱半径 $r$ 增大，$q$ 越来越小；但面积增大，总热流量 $\Phi=qA$ 不变。
+    - 因为 $\Phi=-\lambda A\dfrac{\mathrm{d}t}{\mathrm{d}r}=\text{const}$，半径越大、面积越大，则 $\left|\dfrac{\mathrm{d}t}{\mathrm{d}r}\right|$ 越小，即曲线的斜率在半径越大的地方越小。**这种分析曲线凹向的方法后面还会出现，要掌握。**
+    - 多层圆筒壁：$\Phi=\dfrac{2\pi l(t_1-t_4)}{\dfrac{\ln(r_2/r_1)}{\lambda_1}+\dfrac{\ln(r_3/r_2)}{\lambda_2}+\dfrac{\ln(r_4/r_3)}{\lambda_3}}$
+
+!!! key-point "球壳"
+    $\Phi=-\lambda A\dfrac{\mathrm{d}t}{\mathrm{d}r}=-\lambda\cdot4\pi r^2\dfrac{\mathrm{d}t}{\mathrm{d}r}=\text{const}$，分离变量积分：$\Phi\displaystyle\int_{r_1}^{r_2}\frac{\mathrm{d}r}{4\pi r^2}=-\lambda\int_{t_1}^{t_2}\mathrm{d}t$，
+
+    $$
+    \Phi=\frac{4\pi\lambda(t_1-t_2)}{\dfrac{1}{r_1}-\dfrac{1}{r_2}},\qquad R=\frac{\dfrac{1}{r_1}-\dfrac{1}{r_2}}{4\pi\lambda}
+    $$
+
+!!! key-point "变截面或变导热系数的一维问题"
+    直接对傅里叶定律积分：$\Phi=-A\lambda(t)\dfrac{\mathrm{d}t}{\mathrm{d}x}$，分离变量 $\Phi\displaystyle\int_{x_1}^{x_2}\frac{\mathrm{d}x}{A}=-\int_{t_1}^{t_2}\lambda(t)\,\mathrm{d}t$。两边乘以 $(t_2-t_1)/(t_2-t_1)$，把 $\lambda(t)$ 的积分平均值记为 $\bar\lambda$：
+
+    $$
+    \Phi=\frac{\bar\lambda\,(t_1-t_2)}{\displaystyle\int_{x_1}^{x_2}\frac{\mathrm{d}x}{A}}
+    $$
+
+    - 对球：$\Phi=\dfrac{\bar\lambda(t_1-t_2)}{\int_{r_1}^{r_2}\frac{\mathrm{d}r}{4\pi r^2}}=\dfrac{4\pi\bar\lambda(t_1-t_2)}{\frac{1}{r_1}-\frac{1}{r_2}}$；对柱：$\Phi=\dfrac{\bar\lambda(t_1-t_2)}{\int_{r_1}^{r_2}\frac{\mathrm{d}r}{2\pi rl}}=\dfrac{2\pi l\bar\lambda(t_1-t_2)}{\ln\frac{r_2}{r_1}}$。
+    - 对 $\lambda=\lambda_0(1+bt)$：$\bar\lambda=\lambda\left(\dfrac{t_1+t_2}{2}\right)=\lambda_0\left(1+b\dfrac{t_1+t_2}{2}\right)$，即取算术平均温度下的值。
+    - $\lambda=\lambda_0(1+bt)$ 时，平壁内温度分布的凹向：$\Phi=\text{const}=-A\lambda(t)\dfrac{\mathrm{d}t}{\mathrm{d}x}$。$b>0$ 时，$x\uparrow$、$t\downarrow$、$\lambda\downarrow$，所以 $\left|\dfrac{\mathrm{d}t}{\mathrm{d}x}\right|\uparrow$（越往后越陡）；$b<0$ 时，$x\uparrow$、$t\downarrow$、$\lambda\uparrow$，所以 $\left|\dfrac{\mathrm{d}t}{\mathrm{d}x}\right|\downarrow$。（原书图中 $b>0,=0,<0$ 分别对应曲线 ③、②、①。）
+
+!!! key-point "有内热源的一维导热"
+    **平壁**（对称面 $x=0$ 绝热，$x=\delta$ 处对流）：$\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$，边界 $x=0,\ \dfrac{\mathrm{d}t}{\mathrm{d}x}=0$；$x=\delta,\ -\lambda\dfrac{\mathrm{d}t}{\mathrm{d}x}=h(t-t_f)$（即 $\dot\Phi\delta=h(t_w-t_f)$）。
+
+    $$
+    t=\frac{\dot\Phi}{2\lambda}(\delta^2-x^2)+\frac{\dot\Phi\delta}{h}+t_f,\qquad q=-\lambda\frac{\mathrm{d}t}{\mathrm{d}x}=\dot\Phi x
+    $$
+
+    壁温 $t_w=t_f+\dfrac{\dot\Phi\delta}{h}$。与无内热源比较：① 无内热源的平壁温度成线性分布，有内热源的成抛物线分布；② 无内热源时通过任意断面的热流密度相等，有内热源时热流密度不等，$q=\dot\Phi x$ 不是常数。
+
+    **圆柱 + 内热源**：$\dfrac{1}{r}\dfrac{\mathrm{d}}{\mathrm{d}r}\left(r\dfrac{\mathrm{d}t}{\mathrm{d}r}\right)+\dfrac{\dot\Phi}{\lambda}=0$，边界 $r=0,\ \dfrac{\mathrm{d}t}{\mathrm{d}r}=0$；$r=r_1,\ t=t_1$，
+
+    $$
+    t=\frac{\dot\Phi}{4\lambda}(r_1^2-r^2)+t_1,\qquad t_{\max}=t_1+\frac{\dot\Phi r_1^2}{4\lambda}\ \ (\text{圆心})
+    $$
+
+### 肋片导热
+
+!!! note "等截面直肋的推导"
+    肋根温度 $t_0$，周围流体温度 $t_\infty$（$t_0>t_\infty$），肋片与环境的复合表面传热系数为 $h$，肋高 $H$，参与换热的截面周长为 $P$，截面积 $A_c$，肋端绝热。
+
+    **肋片方程**：$\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$。把表面散热视为负内热源：
+
+    $$
+    \Phi_s=P\,\mathrm{d}x\,h\,(t-t_\infty),\qquad \dot\Phi=\frac{-\Phi_s}{A_c\,\mathrm{d}x}=-\frac{hP(t-t_\infty)}{A_c}
+    \ \Rightarrow\ \frac{\mathrm{d}^2t}{\mathrm{d}x^2}=\frac{hP(t-t_\infty)}{\lambda A_c}
+    $$
+
+    令过余温度 $\theta=t-t_\infty$，$m=\sqrt{\dfrac{hP}{\lambda A_c}}$：$\dfrac{\mathrm{d}^2\theta}{\mathrm{d}x^2}=m^2\theta$，边界 $x=0,\ \theta=\theta_0=t_0-t_\infty$；$x=H,\ \dfrac{\mathrm{d}\theta}{\mathrm{d}x}=0$，
+
+    $$
+    \theta=c_1e^{mx}+c_2e^{-mx}\ \Rightarrow\ \theta=\theta_0\frac{\mathrm{ch}\left[m(x-H)\right]}{\mathrm{ch}(mH)},\qquad \theta_H=\frac{\theta_0}{\mathrm{ch}(mH)}\ \ (\text{肋端})
+    $$
+
+    肋端散入外界的全部热流量（$x=0$ 处）：
+
+    $$
+    \Phi_{x=0}=-\lambda A_c\left(\frac{\mathrm{d}\theta}{\mathrm{d}x}\right)_{x=0}=\frac{hP}{m}\theta_0\,\mathrm{th}(mH)=\sqrt{hP\lambda A_c}\,\theta_0\,\mathrm{th}(mH)
+    $$
+
+    若肋端面散热，则用假想高度 $H'=H+\dfrac{\delta}{2}$（一般 $H'=H+\dfrac{A_c}{P}$）代替 $H$。
+
+!!! key-point "肋效率"
+    定义：$\eta_f=\dfrac{\text{肋表面的实际散热量}}{\text{假设整个肋表面处于肋基温度时的散热量}}$。对等截面直肋：
+
+    $$
+    \eta_f=\frac{\dfrac{hP}{m}\theta_0\,\mathrm{th}(mH)}{hPH\theta_0}=\frac{\mathrm{th}(mH)}{mH}
+    $$
+
+    对直肋，$l\gg\delta$，取单位长度研究，$P=2$（单位长度周界），于是 $mH=\sqrt{\dfrac{hP}{\lambda A_c}}H=\sqrt{\dfrac{2h}{\lambda\delta}}H$。
+
+    $\mathrm{th}(mH)$ 在 0~1 之间变化，因而当 $mH$ 越大，肋效率 $\eta_f$ 下降。
+    
+    ① 肋高 $H\uparrow$ ⇒ $mH\uparrow$ ⇒ $\eta_f\downarrow$，肋高并不是越高越好。
+    ② 导热系数 $\lambda\uparrow$ ⇒ $mH\downarrow$ ⇒ $\eta_f\uparrow$（相当于增加图中阴影部分的面积）。
+    ③ 肋厚 $\delta\uparrow$ 与增大 $\lambda$ 的效果一样，使 $\eta_f\uparrow$。
+    增加 $\lambda$ 和 $\delta$ 使肋表面沿肋高方向的温度更接近肋根温度，肋高方向的导热热阻减小，温度降低减小，所以肋效率增加。如何合理选择肋片的高度、厚度、间距和材料，应从总散热效果来评定。
+
+!!! key-point "肋面总效率与肋片换热量的计算"
+    肋壁总面积 $A_0=A_f+A_r$（$A_f$ 为肋片表面积，$A_r$ 为肋间根部面积）：
+
+    $$
+    \Phi=A_rh(t_0-t_f)+\eta_fA_fh(t_0-t_f)=h(t_0-t_f)(A_r+\eta_fA_f)=A_0h(t_0-t_f)\eta_0,\qquad
+    \eta_0=\frac{A_r+\eta_fA_f}{A_r+A_f}>\eta_f
+    $$
+
+    **肋片换热量的计算三步**：① 根据已知参数计算肋效率 $\eta_f$；② 假定肋表面温度与肋基温度相等，计算理想换热量 $\Phi_{\text{理}}$；③ 由定义 $\Phi=\eta_f\Phi_{\text{理}}$ 计算实际换热量。
+
+### 作业与真题
+
+!!! note "【2-1】（华中科技大学 2006 年考研试题）写出肋效率 $\eta_f$ 的定义。对于等截面直肋，肋效率受哪些因素影响？"
+    肋效率 $\eta_f$ 的定义：肋表面的实际散热量与假设整个肋表面处于肋基温度时的散热量的比值。对于等截面直肋，$\eta_f=\dfrac{\mathrm{th}(mH)}{mH}$，其中 $m=\sqrt{\dfrac{hP}{\lambda A_c}}$，影响因素：材料的导热系数 $\lambda$；肋表面的换热系数 $h$；肋片高度等尺寸因素。
+
+!!! note "【2-2】（华中科技大学 2005 年考研试题）试说明推导导热微分方程所依据的基本定律。"
+    能量守恒定律和傅里叶定律。
+
+!!! note "【2-3】（华中科技大学 2005 年考研试题）导热系数和热扩散系数各自从什么公式产生？它们各反映了物质的什么特性？并指出它们的差异。"
+    导热系数是从傅里叶定律定义出来的一个物性量，它反映了物质的导热性能；热扩散系数是从导热微分方程式定义出来的一个物性量，它反映了物质的热量扩散性能，也就是热流在物体内的渗透的快慢程度。两者的差异在于前者是导热过程的静态特性量，而后者则是导热过程的动态特性量，因而扩散系数反映的是非稳态导热过程的特征。
+
+!!! note "【2-4】（华中科技大学 2004 年考研试题）在圆管外表加装肋片，就一定能够增强传热吗？为什么？"
+    不一定。因为加装肋片会增大流动阻力，对于不同流体，其综合影响不一定增强传热。
+
+!!! note "【2-5】（华中科技大学 2004 年考研试题）一厚度为 10 mm、导热系数为 50 W/(m·K) 的不锈钢板，两端维持固定温度 50℃，已知钢板两端之间的距离为 20 cm，在垂直纸面方向很长。钢板上表面绝热，下表面有 20℃ 的空气缓慢流动，对流表面传热系数为 32 W/(m²·K)。试写出此钢板的导热微分方程，求解所导出的方程得出温度分布，并求出钢板中心的温度值。双曲函数的相关数值如教材表 2-1 所示。"
+    由于对称性，此问题等效为原厚度两倍、长度一半的肋片问题。取肋高 $H=0.1\ \mathrm{m}$，$\delta=0.01\ \mathrm{m}$，$t_f=20\,^\circ\mathrm{C}$，$t_w=50\,^\circ\mathrm{C}$，$\lambda=50\ \mathrm{W/(m\cdot K)}$，$h=32\ \mathrm{W/(m^2\cdot K)}$。
+
+    $\dfrac{P}{A_c}=\dfrac{2L+4\delta}{2L\delta}\ (L\to\infty)=\dfrac{1}{\delta}$。导热微分方程
+
+    $$
+    \frac{\mathrm{d}^2t}{\mathrm{d}x^2}+\frac{\dot\Phi}{\lambda}=0,\qquad \dot\Phi=\frac{-\Phi_s}{A_c\,\mathrm{d}x},\ \Phi_s=P\,\mathrm{d}x\,h(t-t_f)
+    \ \Rightarrow\ \frac{\mathrm{d}^2\theta}{\mathrm{d}x^2}=\frac{h}{\lambda\delta}\theta=m^2\theta
+    $$
+
+    $m=\sqrt{\dfrac{h}{\lambda\delta}}$，$\theta_0=t_w-t_f=30\,^\circ\mathrm{C}$，$mH=0.1\times\sqrt{\dfrac{32}{50\times0.01}}=0.8$。温度分布 $\theta=\theta_0\dfrac{\mathrm{ch}[m(x-H)]}{\mathrm{ch}(mH)}$。板中心即肋端：
+
+    $$
+    \theta_H=\frac{\theta_0}{\mathrm{ch}(mH)}=\frac{30\,^\circ\mathrm{C}}{\mathrm{ch}(0.8)}=22.39\,^\circ\mathrm{C}
+    $$
+
+    （原笔记结果为 22.39℃；用 $\mathrm{ch}(0.8)\approx1.3374$ 重算约为 22.4℃，板中心温度 $t=t_f+\theta_H\approx42.4\,^\circ\mathrm{C}$。）
+
+!!! note "【2-6】（西安交通大学 2005 年考研试题）常物性、无内热源的稳态导热方程 $\nabla^2t=0$ 中不包含任何物性量，这是否说明导热物体中的温度分布与导热物体的物性无关，为什么？"
+    常物性、无内热源的导热微分方程公式是导热微分方程的一般形式的简化结果，公式中只有在物体的导热率为常数时，才能简化为 $\nabla^2t=0$。若导热系数不为常数，则上式便不成立。故上式不能说明物体中的温度分布与物性无关。
+
+    批注：可能 $\lambda=\lambda(t)$，此时方程是 $\dfrac{\mathrm{d}}{\mathrm{d}x}\left(\lambda\dfrac{\mathrm{d}t}{\mathrm{d}x}\right)$ 的形式。
+
+!!! note "【2-7】（西安交通大学 2004 年考研试题）定性绘出稳态导热条件下所示物体内的温度分布并说明理由。设物体导热系数 $\lambda$ 为常数。（图：截面积沿 $x$ 增大的绝热侧面物体，左端 $T_1$、右端 $T_2$，$T_1>T_2$。）"
+    $\Phi=-\lambda A(x)\dfrac{\mathrm{d}t}{\mathrm{d}x}=\text{const}$，$A(x)\uparrow$，所以 $\left|\dfrac{\mathrm{d}t}{\mathrm{d}x}\right|\downarrow$：温度曲线从左到右越来越平缓。
+
+!!! note "【2-8】（西安交通大学 2003 年考研试题）用套管式温度计测量管道中流体的温度，为减小测温误差。(1) 若有铜和不锈钢两种材料，用哪一种做套管好？为什么？(2) 将套管温度计安装在图中 ①、②、③ 哪个位置较好？为什么？"
+    温度计套管产生误差的主要原因是由于沿着高（即套管长度方向）有热量导出和套管表面与流体之间存在换热热阻。因而要减小温度计套管的测温误差，可以选择导热系数小的材料，增加导热热阻，故选不锈钢。
+
+    套管温度计安装在 ② 处比较好，因为流体在流过 ② 处时，由于离心力的作用，在横截面上产生了二次环流，增加了扰动，从而强化了换热，对应的 $h$ 增加，从而使测温误差减小。
+
+!!! note "【2-11】（北京科技大学 2007 年考研试题）半径为 $r_s$ 的圆球，其热导率（导热系数）为 $\lambda$，单位体积热量为 $\dot\Phi$，浸在温度为 $t_f$ 的流体中，流体与球表面间的对流传热系数为 $h$。求稳态时圆球内的温度分布，并计算当 $r_s=0.1\ \mathrm{m}$，$\lambda=4.5\ \mathrm{W/(m\cdot K)}$，$\dot\Phi=5000\ \mathrm{W/m^3}$，$h=15\ \mathrm{W/(m^2\cdot K)}$，$t_f=20\,^\circ\mathrm{C}$ 时，球内的最高温度。"
+    导热微分方程（球坐标，一维稳态）：
+
+    $$
+    \frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\left(\lambda r^2\frac{\mathrm{d}t}{\mathrm{d}r}\right)+\dot\Phi=0\ \Rightarrow\ \frac{\mathrm{d}}{\mathrm{d}r}\left(\lambda r^2\frac{\mathrm{d}t}{\mathrm{d}r}\right)=-\dot\Phi r^2
+    $$
+
+    边界：$r=r_s$ 时 $-\lambda\dfrac{\mathrm{d}t}{\mathrm{d}r}=h(t-t_f)$；$r=0$ 时 $\dfrac{\mathrm{d}t}{\mathrm{d}r}=0$。积分一次得 $\lambda r^2\dfrac{\mathrm{d}t}{\mathrm{d}r}=-\dfrac13\dot\Phi r^3+C_0$，$C_0=0$，故 $\dfrac{\mathrm{d}t}{\mathrm{d}r}=-\dfrac{\dot\Phi}{3\lambda}r$，再积分 $t=-\dfrac{\dot\Phi}{6\lambda}r^2+C_1$。代入 $r=r_s$ 的边界条件：
+
+    $$
+    \dot\Phi\frac{r_s}{3}=h\left(-\frac{\dot\Phi}{6\lambda}r_s^2+C_1-t_f\right)\ \Rightarrow\ C_1=\frac{\dot\Phi r_s}{3h}+\frac{\dot\Phi r_s^2}{6\lambda}+t_f
+    $$
+
+    $$
+    t=\frac{\dot\Phi}{6\lambda}(r_s^2-r^2)+\frac{\dot\Phi r_s}{3h}+t_f
+    $$
+
+    最高温度在 $r=0$ 处。（也可由热平衡：$\dfrac43\pi r^3\dot\Phi=-\lambda\cdot4\pi r^2\dfrac{\mathrm{d}t}{\mathrm{d}r}$，体积法。）
+
+    原笔记没有写出数值，补算：$t_{\max}=\dfrac{5000\times0.1^2}{6\times4.5}+\dfrac{5000\times0.1}{3\times15}+20\approx1.85+11.11+20\approx33.0\,^\circ\mathrm{C}$。
+
+!!! note "【2-13】（上海交通大学 2002 年考研试题）厚 $\delta=10\ \mathrm{cm}$、内热源 $\dot\Phi=3\times10^4\ \mathrm{W/m^3}$ 的大平壁的一个表面 $x=0$ 为绝热面，另一个表面 $x=\delta$ 暴露于 $t_\infty=25\,^\circ\mathrm{C}$ 的空气之中。已知空气与壁面之间的对流传热系数 $h=50\ \mathrm{W/m^2}$，壁的导热系数 $\lambda=3\ \mathrm{W/(m\cdot K)}$。(1) 写出平壁的稳态导热微分方程及边界条件。(2) 计算最高壁温 $t_{\max}$。"
+    (1) $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$，边界：$x=0,\ \dfrac{\mathrm{d}t}{\mathrm{d}x}=0$；$x=\delta,\ \dot\Phi\delta=h(t-t_\infty)$（含源的边界）。
+
+    (2) $t=-\dfrac{\dot\Phi}{2\lambda}x^2+c_1x+c_2$，$c_1=0$；$-\dfrac{\dot\Phi}{2\lambda}\delta^2+c_2=t_\infty+\dfrac{\dot\Phi\delta}{h}$，所以
+
+    $$
+    t=\frac{\dot\Phi}{2\lambda}(\delta^2-x^2)+t_\infty+\frac{\dot\Phi\delta}{h}
+    $$
+
+    最高温度在 $x=0$：$t_{\max}=t_{x=0}=\dfrac{\dot\Phi\delta^2}{2\lambda}+t_\infty+\dfrac{\dot\Phi\delta}{h}=\dfrac{3\times10^4\times0.1^2}{2\times3}+25+\dfrac{3\times10^4\times0.1}{50}=50+25+60=135\,^\circ\mathrm{C}$（补算）。
+
+!!! note "【2-14】（上海交通大学 2002 年考研试题）试导出具有内热源 $\dot\Phi$、变截面 $A(x)$、变导热系数 $\lambda(t)$、截面周长为 $P$ 的细杆状扩展体一维稳态导热问题的温度场微分方程式（不需展开和化简）。"
+    取微元段 $\mathrm{d}x$。导入热 $\Phi_x=-\lambda(t)A(x)\dfrac{\mathrm{d}t}{\mathrm{d}x}$，导出热
+
+    $$
+    \Phi_{x+\mathrm{d}x}=-\left[\lambda(t)+\frac{\partial\lambda}{\partial t}\mathrm{d}t\right]\left[A(x)+\frac{\partial A}{\partial x}\mathrm{d}x\right]\frac{\mathrm{d}}{\mathrm{d}x}\left(t+\frac{\partial t}{\partial x}\mathrm{d}x\right)
+    $$
+
+    内热源生成热 $\Phi_r=\dot\Phi A(x)\,\mathrm{d}x$，表面换热量 $\Phi_s=P\,\mathrm{d}x\,h(t-t_\infty)$。由能量守恒，热平衡方程为
+
+    $$
+    \Phi_x-\Phi_{x+\mathrm{d}x}+\Phi_r-\Phi_s=0
+    $$
+
+!!! note "【2-15】（上海交通大学 2001 年考研试题）一长为 $L$ 的薄板，两端分别接于温度为 $T_1$ 与 $T_2$ 的墙壁上，板以对流方式将热量传给温度为 $T_\infty$ 的周围流体，假定 $T_1>T_2>T_\infty$，板与周围流体间的对流传热系数为 $h$，板的导热系数为 $\lambda$，板的横截面面积为 $A$，横截面的周长为 $P$，试推导出：① 板的温度分布；② 板的散热量。"
+    把表面散热视为负内热源：$\Phi_s=P\,\mathrm{d}x\,h(t-t_\infty)$，$\dot\Phi=-\dfrac{\Phi_s}{A\,\mathrm{d}x}$，于是 $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}=\dfrac{hP}{\lambda A}(t-t_\infty)$。令 $\theta=t-t_\infty$，$m=\sqrt{\dfrac{hP}{\lambda A}}$：$\dfrac{\mathrm{d}^2\theta}{\mathrm{d}x^2}=m^2\theta$，边界 $x=0,\ \theta=\theta_1=T_1-T_\infty$；$x=L,\ \theta=\theta_2=T_2-T_\infty$。通解 $\theta=c_1e^{mx}+c_2e^{-mx}$，由边界条件
+
+    $$
+    c_1=\frac{\theta_2-\theta_1e^{-mL}}{e^{mL}-e^{-mL}},\qquad c_2=\frac{\theta_1e^{mL}-\theta_2}{e^{mL}-e^{-mL}}
+    $$
+
+    温度分布为
+
+    $$
+    \theta=\theta_2\frac{\mathrm{sh}(mx)}{\mathrm{sh}(mL)}+\theta_1\frac{\mathrm{sh}[m(L-x)]}{\mathrm{sh}(mL)}
+    $$
+
+    对上式求导：$\dfrac{\mathrm{d}\theta}{\mathrm{d}x}=m\theta_2\dfrac{\mathrm{ch}(mx)}{\mathrm{sh}(mL)}-m\theta_1\dfrac{\mathrm{ch}[m(L-x)]}{\mathrm{sh}(mL)}$。根据导热基本定律以及能量守恒可知，板的散热量为（从 $x=0$ 处进入、$x=L$ 处导出，两者之差即散到流体的热量）：
+
+    $$
+    \Phi=\lambda A\left(\frac{\mathrm{d}\theta}{\mathrm{d}x}\bigg|_{x=L}-\frac{\mathrm{d}\theta}{\mathrm{d}x}\bigg|_{x=0}\right)=\lambda Am(\theta_1+\theta_2)\frac{\mathrm{ch}(mL)-1}{\mathrm{sh}(mL)}
+    $$
+
+!!! note "【2-17】（上海交通大学 2000 年考研试题）有均匀内热源的无限大平板稳态导热的边界条件及温度分布如图 2-15 所示。(1) 画出 $q_1$ 及 $q_2$ 的方向。(2) 比较 $q_1$ 及 $q_2$ 的大小。(3) 比较 $h_1$ 及 $h_2$ 的大小（“比较”值 <、= 或 >）。"
+    （图：抛物线形温度分布，最高点偏向左侧，左面 $h_1$、$t_{f1}$，右面 $h_2$、$t_{f2}=t_{f1}$。）
+
+    (1) 热流由最高温度处向两侧流出：$q_1$ 向左，$q_2$ 向右。
+    (2) $|q|=\lambda\left|\dfrac{\mathrm{d}t}{\mathrm{d}x}\right|$，看斜率：右侧更陡，所以 $q_2>q_1$。
+    (3) 边界 $-\lambda\dfrac{\mathrm{d}t}{\mathrm{d}x}\Big|_w=h(t_w-t_f)$，两侧流体温度相同，$q_2>q_1$ 而壁温差也更大的一侧需比较，原笔记结论：$h_2>h_1$。
+
+!!! note "【2-19】（东南大学 2002 年考研试题）名词解释：接触热阻"
+    如图所示，两个名义上互相接触的固体表面，实际上接触仅发生在一些离散的面积元上，在未接触的界面之间的间隙中充满空气，热量将以导热的方式穿过这种气隙层。这种情况下与两固体表面真正完全接触相比，增加了附加的传热阻力，称为接触热阻。
+
+    批注：接触面实际上在界面之间存在间隙，其中充满空气，在传热过程中作为附加热阻，增加传热阻力。
+
+!!! note "【2-21】（东南大学 2002 年考研试题）一个厚度 7 cm 的平壁，一侧绝热，另一侧暴露于温度为 30℃ 的流体中，内热源 $\dot\Phi=0.3\times10^6\ \mathrm{W/m^3}$。对流换热表面的传热系数为 $450\ \mathrm{W/(m^2\cdot K)}$，平壁的导热系数为 $18\ \mathrm{W/(m\cdot K)}$。试确定平壁中的最高温度及其位置。"
+    $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0\Rightarrow t=-\dfrac{\dot\Phi}{2\lambda}x^2+c_1x+c_2$。边界：$x=0,\ \dfrac{\mathrm{d}t}{\mathrm{d}x}=0$（绝热面）；$x=\delta,\ \dot\Phi\delta=h(t-t_f)$。得 $c_1=0$，$c_2=\dfrac{\dot\Phi\delta^2}{2\lambda}+\dfrac{\dot\Phi\delta}{h}+t_f$，
+
+    $$
+    t=\frac{\dot\Phi}{2\lambda}(\delta^2-x^2)+t_f+\frac{\dot\Phi\delta}{h}
+    $$
+
+    最高温度在绝热面 $x=0$ 处（补算）：$t_{\max}=\dfrac{0.3\times10^6\times0.07^2}{2\times18}+30+\dfrac{0.3\times10^6\times0.07}{450}\approx40.8+30+46.7\approx117.5\,^\circ\mathrm{C}$。
+
+!!! note "【2-23】（东南大学 2000 年考研试题）半径为 $r_s$ 的圆球，其热导率为 $\lambda$，单位体积发热量为 $\dot\Phi$，浸在温度为 $t_f$ 的流体中，流体与球表面间的对流换热系数为 $h$。求稳态时：(1) 圆球内的温度分布；(2) 当 $r_s=0.1\ \mathrm{m}$，$\lambda=4.5\ \mathrm{W/(m\cdot K)}$，$\dot\Phi=5000\ \mathrm{W/m^3}$，$h=15\ \mathrm{W/(m^2\cdot K)}$，$t_f=20\,^\circ\mathrm{C}$ 时，球内的最高温度。"
+    与【2-11】同一题。用体积法（热平衡）：半径 $r$ 内的发热量等于通过该球面的导热量，$\dfrac43\pi r^3\dot\Phi=-\lambda\cdot4\pi r^2\dfrac{\mathrm{d}t}{\mathrm{d}r}\Rightarrow-\dfrac13\dfrac{\dot\Phi}{\lambda}r=\dfrac{\mathrm{d}t}{\mathrm{d}r}\Rightarrow t=-\dfrac{\dot\Phi}{6\lambda}r^2+C$。边界 $r=r_s$：$\dot\Phi\cdot\dfrac43\pi r_s^3=h\cdot4\pi r_s^2(t_s-t_f)$，得 $t_s=\dfrac{\dot\Phi r_s}{3h}+t_f$，$C=\dfrac{\dot\Phi}{6\lambda}r_s^2+\dfrac{\dot\Phi r_s}{3h}+t_f$，
+
+    $$
+    t=\frac{\dot\Phi}{6\lambda}(r_s^2-r^2)+\frac{\dot\Phi r_s}{3h}+t_f
+    $$
+
+    数值结果见【2-11】，$t_{\max}\approx33.0\,^\circ\mathrm{C}$。
+
+!!! note "【2-24】（东南大学 2000 年考研试题）一长为 $H$，宽为 $b$，厚度为 $\delta$ 的铝板水平放置（$b\gg\delta$），长度方向两端温度均为 $t_0$，底面绝热，周围空气的温度为 $t_f$，与铝板的对流换热系数为 $h$。设铝板的热导率为 $\lambda$，求铝板的温度分布。"
+    模型：板中点两侧对称，等价于长 $H/2$、一端 $t_0$、另一端绝热的肋片。$\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$，$\Phi_s=P\,\mathrm{d}x\,h(t-t_f)$，$\dot\Phi=\dfrac{-\Phi_s}{A\,\mathrm{d}x}$，$\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}=\dfrac{hP}{\lambda A}(t-t_f)=\dfrac{h}{\lambda\delta}(t-t_f)$。令 $\theta=t-t_f$，$m=\sqrt{\dfrac{h}{\lambda\delta}}$，$\theta=c_1e^{mx}+c_2e^{-mx}$，边界 $x=0,\ \dfrac{\mathrm{d}\theta}{\mathrm{d}x}=0$（板中点）；$x=H/2,\ \theta=t_0-t_f$。得 $c_1=c_2=\dfrac{\theta_0}{e^{mH/2}+e^{-mH/2}}$，
+
+    $$
+    \theta=\theta_0\frac{\mathrm{ch}(mx)}{\mathrm{ch}(mH/2)},\qquad \theta_0=t_0-t_f
+    $$
+
+    （$x$ 从板中点量起。）
+
+!!! note "【2-25】（浙江大学 2006 年考研试题）肋面总效率的数学表达式为＿＿。"
+    $\eta_0=\dfrac{A_r+\eta_fA_f}{A_r+A_f}$，其中，$A_r$ 为两个肋片之间的根部表面积，$A_f$ 为肋片的表面积，$\eta_f$ 为肋效率。（$\eta_0>\eta_f$）
+
+!!! note "【2-26】（浙江大学 2005 年考研试题）肋效率的定义是＿＿，当肋片高度为＿＿时肋效率 $\eta_f$ 达到 100%。"
+    $\eta_f=\dfrac{\text{实际散热量}}{\text{假设整个肋表面处于肋基温度下的散热量}}$；肋高为零（$mH\to0$，$\dfrac{\mathrm{th}(mH)}{mH}\to1$）时。
+
+!!! note "【2-27】（浙江大学 2005 年考研试题）如图 2-23 所示的双层平壁中的稳态温度分布判断两种材料的导热系数相对大小为＿＿。"
+    $\lambda_A<\lambda_B$（$q=-\lambda\dfrac{\mathrm{d}t}{\mathrm{d}x}$ 相同，A 层温度曲线斜率更大，故 $\lambda_A$ 更小）。
+
+!!! note "【2-28】（浙江大学 2004 年考研试题）导热微分方程的推导依据是＿＿和＿＿。直角坐标下＿＿维、非稳态、无内热源问题的导热微分方程可以表示成＿＿。"
+    傅里叶定律和能量守恒定律；一维：$\rho c_p\dfrac{\partial t}{\partial\tau}=\dfrac{\partial}{\partial x}\left(\lambda\dfrac{\partial t}{\partial x}\right)$。
+
+!!! note "【2-29】（浙江大学 2004 年考研试题）如果测得通过一块厚 50 mm 的大木板的热流密度为 $40\ \mathrm{W/m^2}$，木板两侧的表面温度分别为 40℃ 和 20℃，则该木板的导热系数为＿＿。若将加热热流密度提高到 $80\ \mathrm{W/m^2}$，该木板的一侧表面温度为 25℃，则另外一侧的表面温度应为＿＿。"
+    $q=\lambda\dfrac{\Delta t}{\delta}$：$40=\lambda\dfrac{20}{0.05}\Rightarrow\lambda=0.1\ \mathrm{W/(m\cdot K)}$；$80=0.1\times\dfrac{\Delta t}{0.05}\Rightarrow\Delta t=40\,^\circ\mathrm{C}$，另一侧 $65\,^\circ\mathrm{C}$。
+
+!!! note "【2-30】（浙江大学 2001 年考研试题）描述导热物体内部温度扯平能力的物性量叫＿＿，它由＿＿物性量决定，其定义式为＿＿。"
+    热扩散率（导温系数）；物体的导热系数 $\lambda$、密度 $\rho$、比热容 $c$；$a=\dfrac{\lambda}{\rho c}$。
+
+!!! note "【2-31】（浙江大学 2001 年考研试题）确定导热方程的定解条件中有边界条件，常用的有三种："
+    第一类：规定了边界上的温度值，$t_w=\text{const}$；第二类：规定了边界上的热流密度值，$q_w=\text{const}$；第三类：规定了边界上物体与周围流体间的表面传热系数 $h$ 以及周围流体的温度 $t_f$，$-\lambda\dfrac{\partial t}{\partial n}=h(t_w-t_f)$。
+
+!!! note "【2-32】（浙江大学 2001 年考研试题）在求解热阻时，常碰到变导热系数的情况。当材料的导热系数为温度的线性函数，常取＿＿温度下的导热系数作为平均值。"
+    算术平均温度（即 $t=\dfrac{t_1+t_2}{2}$ 下的导热系数）。
+
+!!! note "【2-33】（浙江大学 2000 年考研试题）肋片效率 $\eta_f$ 是＿＿。　【2-34】导热系数 $a$ 描述了物体＿＿的能力。"
+    2-33：实际散热量与假设整个肋表面处于肋基温度下的散热量的比值，$\dfrac{\mathrm{th}(mH)}{mH}$。2-34：传播温度变化（这里的 $a$ 指热扩散率）。
+
+!!! note "【2-35】（浙江大学 2005 年考研试题）有个复合炉墙由三层材料组成，其中 A、C 两种材料的导热系数和厚度已知，分别为：$k_A=20\ \mathrm{W/(m\cdot K)}$，$k_C=50\ \mathrm{W/(m\cdot K)}$，$L_A=0.30\ \mathrm{m}$，$L_C=0.15\ \mathrm{m}$；处于中间层的材料 B 的厚度为 $0.15\ \mathrm{m}$。稳态条件下炉墙两侧裸露表面的温度已知，分别为 $T_{s,o}=20\,^\circ\mathrm{C}$，$T_{s,i}=600\,^\circ\mathrm{C}$，炉内烟气的复合传热系数为 $25\ \mathrm{W/(m^2\cdot K)}$，烟气温度 $T_\infty=800\,^\circ\mathrm{C}$，试问：(1) 材料 B 的导热系数是多少？(2) 画出该复合炉墙的热阻图，并在图上标出各个节点的温度、热流量和热阻的大小。"
+    (1) 热流密度由烟气侧对流给出：$q=h(T_\infty-T_{s,i})=25\times200=5000\ \mathrm{W/m^2}$。又
+
+    $$
+    q=\frac{T_{s,i}-T_{s,o}}{R}=\frac{580\ \mathrm{K}}{L_A/k_A+L_C/k_C+L_B/\lambda_B}\ \Rightarrow\ \lambda_B=1.53\ \mathrm{W/(m\cdot K)}
+    $$
+
+    (2) 热阻网络（单位面积）：烟气 $T_\infty=800$℃ —（$1/h=0.04\ \mathrm{(m^2\cdot K)/W}$）— $T_{s,i}=600$℃ —（$L_A/k_A=0.015$）— $T_{B,A}=525$℃ —（$L_B/\lambda_B=0.098$）— $T_{C,B}=35$℃ —（$L_C/k_C=0.003$）— $T_{s,o}=20$℃；$q=5000\ \mathrm{W/m^2}$。
+
+!!! note "【2-37】（上海九校联考 2002 年考研试题）一块大平板，厚度 $\delta=5\ \mathrm{cm}$，有内热源 $\dot\Phi$，平板中的一维稳态温度分布为 $t=b+cx^2$，式中 $b=200\,^\circ\mathrm{C}$，$c=-200\ \mathrm{K/m^2}$。假定平板的导热系数 $\lambda=50\ \mathrm{W/(m\cdot K)}$，试确定：(1) 平板中内热源 $\dot\Phi$ 之值。(2) $x=0$ 和 $x=\delta$ 边界处的热流密度。"
+    (1) $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$，$\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}=2c$，所以 $\dot\Phi=-2c\lambda=20000\ \mathrm{W/m^3}$。
+
+    (2) $\dfrac{\mathrm{d}t}{\mathrm{d}x}=2cx$：$q_{x=0}=-\lambda\dfrac{\mathrm{d}t}{\mathrm{d}x}\Big|_{x=0}=0$；$q_{x=\delta}=-\lambda\cdot2c\delta=1000\ \mathrm{W/m^2}$。
+
+!!! note "【2-41】（湖南大学 2006 年考研试题）试将圆筒壁的热阻与同材料、同厚度的平壁的热阻进行比较，如果温度条件相同，而平面的面积等于圆筒的内表面，则（　）是正确的。A. 平壁的热阻较小　B. 平壁的热阻较大　C. 二者的热阻相等　D. 缺少条件，不好比较"
+    **答案：A**。设圆筒内壁的直径为 $d_1$，圆筒和平壁的厚度为 $\delta$，则圆筒外壁的直径为 $d_2=2\delta+d_1$，该材料的导热系数为 $\lambda$，圆筒和平壁的长度为 $l$。平壁热阻 $R_1=\dfrac{\delta}{\pi d_1\lambda l}$，圆筒壁热阻
+
+    $$
+    R_2=\frac{\ln(d_2/d_1)}{2\pi\lambda l}=\frac{\ln\left(1+\frac{2\delta}{d_1}\right)}{2\pi\lambda l}>R_1
+    $$
+
+    以上是原书答案，写的是 $R_2>R_1$，选 A。
+
+    **核对（补充，与原书不一致）**：因为 $\ln(1+x)<x$，所以 $R_2=\dfrac{\ln\left(1+\frac{2\delta}{d_1}\right)}{2\pi\lambda l}<\dfrac{2\delta/d_1}{2\pi\lambda l}=\dfrac{\delta}{\pi d_1\lambda l}=R_1$，即圆筒壁热阻反而更小（外侧面积更大），应选 B。原笔记在旁边写了“半径越大换热面积越大”和“半径越大、面积越大”的批注，似乎也在质疑这个答案。**考试时请以你自己的推导为准。**
+
+!!! note "【2-43】（湖南大学 2006 年考研试题）什么是肋片效率 $\eta_f$？它与肋面总效率 $\eta_0$ 有何不同？"
+    肋片效率 $\eta_f$ 的物理意义：$\eta_f=\dfrac{\text{实际散热量}}{\text{假设整个肋表面处于肋基温度下的散热量}}$。肋面总效率 $\eta_0$ 定义式为 $\eta_0=\dfrac{A_r+\eta_fA_f}{A_r+A_f}$，其中 $A_r$ 为两个肋片之间的根部表面积，$A_f$ 为肋片的表面积。显然肋面总效率 $\eta_0$ 高于肋片效率 $\eta_f$。
+
+!!! note "【2-44】（湖南大学 2006 年考研试题）简述导热系数 $\lambda$ 的物理意义，并说明温度升高时纯金属的导热系数的大小变化趋势如何？为什么？"
+    导热系数的定义式由傅里叶定律的数学表达式给出：$\lambda=\dfrac{|\boldsymbol q|}{\left|\frac{\partial t}{\partial n}\boldsymbol n\right|}$。在数值上，它等于在单位温度梯度作用下的物体内热流密度矢量的模。导热系数的值取决于物质的种类和温度等因素。
+
+    纯金属的导热系数随着温度升高反而降低。这是因为金属的导热依赖于自由电子的定向移动，而温度升高加剧了电子的无规则运动，这不利于导热。
+
+    批注：金属 $T\uparrow\ \lambda\downarrow$；合金 → 晶格振动为主，$T\uparrow\ \lambda\uparrow$。
+
+!!! note "【2-45】（南京航空航天大学 2000 年考研试题）对于一等截面直肋，设肋根温度为 $T_0$，周围介质温度为 $T_f$，且 $T_0>T_f$。试定性画出肋高方向的温度分布，并概要分析在设置肋片时，肋片高度是否越高越好。"
+    沿肋高方向的温度分布：随肋片高度成指数形式下降，趋近 $T_f$。根据肋片散热量的分析解 $\Phi=\dfrac{hP}{m}\theta_0\,\mathrm{th}(mH)$，肋片散热量与 $mH$ 的双曲正切成正比，考虑到 $\mathrm{th}(mH)<1$，并且当 $mH=1.5$ 时 $\mathrm{th}(mH)>0.9$。由此可见，如果进一步增加肋高，对增加散热量的贡献不大。此外，肋片的散热效率随着肋片高度增加反而降低。考虑到增加肋片高度还会增加换热器体积、重量、成本，在设置肋片时，并非肋片高度越长越好。
+
+!!! note "【2-46】（南京航空航天大学 2000 年考研试题）已知平壁两侧温度分别为 $T_1$ 和 $T_2$，壁厚为 $\delta$，材料的导热系数与温度的关系为 $\lambda=\lambda_0(1+bT)$，$\lambda_0$ 和 $b$ 为常数，无内热源。试通过平壁的热流密度表达式。"
+    根据傅里叶定律 $q=-\lambda\dfrac{\mathrm{d}T}{\mathrm{d}x}=-\lambda_0(1+bT)\dfrac{\mathrm{d}T}{\mathrm{d}x}$，分离变量，两边积分：$q\displaystyle\int_0^\delta\mathrm{d}x=\int_{T_1}^{T_2}-\lambda_0(1+bT)\,\mathrm{d}T$，
+
+    $$
+    q=\frac{\lambda_0}{\delta}\left(T+\frac{b}{2}T^2\right)\bigg|_{T_2}^{T_1}=\frac{\lambda_0}{\delta}(T_1-T_2)\left\{1+\frac{b}{2}(T_1+T_2)\right\}
+    $$
+
+!!! note "【2-47】（南京航空航天大学 2000 年考研试题）计算圆管壁的传热热流。已知管内流体温度为 90℃，$h_1=10^4\ \mathrm{W/(m^2\cdot K)}$，直径 $d_1=50\ \mathrm{mm}$；管外流体温度为 20℃，$h_2=100\ \mathrm{W/(m^2\cdot K)}$，直径 $d_2=58\ \mathrm{mm}$；导热系数 $\lambda=50\ \mathrm{W/(m\cdot K)}$，管长为 1 m。"
+    本问题可以通过热阻分析法求解，$\Phi=\dfrac{\Delta t}{R_{h_1}+R_\lambda+R_{h_2}}$。
+
+    - 圆管内侧换热热阻：$R_{h_1}=\dfrac{1}{\pi d_1h_1l}=\dfrac{1}{\pi\times0.05\times10^4}=6.37\times10^{-4}\ \mathrm{K/W}$
+    - 圆管管壁导热热阻：$R_\lambda=\dfrac{\ln(d_2/d_1)}{2\pi\lambda l}=\dfrac{\ln(58/50)}{2\pi\times50\times1}=4.72\times10^{-4}\ \mathrm{K/W}$
+    - 圆管外侧换热热阻：$R_{h_2}=\dfrac{1}{\pi d_2h_2l}=\dfrac{1}{\pi\times0.058\times100}=5.49\times10^{-2}\ \mathrm{K/W}$
+
+    $$
+    \Phi=\frac{t_1-t_2}{R_\Sigma}=\frac{90-20}{6.37\times10^{-4}+4.72\times10^{-4}+5.49\times10^{-2}}=1250\ \mathrm{W}
+    $$
+
+!!! note "【2-49】（重庆大学 2005 年考研试题）名词解释：肋片效率 $\eta_f$ 和肋面总效率 $\eta_0$。"
+    肋片效率表征单个肋片散热的有效程度，它的物理意义是实际散热量与假设整个肋片表面处于肋基温度下的散热量之比。肋面总效率表征整个肋壁散热的有效程度，它的物理意义是整个肋壁的实际散热量与假设整个肋壁均处于肋基温度下的散热量之比。
+
+!!! note "【2-50】（重庆大学 2008 年考研试题）能量微分方程 $\dfrac{\mathrm{d}t}{\mathrm{d}\tau}=a\left(\dfrac{\partial^2t}{\partial x^2}+\dfrac{\partial^2t}{\partial y^2}\right)$ 与固体导热微分方程 $\dfrac{\partial t}{\partial\tau}=a\left(\dfrac{\partial^2t}{\partial x^2}+\dfrac{\partial^2t}{\partial y^2}\right)$ 物理意义上有何区别？什么情况下能量微分方程可以转化为固体导热微分方程？"
+    固体导热微分方程是在固体中取微元体，按照能量守恒定律，在任一时间间隔内有以下热平衡关系：导入微元体的总热量 + 微元体内热源的生成热 = 导出微元体的总热量 + 微元体热力学能的增加。对于导热系数为常数、无内热源的二维问题，可以得到固体导热微分方程。由此可知，固体导热问题研究的对象是固体或静止流体。
+
+    能量微分方程是在固体导热微分方程的基础上，考虑宏观流动造成的影响，通过集中参数法分析，可得到如下能量微分方程：
+
+    $$
+    \frac{\mathrm{d}t}{\mathrm{d}\tau}=\frac{\partial t}{\partial\tau}+u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}=a\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}\right)
+    $$
+
+    对比上面两条方程可知，当 $u=0$、$v=0$ 时，即对于静止流体问题，两条方程可以相互转化。
+
+!!! note "【2-51】（重庆大学 2007 年考研试题）如图 2-29 所示，通过圆筒壁的一维稳态导热，设壁的导热系数为常数，壁温 $t_{w1}<t_{w2}$，圆筒壁内半径之比 $r_1/r_2=0.9$。试求：(1) 绘出壁内的温度分布曲线。(2) 内外壁表面温度梯度的比值。"
+    $\Phi=-\lambda A\dfrac{\mathrm{d}t}{\mathrm{d}r}=-\lambda\cdot2\pi rl\dfrac{\mathrm{d}t}{\mathrm{d}r}=\text{const}$，$A\downarrow$ 则 $\left|\dfrac{\mathrm{d}t}{\mathrm{d}r}\right|\uparrow$（越靠内侧越陡）。
+
+    $$
+    \left|\frac{(\mathrm{d}t/\mathrm{d}r)_{r=r_2}}{(\mathrm{d}t/\mathrm{d}r)_{r=r_1}}\right|=\frac{r_1}{r_2}=0.9
+    $$
+
+!!! note "【2-53】（重庆大学 2006 年考研试题）如图 2-31 所示坐标，一厚度为 $\delta$、导热系数 $\lambda$ 为常数的大平壁，壁内具有均匀内热源 $\dot\Phi$，壁两侧分别维持恒定温度 $t_{w1}$ 和 $t_{w2}$。试求：(1) 建立一导热问题完整的数学描写（即写出微分方程式和求解所需定解条件）。(2) 推导出温度分布表达式。(3) 若 $\delta=0.48\ \mathrm{m}$，$\lambda=0.96\ \mathrm{W/(m\cdot ^\circ C)}$，$\dot\Phi=200\ \mathrm{W/m^3}$，$t_{w1}=36\,^\circ\mathrm{C}$，$t_{w2}=24\,^\circ\mathrm{C}$，求壁内最高温度点位置及最高温度，并在图上绘出温度分布线。"
+    (1)(2) $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$，边界 $x=0,\ t=t_{w1}$；$x=\delta,\ t=t_{w2}$。通解 $t=-\dfrac{\dot\Phi}{2\lambda}x^2+c_1x+c_2$，可得 $c_2=t_{w1}$，$c_1=\dfrac{t_{w2}-t_{w1}+\frac{\dot\Phi}{2\lambda}\delta^2}{\delta}$，所以
+
+    $$
+    t=-\frac{\dot\Phi}{2\lambda}x^2+\left[\frac{t_{w2}-t_{w1}+\frac{\dot\Phi}{2\lambda}\delta^2}{\delta}\right]x+t_{w1}
+    $$
+
+    (3) 令 $\dfrac{\mathrm{d}t}{\mathrm{d}x}=0$ 得最高温度点位置：
+
+    $$
+    x_{\max}=\frac{\lambda}{\dot\Phi}\cdot\frac{t_{w2}-t_{w1}+\frac{\dot\Phi}{2\lambda}\delta^2}{\delta}=\frac{0.96}{200}\times\frac{24-36+\frac{200}{2\times0.96}\times0.48^2}{0.48}=0.12\ \mathrm{m}
+    $$
+
+    $$
+    t_{\max}=-\frac{200}{2\times0.96}\times0.12^2+\frac{24-36+\frac{200}{2\times0.96}\times0.48^2}{0.48}\times0.12+36=37.5\,^\circ\mathrm{C}
+    $$
+
+    所以壁内最高温度点位置为 $x=0.12\ \mathrm{m}$，最高温度为 $t_{\max}=37.5\,^\circ\mathrm{C}$。
+
+!!! note "【2-54】（重庆大学 2005 年考研试题）空间直角坐标系中的导热微分方程 $\rho c\dfrac{\partial t}{\partial\tau}=\dfrac{\partial}{\partial x}\left(\lambda\dfrac{\partial t}{\partial x}\right)+\dfrac{\partial}{\partial y}\left(\lambda\dfrac{\partial t}{\partial y}\right)+\dfrac{\partial}{\partial z}\left(\lambda\dfrac{\partial t}{\partial z}\right)+\dot\Phi$，根据下列各条件分别简化该方程式。(1) 导热体内物性参数为常数，无内热源。(2) 二维稳态温度场，无内热源。(3) 导热体内物性参数为常数，一维稳态温度场。"
+    (1) $\dfrac{\partial t}{\partial\tau}=a\left(\dfrac{\partial^2t}{\partial x^2}+\dfrac{\partial^2t}{\partial y^2}+\dfrac{\partial^2t}{\partial z^2}\right)$
+
+    (2) $\dfrac{\partial}{\partial x}\left(\lambda\dfrac{\partial t}{\partial x}\right)+\dfrac{\partial}{\partial y}\left(\lambda\dfrac{\partial t}{\partial y}\right)=0$
+
+    (3) $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$
+
+!!! note "【2-56】（西北工业大学 2001 年考研试题）在稳态、常物性、无内热源的导热中，物体内部某一点的温度是否会低于其表面上任意一点的温度？为什么？"
+    不可能。假设物体内部某一点的温度低于其表面上任意一点的温度，那么分析该点的传热过程，只存在从外界吸热，这显然不满足能量守恒定律。所以，在稳态、常物性、无内热源的导热中，物体内部某一点的温度不可能低于其表面上任意一点的温度。
+
+!!! note "【2-57】（西北工业大学 2001 年考研试题）设计肋片时，是否肋片越长越好？"
+    不是。因为设计的肋片越长固然通过增加表面积来强化传热，但是同时增加了固体导热热阻，降低了肋效率（$\eta_f\downarrow$）。所以，设计肋片并不是肋片越长越好。
+
+!!! note "【2-58】（中国科学院 2009 年考研试题）写出热导率和热扩散系数的定义式，并给出两者的物理意义和单位。"
+    导热系数的定义式由傅里叶定律的数学表达式给出：$\lambda=\dfrac{|\boldsymbol q|}{\left|\frac{\partial t}{\partial n}\boldsymbol n\right|}$。它等于在单位温度梯度作用下物体内热流密度矢量的模，单位为 $\mathrm{W/(m\cdot K)}$。
+
+    热扩散率的定义式为 $a=\lambda/(\rho c)$。它的物理意义是材料传播温度变化能力大小的指标，单位为 $\mathrm{m^2/s}$。
+
+!!! note "【2-59】（中国科学院 2009 年考研试题；编号被批注遮住，按顺序推定）何为肋片有效度？热水流过一根管子将热能传至流过管子外表面的空气，为增强换热，应将肋片装在管子的内表面还是外表面？请给出理由。"
+    肋片有效度是指肋片散热量与没有肋片时肋基处的散热量之比，其表达式为 $\varepsilon_f=\dfrac{q}{hA\theta}$。由于管外侧的对流传热系数较小（空气侧 $h\downarrow$），由上式可知，从强化传热角度考虑，应在管外侧表面上添加肋片。
+
+    批注：加肋片的地方应是 $h$ 小的地方。
+
+!!! note "【2-60】（中国科学院 2008 年考研试题）给出一维传热中常见的三种边界条件，并画出边界处温度分布的示意图。"
+    (1) 规定了边界上的温度值，如图 2-33 所示，规定边界温度保持常数，即 $t_w=\text{常量}$。
+
+    (2) 规定了边界上的热流密度值，如图 2-34 所示，规定边界上的热流密度保持定值，即 $q_w=-\lambda\dfrac{\partial t}{\partial x}\Big|_{x=0}=\text{常数}$。
+
+    (3) 规定了边界上物体与周围流体间的表面传热系数 $h$ 及周围流体的温度 $t_f$。如图 2-35 所示，第三类边界条件可表示为 $-\lambda\dfrac{\partial t}{\partial n}\Big|_{x=0}=h(t_w-t_f)$。
+
+!!! note "【2-61】（中国科学技术大学 2000 年考研试题；编号推定）已知一根一维均质棒，在稳态、无内热源条件下，实验发现 $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}<0$，试判断棒材的导热系数 $\lambda(t)$ 随 $t$ 增大呢，还是减小？"
+    根据傅里叶定律 $q=-\lambda(t)\dfrac{\mathrm{d}t}{\mathrm{d}x}$，稳态下 $q$ 为常数，两边对 $x$ 求导：
+
+    $$
+    0=\frac{\mathrm{d}\lambda}{\mathrm{d}t}\left(\frac{\mathrm{d}t}{\mathrm{d}x}\right)^2+\lambda\frac{\mathrm{d}^2t}{\mathrm{d}x^2}
+    $$
+
+    因为 $\lambda>0$、$\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}<0$，所以 $\dfrac{\mathrm{d}\lambda}{\mathrm{d}t}>0$。由此可以判断，棒材的导热系数 $\lambda(t)$ 随 $t$ 增大。
+
+!!! note "【2-64】（清华大学 2006—2007 学年第 1 学期期末考试试题）在同样的加热或冷却条件下，（　）。A. 物体内部各处温度差别愈小，则其导温系数 $a$ 值愈大　B. 物体内部各处温度差别愈大，则其导温系数 $a$ 值愈大　C. 热系数 $\lambda$ 值及热容量 $\rho c$ 愈大，则 $a$ 愈大。"
+    **答案：A**。
+
+!!! note "【2-66】（清华大学 2006—2007 学年第 1 学期期末考试试题）何谓肋片效率？采用加装肋片来强化传热，对肋片的选材、肋片的形状和肋片效率有何要求？"
+    肋片效率为肋片的实际散热量与假设整个肋片温度都与肋根温度相同时的理想散热量之比。肋片效率的主要影响因素有：
+
+    1. 肋片材料的热导率：热导率愈大，肋片效率愈高。
+    2. 肋片高度：肋片愈高，肋片效率愈低。
+    3. 肋片厚度：肋片愈厚，肋片效率愈高。
+    4. 表面传热系数：表面传热系数愈大，肋片效率愈低。
+
+    批注：$mH=\sqrt{\dfrac{hP}{\lambda A_c}}H=\sqrt{\dfrac{2h}{\lambda\delta}}H$，$\eta_f=\dfrac{\mathrm{th}(mH)}{mH}$。
+
+!!! note "【2-80】（中国石油大学〈华东〉2005—2006 学年第 2 学期期末考试试题）两块厚度相同的无限大平壁，分别由金属铜和木头制成。若保持其两侧表面温度对应相等，那么，在常物性、稳态导热的情况下两平壁内的温度分布是否相同？为什么？"
+    相同。因为对于常物性、无内热源的无限大平壁的稳态导热，第一类边界条件下其温度分布仅取决于边界温度，而与材料的导热系数无关。
+
+### 教材例题与肋片的选用
+
+!!! note "例题 2-7  温度计套管测温误差的分析（教材 2.4.3，页边批注：这是肋片模型）"
+    压气机设备的储气筒里的空气温度用一支插入装油的铁套管中的玻璃水银温度计来测量。已知温度计的读数为 100℃，储气筒与温度计套管连接处的温度 $t_0=50\,^\circ\mathrm{C}$，套管高 $H=140\ \mathrm{mm}$、壁厚 $\delta=1\ \mathrm{mm}$、管材导热系数 $\lambda=58.2\ \mathrm{W/(m\cdot K)}$，套管外表面的表面传热系数 $h=29.1\ \mathrm{W/(m^2\cdot K)}$。试分析：(1) 温度计的读数能否准确地代表被测地点处的空气温度；(2) 如果不能，分析其误差有多大。
+
+    **分析**：由于温度计的感温泡与套管顶部直接接触，可以认为温度计的读数就是套管顶端的壁面温度 $t_H$。温度计套管与其四周环境之间发生着三种方式的热量传递，即 ① 从套管顶端向根部的导热，② 从压缩空气向套管外表面的对流传热，③ 从套管外表面向储气筒筒身的辐射传热。稳态时，套管从压缩空气获得的热流量正好等于套筒向筒身的导热及辐射传热之和（$\Phi_{\text{对流}}=\Phi_{\text{导热}}+\Phi_{\text{辐射}}$）。因而，套管的壁面温度必然低于压缩空气的温度，即存在着测温误差。
+
+    套管中每一截面上的温度可认为是相等的，因而温度计套管可以看成截面积为 $\pi d\delta$ 的一等截面直肋（$d$ 为套管直径）。所谓测温误差，就是套管顶端的过余温度 $\theta_H=t_H-t_f$，此处 $t_f$ 是筒内空气的温度。
+
+    **假设**：通过上述分析，可以将所研究的问题看成一维稳态等截面直肋的导热问题，采用肋片分析中的各项假定。
+
+    **计算**：据式（2-50）有
+
+    $$
+    t_H-t_f=\frac{t_0-t_f}{\mathrm{ch}(mH)},\qquad m=\sqrt{\frac{hP}{\lambda A_c}}=\sqrt{\frac{h}{\lambda\delta}}\quad(P=\pi d,\ A_c=\pi d\delta)
+    $$
+
+    $mH=\sqrt{\dfrac{h}{\lambda\delta}}H=3.13$，解得 $t_f=104.7\,^\circ\mathrm{C}$，误差 $t_f-t_H=4.7\,^\circ\mathrm{C}$。
+
+    批注：减小 $t_H-t_f$ 要 $\mathrm{ch}(mH)\uparrow$，即 $mH\uparrow$：$\lambda\downarrow$（导热系数小）、$H\uparrow$（管高增大）、$\delta\downarrow$（壁厚减小）、$h\uparrow$（对流换热增强）。**套管温度计与增加肋片是相反过程，要减少热量损失。**
+
+!!! key-point "肋片的选用：加肋片一定有利吗？（教材 2.4.4）"
+    为了增加传热量，可以采用增加传热面积的方法。增加肋片是在一定的材料消耗下极大限度地增加传热面积的有效方法。另外，采用肋片后增加了通过固体的导热热阻，此时总传热系数可能会受到影响。所以是否采用在基础表面上增加肋片取决于加肋片后总的传热阻力是增加还是减小。增加肋片加大了对流传热面积，有利于减小总面积热阻，但是肋片增加了固体导热阻力。因此，增加肋片是否有利取决于肋片的导热阻力（用 $\dfrac{\delta}{\lambda}$ 表示）与表面对流传热阻力（用 $\dfrac{1}{h}$ 表示）之比。
+
+    这一比值 $\dfrac{h\delta}{\lambda}$ 构成一个量纲为一的数，称为毕渥数，记为 $Bi$。**对等截面的直肋，当 $Bi\le0.25$ 时（$\delta$ 为肋片的半厚），加肋总是有利的。** 一般工程应用中，肋片总是用导热系数高的金属做成，当换热介质为空气时，采用肋片对强化传热总是有效的，例如空调器的蒸发器、冷凝器中的整体式翅片，航空发动机叶片尾部的针肋——短的圆柱形或方形的直肋。
+
+    批注：增加/减小传热阻力；$\delta/\lambda$ 与 $1/h$ 比较，即 $Bi=\dfrac{h\delta}{\lambda}$；$Bi\le$ 某值加肋有利。
+
+!!! note "例题 2-9  平板式太阳能集热器的平板温度场分析"
+    平板式太阳能集热器的一种简单的吸热板结构：吸热板面向太阳的一面涂有一层对太阳辐射吸收比很高的材料，吸热板的背面设置了一组平行的管子，其内通冷却水以吸收太阳辐射，管子之间则充满绝热材料。吸热板的正面在接受太阳辐射的同时受到环境的冷却，设净吸收的太阳辐射为 $q_r$，表面传热系数为 $h$，空气温度为 $t_\infty$，管子与吸热板结合处的温度为 $t_0$，试写出确定吸热板中温度分布的数学描写并求解之。
+
+    **假设**：(1) 在垂直于纸面方向管板的长度远大于其厚度，因而可以取一个截面来研究；(2) 任意两根相邻冷却水管间的温度分布可以认为是一样的；(3) 吸热板背面绝热良好，因而背面相当于对称面；(4) 相邻两冷却水管间吸热板的温度分布关于中间截面对称，因而中间截面也是一个绝热面；(5) $\delta/\lambda\ll1/h$，因而任一 $x$ 截面处沿厚度方向的温度变化可以不计。
+
+    **分析**：经过上述假设，问题就成为等截面直肋（管间距 $s$，对称面绝热，故取 $s/2$ 为肋高）中的导热问题，采用分析肋片导热时的前三个假设。
+
+    **推导**：把表面散热与吸收的太阳辐射合并成源项（能量平衡：$(\Phi_x-\Phi_{x+\mathrm{d}x})+\Phi_{\text{sun}}=\Phi_{\text{对流}}$）：
+
+    $$
+    \Phi_s=hP\,\mathrm{d}x\,(t-t_\infty)-q_rP\,\mathrm{d}x,\qquad
+    \dot\Phi=\frac{-\Phi_s}{A_c\,\mathrm{d}x}=\frac{-hP(t-t_\infty)+q_rP}{A_c}=-\frac{hP}{A_c}\left(t-t_\infty-\frac{q_r}{h}\right)
+    $$
+
+    肋片的导热微分方程与边界条件为 $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$；$x=0,\ t=t_0$；$x=\dfrac{s}{2},\ \dfrac{\mathrm{d}t}{\mathrm{d}x}=0$。代入得
+
+    $$
+    \frac{\mathrm{d}^2t}{\mathrm{d}x^2}=\frac{hP}{\lambda A_c}\left(t-t_\infty-\frac{q_r}{h}\right)
+    $$
+
+    为使该式成为齐次方程，定义 $\theta=t-t_\infty-\dfrac{q_r}{h}$，$m^2=\dfrac{hP}{\lambda A_c}$，于是 $\dfrac{\mathrm{d}^2\theta}{\mathrm{d}x^2}=m^2\theta$；边界 $x=0,\ \theta=\theta_0=t_0-t_\infty-\dfrac{q_r}{h}$；$x=\dfrac{s}{2},\ \dfrac{\mathrm{d}\theta}{\mathrm{d}x}=0$。通解 $\theta=c_1e^{mx}+c_2e^{-mx}$，解出
+
+    $$
+    \theta=\theta_0\frac{\mathrm{ch}[m(x-H)]}{\mathrm{ch}(mH)}\ \Big|_{H=s/2}=\theta_0\frac{\mathrm{ch}\left[m\left(x-\frac{s}{2}\right)\right]}{\mathrm{ch}\left(m\frac{s}{2}\right)}
+    $$
+
+    **讨论**：与前面分析的等截面直肋的不同在于增加了表面的辐射吸热量，但引入过余温度使方程齐次化后，得到完全相同的数学描写，可见过余温度概念的重要性。另外，由于对称性，本例中肋片顶端绝热是严格的条件，而不是近似的假设。
 
 ---
 
@@ -163,7 +741,312 @@
     集总参数法、一维非稳态分析解、正规状况。3.4 老师明确不考，3.5 前人整理为不考，3.3 要求很低。
 
 !!! warning "施工中"
-    本章笔记正在整理中，敬请期待。
+    正文讲解还没写，目前先转录了笔记扫描件里的理论要点、推导、作业和考研真题，原样转录，题号和出处沿用笔记；标“补算”“核对”的是转录时补充的内容。
+
+### 非稳态导热的特点与类型
+
+!!! definition "非稳态导热"
+    物体的温度随时间而变化的导热过程称非稳态导热。
+
+    **特点**：非稳态导热过程中，在与热流量方向相垂直的不同截面上热流量不相等，这是非稳态导热区别于稳态导热的一个特点。由于在热量传递的路径上，物体各处温度的变化要积聚或消耗能量，所以在热流量传递的方向上热流量 $\Phi$ 不恒定。（在热量传递方向上，不同位置的导热量不同。）
+
+    **热扩散率** $a=\dfrac{\lambda}{\rho c}$，单位 $\mathrm{m^2/s}$，是物性参数，表征物体传递温度变化的能力，亦称导温系数。热扩散率取决于 $\lambda$ 和 $\rho c$ 的综合影响，所以尽管在 20℃ 时，水的导热系数约为空气的 23 倍，但 $(\rho c)_{\text{空气}}=1211\ \mathrm{J/(m^3\cdot K)}$，远小于水的 $(\rho c)$（约为 $4.2\times10^6\ \mathrm{J/(m^3\cdot K)}$）。因此，在不考虑对流时，在非稳态导热状态下，同样厚度的水层和空气层要达到相同的温度场，空气层要比水层约快 160 倍。一般情况下，稳态导热的温度分布取决于物体的导热系数 $\lambda$，但**非稳态导热的温度分布则不仅取决于导热系数 $\lambda$，还取决于热扩散率 $a$。**
+
+!!! note "平壁突然加热的温度场变化过程（教材图 3-1）"
+    设一平壁，初值温度 $t_0$，令其左侧的表面温度突然升高到 $t_1$ 并保持不变，而右侧仍与温度为 $t_0$ 的空气接触。物体与高温表面靠近部分的温度很快上升，而其余部分仍保持原来的 $t_0$；随着时间的推移，温度变化的波及范围扩大，到某一时间后，右侧表面温度也逐渐升高；最后温度分布保持恒定（若 $\lambda$ 等于常数，则为直线）。
+
+    由此可见，非稳态导热过程中存在着右侧面参与换热与不参与换热的两个不同阶段，即**非正规状况阶段**和**正规状况阶段**：
+
+    1. **非正规状况阶段**：温度分布显现出部分为非稳态导热规律控制区和部分为初始温度区的混合分布，即在此阶段物体温度分布受初始温度分布的影响较大。
+    2. **正规状况阶段**：当右侧面参与换热以后，物体中的温度分布不受初始温度影响，主要取决于边界条件。此时，非稳态导热过程进入到正规状况阶段。正规状况阶段的温度变化规律是本章讨论的重点。
+
+!!! key-point "毕渥数与三种情形（第三类边界条件下的平板，厚 $2\delta$）"
+    第三类边界条件：$h(t_w-t_f)=-\lambda\left(\dfrac{\partial t}{\partial x}\right)_w$（右壁）。
+
+    $$
+    Bi=\frac{\delta/\lambda}{1/h}=\frac{h\delta}{\lambda}
+    $$
+
+    毕渥数属特征数（准则数），出现在特征数定义式中的几何长度称为特征长度，一般用符号 $l$ 表示，此处以平板的半厚作为特征长度，即取 $l=\delta$。物理意义：**$Bi$ 的大小反映了物体在非稳态条件下内部温度场的分布规律**；即固体内部单位面积导热热阻与换热热阻之比。
+
+    | 情形 | 条件 | 特点 |
+    |------|------|------|
+    | (a) | $\dfrac{\delta}{\lambda}\ll\dfrac1h$（$Bi\to0$） | 导热热阻小，固体内部各点均匀，任一时刻温度分布均匀，温度只是时间的函数 $t=f(\tau)$，这就是**集总参数法** |
+    | (b) | $\dfrac{\delta}{\lambda}\gg\dfrac1h$（$Bi\to\infty$） | 换热热阻小，相当于第一类边界条件，表面温度 $t_w=t_\infty$ |
+    | (c) | $\dfrac{\delta}{\lambda}\sim\dfrac1h$（$Bi\sim O(1)$） | 介于两者之间，是本章第 3.3 节介绍的内容 |
+
+### 集总参数法（零维问题）
+
+!!! key-point "集总参数法：公式推导"
+    当固体内的 $\delta/\lambda\ll1/h$ 时，固体内的温度趋于一致，此时可认为整个固体在同一瞬间均处于同一温度下，这时需求解的温度仅是时间的一元函数，而与坐标无关。这种忽略物体内部导热热阻的简化分析方法称为集中参数法。如果物体的导热系数相当大，或者几何尺寸相当小，或者表面传热系数极低，则其非稳态导热都可能属于这一类型的问题。
+
+    导热微分方程 $\dfrac{\partial t}{\partial\tau}=a\nabla^2t+\dfrac{\dot\Phi}{\rho c}$ 忽略坐标项，$\dfrac{\mathrm{d}t}{\mathrm{d}\tau}=\dfrac{\dot\Phi}{\rho c}$，这里 $\dot\Phi$ 是广义热源：$\dot\Phi V=Ah(t_\infty-t)$（放热为负，即散热源）。于是
+
+    $$
+    \rho cV\frac{\mathrm{d}t}{\mathrm{d}\tau}=hA(t_\infty-t)\ \xrightarrow{\ \theta=t-t_\infty\ }\ \rho cV\frac{\mathrm{d}\theta}{\mathrm{d}\tau}=-hA\theta,\qquad\theta(0)=t_0-t_\infty=\theta_0
+    $$
+
+    分离变量积分：$\displaystyle\int_{\theta_0}^{\theta}\frac{\mathrm{d}\theta}{\theta}=-\int_0^\tau\frac{hA}{\rho cV}\mathrm{d}\tau$，得 $\ln\dfrac{\theta}{\theta_0}=-\dfrac{hA}{\rho cV}\tau$，
+
+    $$
+    \frac{\theta}{\theta_0}=\frac{t-t_\infty}{t_0-t_\infty}=\exp\left(-\frac{hA}{\rho cV}\tau\right)
+    $$
+
+    特征长度 $l_c=V/A$。指数部分可化为傅里叶数与毕渥数的乘积：
+
+    $$
+    \frac{hA}{\rho cV}\tau=\frac{hl_c}{\lambda}\cdot\frac{\lambda}{\rho c}\cdot\frac{\tau}{l_c^2}=Bi\cdot\frac{a\tau}{l_c^2}=Bi\cdot Fo\quad\Rightarrow\quad\frac{\theta}{\theta_0}=\exp(-Bi\cdot Fo)
+    $$
+
+    - **时间常数** $\tau_c=\dfrac{\rho cV}{hA}$，当 $\tau=\tau_c$ 时 $\dfrac{\theta}{\theta_0}=e^{-1}=36.8\%$。（$Bi\cdot Fo=1$ 对应此点。）
+    - **瞬时热流量**：$\Phi=-\rho cV\dfrac{\mathrm{d}t}{\mathrm{d}\tau}=hA(t-t_\infty)=\theta_0hA\exp(-Bi\cdot Fo)$，也就是 $(t_0-t_\infty)hA\exp(-Bi\cdot Fo)$。
+    - **$0\sim\tau$ 传递的总热量**：
+
+    $$
+    Q_\tau=\int_0^\tau\Phi\,\mathrm{d}\tau=(t_0-t_\infty)\rho cV\left[1-\exp(-Bi\cdot Fo)\right]=\rho cV(t_0-t)=\theta_0\rho cV\left(1-\frac{\theta}{\theta_0}\right)
+    $$
+
+    此式既适用于物体被加热的情形，又适用于物体被冷却的情形。物体内的温度分布确实只与时间 $\tau$ 有关，而与空间坐标无关，并且温度分布既与导热系数 $\lambda$ 有关，又与热扩散率 $a$ 有关。
+
+!!! tip "毕渥数与傅里叶数的物理意义；集总参数法的适用范围"
+    - **毕渥数 $Bi$**：表征固体内部单位导热面积上的导热热阻与单位面积上的换热热阻（即外部热阻）之比，$Bi=\dfrac{l/\lambda}{1/h}$。$Bi$ 小，表示内部热阻小、外部热阻越大，此时采用集总参数法求解为合适。物理意义：$Bi$ 的大小反映了物体在非稳态条件下，物体内温度场的分布规律。
+    - **傅里叶数 $Fo$**：表征非稳态过程进行深度的无量纲时间，$Fo=\dfrac{\tau}{l^2/a}=\dfrac{a\tau}{l^2}$。分子 $\tau$ 是从边界上开始发生热扰动的时刻起到所计算时刻为止的时间间隔，分母可视为边界上发生的热扰动穿过一定厚度的固体层扩散到 $l^2$ 的面积上所需的时间。物理意义：表示非稳态热过程进行的程度，$Fo$ 越大，热扰动就越深入地传播到物体内部，因而物体内各点的温度越接近周围介质的温度。
+    - **适用范围**：对于平板、圆柱和球的一维第三类边界条件下的导热问题，当特征长度 $l=\delta$（厚度为 $2\delta$ 的平板）、$l=R$（圆柱）、$l=R$（球）时，$Bi=\dfrac{hl}{\lambda}\le0.1$，适用集中参数法。若特征长度 $l$ 按 $V/A$ 计算，则对于平板、圆柱与球分别是半径的 1/2 和 1/3，适用范围也可放宽至 $Bi_V=\dfrac{h(V/A)}{\lambda}\le0.1$。（笔记批注：$Bi_V\le0.1\ /\ 0.05\ /\ 0.033$，分别对应平板 / 圆柱 / 球。）
+
+### 一维非稳态导热分析解
+
+!!! note "无限大平板（厚 $2\delta$，两侧对流）的数学描写"
+    初始时刻温度为 $t_0$，环境温度 $t_\infty$，表面传热系数 $h$：
+
+    $$
+    \begin{cases}
+    \dfrac{\partial t}{\partial\tau}=a\dfrac{\partial^2t}{\partial x^2} & (0<x<\delta,\ \tau>0)\\[2mm]
+    t|_{\tau=0}=t_0 & (0\le x\le\delta)\\[1mm]
+    \dfrac{\partial t}{\partial x}\Big|_{x=0}=0\\[1mm]
+    h(t-t_\infty)|_{x=\delta}=-\lambda\dfrac{\partial t}{\partial x}\Big|_{x=\delta}
+    \end{cases}
+    $$
+
+    可以看出，$t=f(a,\tau,\lambda,\delta,h,x)$。引入无量纲温度 $\Theta=\dfrac{\theta}{\theta_0}=\dfrac{t-t_\infty}{t_0-t_\infty}$、无量纲坐标 $X=\dfrac{x}{\delta}$、无量纲时间 $Fo=\dfrac{a\tau}{\delta^2}$，方程化为
+
+    $$
+    \frac{\partial\Theta}{\partial Fo}=\frac{\partial^2\Theta}{\partial X^2},\quad\Theta|_{Fo=0}=1,\quad\frac{\partial\Theta}{\partial X}\Big|_{X=0}=0,\quad-Bi\,\Theta|_{X=1}=\frac{\partial\Theta}{\partial X}\Big|_{X=1}
+    $$
+
+    于是 $\Theta=f(Bi,Fo,X)$：变量个数大大减少。
+
+!!! tip "非稳态导热正规状况阶段的工程计算方法"
+    当 $Fo>0.2$ 时，可采用上述分析公式求得非稳态物体的温度场及交换的热量，也可采用拟合公式法和图线法求得。
+
+    1. **诺模图**：工程技术中，为便于计算，采用按分析解的级数第一项绘制的一些图线，叫诺模图。
+    2. **海斯勒图**：诺模图中用以确定 $\theta/\theta_0$ 随 $Fo$ 及 $Bi$ 变化的曲线。首先给出 $\theta_m/\theta_0$ 随 $Fo$ 及 $Bi$ 变化的曲线（此时 $x/\delta=0$），然后确定 $\theta/\theta_m$ 的值，于是平板中任意一点的 $\theta/\theta_0$ 值便为 $\dfrac{\theta}{\theta_0}=\dfrac{\theta_m}{\theta_0}\cdot\dfrac{\theta}{\theta_m}$（$\theta_m$：平板中心的过余温度）。同样，从初始时刻到时刻 $\tau$ 物体与环境间所交换的热量，可作出 $\dfrac{Q}{Q_0}=f(Fo,Bi)$ 的曲线。图线法计算非稳态导热正规状况的优点是简洁方便，缺点是准确度有限，误差较大。
+
+!!! tip "$Bi$ 与 $Fo$ 对温度场的影响"
+    - **傅里叶数 $Fo$**：物体中各点的过余温度随时间 $\tau$ 的增加而减小，而 $Fo$ 与 $\tau$ 成正比，所以物体中各点过余温度亦随 $Fo$ 的增大而减小。（$\tau\uparrow\to Fo\uparrow\to\dfrac{\theta}{\theta_0}=\exp(-Bi\cdot Fo)\downarrow$，热扰动深入。）
+    - **毕渥数 $Bi$**：$Fo$ 相同时，$Bi$ 越大，$\dfrac{\theta_m}{\theta_0}$ 越小。因为 $Bi$ 越大，意味着固体表面的换热条件越强，导致物体的中心温度越迅速地接近周围介质的温度。在极限情况下，$Bi\to\infty$ 时，意味着在过程开始瞬间物体表面温度就达到介质温度，物体中心温度变化也最迅速，所以在诺模图中 $1/Bi=0$ 时的线就是壁面温度保持恒定的第一类边界条件的解。
+    - 当 $\dfrac1{Bi}>10$（即 $Bi<0.1$）时，截面上的过余温度差小于 5%；当 $Bi$ 下限一直推到 0.01 时，其分析解与集中参数法的解相差极微。
+    - 由此可见：介质温度恒定的第三类边界条件下的分析解，当 $Bi\to\infty$ 时，转化为第一类边界条件下的解，$Bi\to0$ 时，则与集中参数法的解相同。
+
+### 半无限大物体的非稳态导热
+
+!!! definition "半无限大物体"
+    几何上是指从 $x=0$ 的界面开始可以向正的 $x$ 方向及向上、向下两个方向无限延伸的物体。实际中不存在该物体，但研究物体中非稳态导热的初始阶段，可把实物看作半无限大物体处理。如：有限厚度的平板，起初有均匀温度，后其侧表面突然受到热扰动（壁温突然升高到一定值并保持不变；壁面突然受到恒定的热流量密度加热；壁面受到温度恒定的流体的加热或冷却）。当扰动的影响只局限在表面附近，而尚未进入平板内部时，就可视该平板为“半无限大”物体。
+
+    三种边界条件：第一类 $t(0,\tau)=t_w$（温度恒定）；第二类 $q_0=-\lambda\dfrac{\partial t}{\partial x}$（恒定热流 $q_w$）；第三类 $h[t_\infty-t(0,\tau)]=-\lambda\dfrac{\partial t}{\partial x}$（与 $t_\infty$ 流体加热）。
+
+!!! key-point "第一类边界条件下的分析解"
+    初始温度均匀为 $t_0$，当 $\tau=0$ 时 $x=0$ 侧表面温度突然升高到 $t_w$ 并保持不变。数学描写：$\dfrac{\partial t}{\partial\tau}=a\dfrac{\partial^2t}{\partial x^2}\ (0<x<\infty)$；$\tau=0,\ t(x,\tau)=t_0$；$x\to\infty,\ t\to t_0$；$x=0,\ t=t_w$（边界条件）。解为
+
+    $$
+    \frac{\theta}{\theta_0}=\frac{t-t_w}{t_0-t_w}=\frac{2}{\sqrt\pi}\int_0^{\eta}e^{-\eta^2}\mathrm{d}\eta=\mathrm{erf}\left(\frac{x}{2\sqrt{a\tau}}\right)=\mathrm{erf}\,\eta,\qquad\eta=\frac{x}{2\sqrt{a\tau}}
+    $$
+
+    $\mathrm{erf}\,\eta$ 称为误差函数，它随 $\eta$ 的变化而变化，当 $\eta=2$ 时，$\theta/\theta_0=0.9953$，就是说当 $\eta\ge2$，即 $\dfrac{x}{2\sqrt{a\tau}}\ge2$ 时，该处 $x$ 的温度仍认为等于 $t_0$。由此得到两个重要参数：
+
+    1. **从几何位置上说**，若 $x\ge4\sqrt{a\tau}$，则 $\tau$ 时 $x$ 处的温度可认为未发生变化。所以，对初始温度均匀且厚为 $2\delta$ 的平板，当其一侧温度突然变化到另一恒定温度时，若 $\delta\ge4\sqrt{a\tau}$，则在 $\tau$ 时刻之前该平板中瞬时温度场的计算可采用半无限大物体模型处理。
+    2. **从时间上看**，如果 $\tau\le\dfrac{x^2}{16a}$，则此时 $x$ 处的温度可认为完全不变，所以把 $\dfrac{x^2}{16a}$ 视为**惰性时间**，即当 $\tau<\dfrac{x^2}{16a}$ 时 $x$ 处的温度可认为仍等于 $t_0$，物体中的非稳态导热可以作为半无限大物体来处理。
+
+!!! key-point "半无限大物体的导热量（第一类边界条件）"
+    物体中任意一点的热流密度：
+
+    $$
+    q_x=-\lambda\frac{\partial t}{\partial x}=-\lambda(t_0-t_w)\frac{\partial}{\partial x}(\mathrm{erf}\,\eta)=\lambda\frac{t_w-t_0}{\sqrt{\pi a\tau}}e^{-x^2/(4a\tau)}
+    $$
+
+    则表面上的热流密度为 $q_w=\lambda\dfrac{t_w-t_0}{\sqrt{\pi a\tau}}$。在时间 $[0,\tau]$ 内，半无限大物体表面与外界的换热量：
+
+    $$
+    Q=A\int_0^\tau q_w\,\mathrm{d}\tau=A\int_0^\tau\frac{\lambda(t_w-t_0)}{\sqrt{\pi a\tau}}\mathrm{d}\tau=2A\sqrt{\frac{\tau}{\pi}}\sqrt{\rho c\lambda}\,(t_w-t_0)
+    $$
+
+    由此可见，半无限大物体在第一类边界条件影响下被加热或冷却时，界面上的瞬时热流密度与时间的平方根成反比，而总的导热量与时间的平方根成正比。在时间 $[0,\tau]$ 内交换的总热量则正比于 $\sqrt{\rho c\lambda}$，**$\sqrt{\rho c\lambda}$ 称为吸热系数**，表示物体向其接触的高温物体吸热的能力。（批注：导温 $a=\dfrac{\lambda}{\rho c}$，吸热系数 $\sqrt{\rho c\lambda}$ 向高温吸热。）
+
+!!! tip "非稳态导热问题求解思路"
+    1. 解一维非稳态导热问题的基本思路：(1) 首先，用毕渥数 $Bi$ 检验是否满足集中参数法的条件，若性质所属于 $h$ 或 $\delta$ 未知，可先按集中参数法求解，然后校核是否满足集中参数法的条件。(2) 若不能用集总参数法，可采用分析解法（诺模图法或近似公式法）。(3) 若前两种方法均不能求解，则采用数值解法。
+    2. 多维非稳态导热问题的求解：二维或三维非稳态导热问题的求解在一定条件下可以转化为几个一维问题解析解的乘积。方法如下：(1) 先判断是否满足乘积解法的条件。(2) 合理将一个多维问题分解成几个一维问题，用乘积解法求解。
+
+### 作业与真题
+
+!!! note "【3-1】（华中科技大学 2006 年考研试题）什么是时间常数？试说明时间常数对动态温度测量精确度的影响。"
+    时间常数 $\tau_c=\dfrac{\rho cV}{hA}$，表示物体反映外界温度变化快慢的能力。时间常数越小，动态温度测量越精确。（$\tau_c\downarrow$ 则响应更灵敏；$\dfrac{\theta}{\theta_0}=e^{-\frac{hA}{\rho cV}\tau}$。）
+
+!!! note "【3-2】（华中科技大学 2006 年考研试题）将一初始温度为 $T_0$ 的固体，突然置于壁面和空气温度均为 $T_\infty$ 的大房间里，空气和固体间的对流表面传热系数为 $h$，固体体积为 $V$，表面积为 $A$，密度为 $\rho$，比热容为 $c$，可认为是黑体，若假设固体内部温度分布均匀（集总参数），考虑辐射、对流和非稳态导热，写出固体温度 $T$ 随时间 $\tau$ 变化的微分方程。"
+    $\dfrac{\mathrm{d}T}{\mathrm{d}\tau}=\dfrac{\dot\Phi}{\rho c}$，$\Phi_s=\sigma A\left(T^4-T_\infty^4\right)+hA(T-T_\infty)$，$\dot\Phi=\dfrac{-\Phi_s}{V}$，所以
+
+    $$
+    \frac{\mathrm{d}T}{\mathrm{d}\tau}=-\frac{\sigma A\left(T^4-T_\infty^4\right)+hA(T-T_\infty)}{\rho cV},\qquad\tau=0,\ T=T_0;\ \tau\to\infty,\ T\to T_\infty
+    $$
+
+!!! note "【3-3】（华中科技大学 2005 年考研试题）非周期性的加热或冷却过程可以分为哪两个阶段，它们各自有什么特征？"
+    非周期性的加热或冷却过程可以分为非正规状况阶段和正规状况阶段。前者的温度分布依然受初始温度分布的影响，也就是说热扰动还没有扩散到整个系统，系统中仍然存在着初始状态，此时的温度场必须用无穷级数加以描述；而后者却是热扰动已经扩散到了整个系统中，系统中各个地方的温度随时间变化，此时温度分布可以用初等函数加以描述（实际是无穷级数的第一项）。（批注：边界条件决定正规状况。）
+
+!!! note "【3-4】（华中科技大学 2005 年考研试题）写出 $Bi$ 数的定义式并解释其意义。在 $Bi\to0$ 的情况，一初始温度为 $t_0$ 的平面突然置于温度为 $t_\infty$ 的流体中冷却，如图 3-4 所示。粗略画出 $\tau=\tau_1>0$ 和 $\tau=\infty$ 时平板附近的流体和平板的温度分布。"
+    $Bi=\dfrac{hl}{\lambda}$，是物体单位面积导热热阻与换热热阻之比，体现物体在非稳态下的温度分布。$Bi\to0$（工程上 $Bi<0.1$）：集总参数法，板内温度均匀，随时间整体下降，最终趋于 $t_\infty$。
+
+!!! note "【3-5】（华中科技大学 2005 年考研试题）有一直径为 3 mm 的钢球，其密度为 $7701\ \mathrm{kg/m^3}$，比热容 $460\ \mathrm{J/(kg\cdot ^\circ C)}$，导热系数 $23\ \mathrm{W/(m\cdot K)}$。今钢球在炉内加热至 $t_1=500\,^\circ\mathrm{C}$ 后，突然放置在 $t_\infty=20\,^\circ\mathrm{C}$ 的环境中冷却，测得钢球与环境间的换热系数为 $78\ \mathrm{W/(m^2\cdot ^\circ C)}$，试计算钢球冷却到 100℃ 所需要的时间。"
+    球：$\dfrac{V}{A}=\dfrac{\frac43\pi R^3}{4\pi R^2}=\dfrac13R$，$R=1.5\times10^{-3}\ \mathrm{m}$。先验证集总参数条件：
+
+    $$
+    Bi=\frac{hR}{\lambda}=\frac{78\times1.5\times10^{-3}}{23}<0.1\ \Rightarrow\ \text{可用集总参数法}
+    $$
+
+    $$
+    \frac{\theta}{\theta_0}=e^{-\frac{hA}{\rho cV}\tau}\ \Rightarrow\ \frac{100-20}{500-20}=\exp\left(-\frac{78}{7701\times460}\cdot\frac{3}{1.5\times10^{-3}}\tau\right)
+    $$
+
+    $$
+    \tau=\ln\frac{480}{80}\times\frac{1.5\times10^{-3}}{3}\times\frac{7701\times460}{78}=40.7\ \mathrm{s}
+    $$
+
+!!! note "【3-6】（华中科技大学 2004 年考研试题）一金属圆柱体直径 $d=100\ \mathrm{mm}$，长度为 $l=50\ \mathrm{mm}$，密度为 $7800\ \mathrm{kg/m^3}$，比热为 $460\ \mathrm{J/(kg\cdot K)}$。柱体初始温度为 700℃。若 $\tau\ge0\ \mathrm s$ 时其下底面与温度为 100℃ 的油一直保持接触，对流表面传热系数为 $h_1=200\ \mathrm{W/(m^2\cdot K)}$，其余表面绝热；$\tau\ge120\ \mathrm s$ 时，上表面再同时与温度为 20℃ 的空气保持接触，对流表面传热系数为 $h_2=40\ \mathrm{W/(m^2\cdot K)}$，而侧面仍维持绝热。假定圆柱体的导热热阻很小，同一瞬间圆柱体温度均一致，求：(1) $\tau=120\ \mathrm s$ 时圆柱体的温度。(2) $\tau=600\ \mathrm s$ 时圆柱体的温度。(3) 热平衡时圆柱体的温度。"
+    (1) 直接能量守恒：$\rho cV\dfrac{\mathrm{d}t}{\mathrm{d}\tau}=h_1A(t_0-t)$（这里 $t_0=100$℃ 是油温）。令 $\theta=t-t_0$，$\dfrac{\theta}{\theta_0}=\exp\left(-\dfrac{h_1A}{\rho cV}\tau\right)$；$V=\dfrac{\pi d^2}{4}l$，$A=\dfrac{\pi d^2}{4}$，$\dfrac{A}{V}=\dfrac1l=20\ \mathrm{m^{-1}}$。$\tau=120\ \mathrm s$ 时 $\dfrac{\theta}{\theta_0}=\exp\left(-\dfrac{200\times20\times120}{7800\times460}\right)=0.875$，$\theta_0=600\,^\circ\mathrm{C}$，所以 $t=100+0.875\times600\approx625\,^\circ\mathrm{C}$。
+
+    (2) $\tau\ge120\ \mathrm s$ 后上下两面同时换热，$\Phi_s=h_1A(t_0-t)+h_2A(t_1-t)$（$t_0=100$℃ 油温，$t_1=20$℃ 空气温度）：
+
+    $$
+    \frac{\mathrm{d}t}{\mathrm{d}\tau}=-\frac{h_1+h_2}{\rho cl}\left[t-\frac{h_1t_0+h_2t_1}{h_1+h_2}\right]
+    $$
+
+    令 $\phi=t-\dfrac{h_1t_0+h_2t_1}{h_1+h_2}$，则 $\dfrac{\phi}{\phi_0}=\exp\left(-\dfrac{h_1+h_2}{\rho cl}\tau'\right)$，$\tau'=600-120=480\ \mathrm s$（过程时间）。$\phi_0=625-86.7=538$，$\phi=0.526\phi_0\approx284$，所以 $t=\phi+\dfrac{h_1t_0+h_2t_1}{h_1+h_2}\approx369\,^\circ\mathrm{C}$（原笔记结果；用 86.7 重算约 370℃）。
+
+    (3) 热平衡时 $\tau'\to\infty$，$\phi=0$（或 $\Phi_s=0$：$h_1(t_0-t)+h_2(t_1-t)=0$），
+
+    $$
+    t=\frac{h_1t_0+h_2t_1}{h_1+h_2}=\frac{200\times100+40\times20}{240}\approx86.7\,^\circ\mathrm{C}
+    $$
+
+    （原笔记写作 85℃，是取整，精确值约 86.7℃。）
+
+!!! note "【3-7】（北京科技大学 2008 年考研试题）有一体积为 $V$、表面积为 $A_s$ 的物体。假设物体内部导热热阻很小，可以忽略，则物体在同一时刻各点的温度相同。物体与温度为 $t_f$ 的环境发生对流换热，换热系数为 $\alpha$。若物体热导率 $\lambda$、密度 $\rho$ 和比热 $c$ 均为已知常数，且物体初始温度为 $t_0$。请推导物体温度随时间的变化函数 $t=f(\tau)$。"
+    集总参数法：$\dfrac{\theta}{\theta_0}=\exp\left(-\dfrac{\alpha A_s}{\rho cV}\tau\right)=\dfrac{t-t_f}{t_0-t_f}$，所以
+
+    $$
+    t=t_f+(t_0-t_f)\exp\left(-\frac{\alpha A_s}{\rho cV}\tau\right)=f(\tau)
+    $$
+
+!!! note "【3-8】（北京科技大学 2007 年考研试题）在用裸露热电偶测定气流的非稳定温度场时，怎样可以改善热电偶的温度响应特性？"
+    在用裸露热电偶测定气流温度的场合，热电偶的时间常数是说明热电偶对流体温度变化响应快慢的指标。时间常数 $\tau_c=\dfrac{\rho cV}{hA}$，时间常数越小，热电偶越能迅速反映出流体温度的变化。$\tau_c$ 不仅取决于热电偶的几何参数 $V/A$，物性条件 $\rho c$，还与换热条件 $h$ 有关。从物理意义上说，热电偶对流体温度变化反应的快慢取决于自身的热容量 $\rho cV$ 及表面换热条件 $hA$。热容量越大，温度变化得越慢；表面换热条件越好，单位时间内传递的热量越多，则热电偶的温度越迅速接近被测流体的温度。
+
+    批注：热容量 $\rho cV$（$\sqrt{\rho c\lambda}$ 吸热系数）；换热条件 $hA$（$\downarrow$ 则反应变差）。
+
+!!! note "【3-9】（北京科技大学 2007 年考研试题）采用集中参数法求解物体非稳态导热时，需满足什么条件？说明为什么要满足此条件。"
+    采用集中参数法求解物体非稳态导热时需满足 $Bi=\dfrac{hl}{\lambda}\le0.1$，因为只有当固体内部的导热热阻远小于表面对流换热热阻即毕渥数 $Bi$ 很小时，任何时刻固体内部的温度趋于一致，才能用集中参数法。
+
+!!! note "【3-10】（上海交通大学 2000 年考研试题）判别能否用集中参数法求解非稳态导热问题的准则数是：① $Bi$、② $Fo$、③ $BiFo$。"
+    判别能否用集中参数法求解非稳态导热问题的准则数是毕渥数 $Bi$（$Bi\le0.1$）。
+
+!!! note "【3-11】（上海交通大学 2002 年考研试题）写出 $Bi$ 和 $Fo$ 的组成式，简述其物理意义。"
+    $Bi=\dfrac{\delta h}{\lambda}$，物理意义表示固体内部单位导热面积上的导热热阻与单位表面积上的换热热阻之比，反映物体在非稳态下的温度分布。
+
+    $Fo=\dfrac{a\tau}{l_c^2}$，物理意义表示非稳态过程进行深度的无量纲时间。
+
+!!! note "【3-12】（上海交通大学 2002 年考研试题；编号被遮，按顺序推定）用集中参数法计算下落铝滴的初始冷却速率 $\mathrm{d}T/\mathrm{d}\tau$。若球状铝滴的直径 $d=0.5\ \mathrm{mm}$，初始温度 $T_1=1700\ \mathrm K$，下落速度 $u=1\ \mathrm{m/s}$，铝滴可看成灰体，其表面辐射率（黑度）$\varepsilon=0.2$，密度 $\rho=2100\ \mathrm{kg/m^3}$，比热 $c_p=1100\ \mathrm{J/(kg\cdot K)}$，铝滴所处的环境及空气温度 $T_\infty=300\ \mathrm K$，空气导热系数 $\lambda=0.067\ \mathrm{W/(m\cdot K)}$，运动粘度 $\nu=117.3\times10^{-6}\ \mathrm{m^2/s}$，$Pr=0.70$，空气外掠球体的对流换热规律为 $Nu=2+\left(0.4Re^{0.5}+0.06Re^{0.667}\right)Pr^{0.4}$。"
+    对于可以忽略内阻、温度与空间坐标无关的物体，利用集中参数法可得导热微分方程式 $\dfrac{\mathrm{d}T}{\mathrm{d}\tau}=\dfrac{\dot\Phi}{\rho c}$，其中 $\dot\Phi$ 为广义内热源。考虑铝滴表面换热与表面辐射换热，可得下热平衡方程式：
+
+    $$
+    -\dot\Phi V=Ah(T_1-T_\infty)+A\varepsilon\sigma\left(T_1^4-T_\infty^4\right)
+    $$
+
+    由此可得下落铝滴的冷却速率为：
+
+    $$
+    \frac{\mathrm{d}T}{\mathrm{d}\tau}\bigg|_{\tau=0}=-\frac{A}{V}\cdot\frac{1}{\rho c_p}\left[h(T_1-T_\infty)+\varepsilon\sigma\left(T_1^4-T_\infty^4\right)\right]=-\frac{6}{d\rho c_p}\left[h(T_1-T_\infty)+\varepsilon\sigma\left(T_1^4-T_\infty^4\right)\right]
+    $$
+
+    根据已知条件可知空气外掠球体的雷诺数为 $Re=\dfrac{ud}{\nu}=\dfrac{1\times0.5\times10^{-3}}{117.3\times10^{-6}}=4.2626$，由对流换热规律
+
+    $$
+    Nu=2+\left(0.4\times4.2626^{0.5}+0.06\times4.2626^{0.667}\right)\times0.7^{0.4}=2.8529
+    $$
+
+    （原书解答到此截断。补算：$h=Nu\dfrac{\lambda}{d}=2.8529\times\dfrac{0.067}{0.5\times10^{-3}}\approx382\ \mathrm{W/(m^2\cdot K)}$，$\dfrac{\mathrm{d}T}{\mathrm{d}\tau}\Big|_{\tau=0}\approx-\dfrac{6}{0.5\times10^{-3}\times2100\times1100}\left[382\times1400+0.2\times5.67\times10^{-8}\times(1700^4-300^4)\right]\approx-3.3\times10^3\ \mathrm{K/s}$。）
+
+!!! note "【3-14】（上海交通大学 2001 年考研试题）一直径 10 cm，初温 100℃ 的铜球放入 20℃ 的水中自然冷却，铜的密度为 $8000\ \mathrm{kg/m^3}$，比热为 $380\ \mathrm{J/(kg\cdot K)}$，导热系数为 $400\ \mathrm{W/(m\cdot K)}$，水与铜球的自然换热系数为 $240\ \mathrm{W/(m^2\cdot K)}$，试计算：(1) 时间常数。(2) 球的温度降到 30℃ 所需要的时间。(3) 此时所释放的总热量。"
+    $V=\dfrac43\pi r^3$，$A=4\pi r^2$，$l_c=\dfrac VA=\dfrac13r=\dfrac d6$。先验 $Bi=\dfrac{h\,(d/6)}{\lambda}=\dfrac{240\times0.1/6}{400}=0.01<0.1$，可用集总参数法。
+
+    (1) $\tau_c=\dfrac{\rho cV}{hA}=\dfrac{\rho cd}{6h}=\dfrac{8000\times380\times0.1}{6\times240}\approx211\ \mathrm s$（补算）。
+
+    (2) $\dfrac{\theta}{\theta_0}=\exp\left(-\dfrac{hA}{\rho cV}\tau\right)=\exp\left(-\dfrac{6h}{\rho cd}\tau\right)$，$\dfrac{30-20}{100-20}=0.125$，$\tau=\tau_c\ln8\approx439\ \mathrm s$（补算）。
+
+    (3) $Q=c\rho V(t_0-t)=c\rho\dfrac43\pi r^3(t_0-t)=380\times8000\times5.24\times10^{-4}\times70\approx1.11\times10^5\ \mathrm J$（补算）。
+
+    瞬时热流量：$\Phi=hA(t-t_\infty)=\dfrac{t-t_\infty}{t_0-t_\infty}hA(t_0-t_\infty)=\theta_0hA\exp(-Bi\cdot Fo)$。
+
+!!! note "【3-17】（浙江大学 2004 年考研试题）某一直径为 0.1 m、初始温度为 300 K 的轴，其密度为 $7832\ \mathrm{kg/m^3}$，导热系数为 $51.2\ \mathrm{W/(m\cdot K)}$，比热为 $541\ \mathrm{J/(kg\cdot K)}$。将该轴置于温度为 1200 K 的加热炉中，其表面对流换热系数为 $100\ \mathrm{W/(m^2\cdot K)}$，则其时间常数为＿＿；要使其中心温度达到 800 K，则放入加热炉内约需要加热＿＿分钟（用集中参数法）。"
+    **答案**：$1059.3\ \mathrm s$；$14.3\ \mathrm{min}$。
+
+    先检验是否可用集中参数法：
+
+    $$
+    Bi=\frac{hR}{\lambda}=\frac{100\times0.1/2}{51.2}=0.098<0.1
+    $$
+
+    可以采用集中参数法。时间常数（长圆柱，$V/A$：$2\pi d^2\ll\pi dl$ 忽略端面）：
+
+    $$
+    \tau_c=\frac{\rho cV}{hA}=\frac{\rho c}{h}\cdot\frac{\frac\pi4d^2l}{2\pi d^2+\pi dl}\approx\frac{\rho c}{h}\cdot\frac d4=1059.3\ \mathrm s
+    $$
+
+    由集中参数法温度场的分析解 $\dfrac{t-t_\infty}{t_0-t_\infty}=\exp\left(-\dfrac{\tau}{\tau_c}\right)$，代入 $t_0=300\ \mathrm K$、$t=800\ \mathrm K$、$t_\infty=1200\ \mathrm K$：$\dfrac{800-1200}{300-1200}=\exp\left(-\dfrac{\tau}{\tau_c}\right)$，得 $\tau=859.02\ \mathrm s=14.3\ \mathrm{min}$。
+
+!!! note "【3-18】（浙江大学 2005 年考研试题）请解释非稳态导热分析中的集中参数法，其适用条件是什么？为何可以在这种条件下使用？"
+    当固体内部的导热热阻远小于其表面的换热热阻时（$Bi\to0$），任何时刻固体内部的温度都趋于一致，以致可以认为整个固体在同一瞬间均处于同一温度下，这时所要求解的温度仅是时间 $\tau$ 的一元函数而与空间坐标无关（$t=f(\tau)$）。这种忽略物体内部导热热阻的简化分析方法称为集中参数法。
+
+    其适用条件：$Bi=\dfrac{hl}{\lambda}\le0.1$。在这种条件下，物体中最大与最小的过余温度之差小于 5%，对于一般工程计算，此时已经足够精确地可以认为整个物体温度均匀。
+
+!!! note "【3-19】（浙江大学 2000 年考研试题）导热集中参数系统的热惯性可由时间常数 $\tau_c$ 来描述，其影响因素为＿＿。"
+    $\tau_c=\dfrac{\rho cV}{hA}$：取决于物体自身的热容量 $\rho cV$ 以及表面换热条件 $hA$。
+
+!!! note "【3-20】（浙江大学 2006 年考研试题）为什么玻璃体温计测体温必须在测温点放置一定的时间？如果你来设计体温计，有哪些方法可以缩短测温的放置时间？"
+    对于玻璃体温计的分析可以简化为分析玻璃体中水银的非稳态导热问题。由于玻璃体中水银较少，所以可以用集中参数法。根据集中参数法的分析解可知，时间参数为 $\tau=\rho cV/(hA)$。
+
+    由此可知，玻璃体中的物质热容量 $\rho cV$ 越小、玻璃体的表面换热条件越好，那么温度变化越快。由于水银的热容量比较大，那么在表面换热条件一定的条件下，温度变化较慢，时间常数较大。所以，玻璃体温计测体温必须在测温点放置一定的时间。根据时间参数的定义式可知，要缩短测温的放置时间必须从减小物质的热容量 $\rho cV$、增大表面换热条件 $hA$，以缩短测温的放置时间。
+
+!!! note "【3-21】（上海九校联考 2002 年考研试题）一块厚度为 $2\delta$（$-\delta\le x\le\delta$）的大平板，与温度为 $t_f$ 的流体处于热平衡。当时间 $\tau>0$ 时，左侧流体温度升高并保持为恒定温度 $2t_f$。假定平板两侧表面传热系数相同，当 $Bi=\dfrac{h\delta}{\lambda}\to0$ 时，试确定达到新的稳态时平板中心及两侧表面的温度，画出相应的板内及流体侧温度分布的示意性曲线，并做简要说明。"
+    本问题的传热过程包括以下三个环节：高温流体与平板之间的对流传热；板内热传导；平板与低温流体之间的对流传热。当 $Bi\to0$ 时，平板内部的导热热阻几乎可以忽略，此时可以认为任意时刻平板中各点温度接近均匀，因而可以认为左右两侧壁温均为 $t_w=t_c$。
+
+    高温流体与平板之间对流传热热流量：$\Phi=hA(2t_f-t_w)$ ②；平板与低温流体之间对流传热热流量：$\Phi=hA(t_w-t_f)$ ③。由 ②、③ 式可知：
+
+    $$
+    t_w=t_c=1.5\,t_f
+    $$
+
+    所以达到新的热稳态时，平板中心与两侧表面温度为 $1.5t_f$。
+
+!!! note "【3-40】（北京航空航天大学 2005—2006 学年第 2 学期期末考试试题）什么是时间常数？用热电偶测量温度变化着的气流温度时如何提高测量精度？"
+    时间常数 $\tau_c=\dfrac{\rho cV}{hA}$。用热电偶测量温度变化着的气流温度时应尽可能减小时间常数。在热电偶材料一定时，增大对流传热系数，减小体积，增大面积，或减小体积面积比。
+
+!!! note "【3-41】（华中科技大学 2003—2004 学年第 2 学期期末考试试题）非周期性的加热或冷却过程可以分为哪两个阶段，它们各自有什么特征？"
+    非周期性的加热或冷却过程可以分为初始状况阶段（即非正规状况阶段）和正规状况阶段。前者的温度分布依然受初始温度分布的影响，也就是说热扰动还没有扩散到整个系统，系统中仍然存在着初始状态，此时的温度场必须用无穷级数加以描述；而后者却是热扰动已经扩散到了整个系统，系统中各个地方的温度都随时间变化，此时温度分布可以用初等函数加以描述。
+
+!!! note "【3-42】（华中科技大学 2003—2004 学年第 2 学期期末考试试题）时间常数是从什么导热问题中定义出来的？它与哪些因素有关？同一种物体导热过程中的时间常数是不是不变的？"
+    时间常数是从导热问题的集中参数系统分析中定义出来的，为 $\tau_c=\dfrac{\rho cV}{hA}$，从中不难看出，它与系统（物体）的物性、形状大小相关，且与环境状况（换热状况）紧密相联。因此，**同一物体处于不同环境其时间常数是不一样的。**
+
+!!! note "【3-43】（西安交大、浙大、上海交大等九校 2002 年期末联考试题）一块厚度为 $2\delta$（$-\delta\le x\le\delta$）的大平板，与温度为 $t_f$ 的流体处于热平衡。当时间 $\tau>0$ 时，左侧流体温度升高并保持为恒定温度 $2t_f$。假定平板两侧表面传热系数相同，当 $Bi=\dfrac{h\delta}{\lambda}\to0$ 时，试确定达到新的稳态时平板中心及两侧表面的温度，画出相应的板内及流体侧温度分布的示意性曲线，并做简要说明。"
+    $Bi\to0$ 时，内热阻 $\to0$，$t_{w1}=t_{w2}=t_c=\dfrac12(2t_f+t_f)=1.5t_f$。（与【3-21】同一题。）
+
+!!! note "【3-44】（中国石油大学〈华东〉2005—2006 学年第 2 学期期末考试试题）非稳态导热物体可以用集中参数法分析的条件是什么？"
+    导热物体内部导热热阻忽略不计，即任一时刻物体内温度相同。实用判别条件为：$Bi<0.1$ 或 $Bi_v<0.1M$（$M$ 是与物体几何形状有关的无量纲数）。
 
 ---
 
@@ -175,7 +1058,211 @@
     内点和边界点离散方程的建立。4.2.1、4.3.2、4.3.3、4.5.2、4.5.3、4.6 前人整理为不考。
 
 !!! warning "施工中"
-    本章笔记正在整理中，敬请期待。
+    正文讲解还没写，目前先转录了笔记扫描件里的理论要点、推导、作业和考研真题，原样转录，题号和出处沿用笔记；标“补算”“核对”的是转录时补充的内容。
+
+### 数值解法的基本步骤
+
+!!! tip "区域离散与迭代求解（教材 4.1–4.3）"
+    - **区域离散化**：用一系列与坐标轴平行的网格线把求解区域划分成许多子区域，用网格线的交点作为需要确定温度值的空间位置，称为**节点（结点）**。节点的位置用该节点在两个方向上的标号 $m,n$ 表示。相邻两节点间的距离称**步长**，记为 $\Delta x,\Delta y$。每个节点都可以看成是以它为中心的一个小区域的代表，把节点代表的小区域称为**元体**（又叫控制容积）。
+    - **设立迭代初场**：代数方程组的求解方法有直接解法与迭代解法，传热问题的有限差分法中主要采用迭代法。采用迭代法求解时，需对被求的温度场预先设定一个解，这个解称为初场，并在求解过程中不断改进。
+    - **求解代数方程组**：除已知温度的边界节点外，其余 $(M-1)\times N$ 个节点均需建立离散方程，共有 $(M-1)\times N$ 个方程，构成一个封闭的代数方程组。
+      1. 线性代数方程组：代数方程一经建立，其中各项系数在整个求解过程中不再变化。
+      2. 非线性代数方程组：代数方程一经建立，其中各项系数在整个求解过程中不断更新。
+    - **收敛判断**：指迭代法求解代数方程是否收敛，即本次迭代计算所得之解与上一次迭代计算所得之解的偏差是否小于允许值。
+    - 关于变物性（物性为温度的函数）导热问题，建立的离散方程，四个邻点温度的系数不是常数，而是温度的函数，在迭代计算时这些系数应不断更新，这是非线性问题。
+
+### 内部节点离散方程的建立
+
+!!! key-point "泰勒展开（中心差分）"
+    在数值计算时，用三个相邻节点上的值近似表示二阶导数的表达式即可，则相应的略去 $O(\Delta x^2)$：
+
+    $$
+    \frac{\partial^2t}{\partial x^2}\bigg|_{m,n}=\frac{t_{m+1,n}-2t_{m,n}+t_{m-1,n}}{\Delta x^2},\qquad
+    \frac{\partial^2t}{\partial y^2}\bigg|_{m,n}=\frac{t_{m,n+1}-2t_{m,n}+t_{m,n-1}}{\Delta y^2}
+    $$
+
+    这是二阶导数的差分表达式，称为中心差分。代入导热问题的控制方程 $\dfrac{\partial^2t}{\partial x^2}+\dfrac{\partial^2t}{\partial y^2}=0$，得：
+
+    $$
+    \frac{t_{m+1,n}-2t_{m,n}+t_{m-1,n}}{\Delta x^2}+\frac{t_{m,n+1}-2t_{m,n}+t_{m,n-1}}{\Delta y^2}=0
+    $$
+
+    批注：一阶导数的三种差分——向前差分 $\dfrac{t_{k+1}-t_k}{\Delta x}$，向后差分 $\dfrac{t_k-t_{k-1}}{\Delta x}$，中心差分 $\dfrac{t_{k+1}-t_{k-1}}{2\Delta x}$；二阶导数 $\left(\dfrac{\partial^2t}{\partial x^2}\right)_k\to\dfrac{t_{k+1}-2t_k+t_{k-1}}{\Delta x^2}$（中心差分）。
+
+!!! key-point "热平衡法（能量平衡法）"
+    能量平衡法的本质是导热傅里叶定律及能量守恒定律的具体体现。**取导入为正**，得到 = 失去（导入元体的热量 + 内热源 = 导出元体的热量）。
+
+    对内部节点：
+
+    $$
+    (-\lambda\Delta y)\frac{t_{m,n}-t_{m-1,n}}{\Delta x}+(-\lambda\Delta x)\frac{t_{m,n}-t_{m,n-1}}{\Delta y}=(-\lambda\Delta y)\frac{t_{m+1,n}-t_{m,n}}{\Delta x}+(-\lambda\Delta x)\frac{t_{m,n+1}-t_{m,n}}{\Delta y}
+    $$
+
+    即得到与泰勒级数展开法相同的结论。
+
+!!! key-point "用热平衡法导出典型边界点上的离散方程"
+    假设物体具有内热源 $\dot\Phi$（不必均匀分布），而且边界上有向该元体传递的热流密度 $q_w$。
+
+    **平直边界节点**（半个元体）：
+
+    $$
+    \lambda\Delta y\frac{t_{m-1,n}-t_{m,n}}{\Delta x}+\lambda\frac{\Delta x}{2}\frac{t_{m,n+1}-t_{m,n}}{\Delta y}+\lambda\frac{\Delta x}{2}\frac{t_{m,n-1}-t_{m,n}}{\Delta y}+q_w\Delta y+\dot\Phi\frac{\Delta x\Delta y}{2}=0
+    $$
+
+    （笔记里按“导入 = 导出”写成，左端为从左、下导入，加上 $q_w\Delta y$ 与内热源 $\dot\Phi\frac{\Delta x\Delta y}{2}$，右端为向上导出。）
+
+    **外部角点**（只代表 $1/4$ 个以 $\Delta x,\Delta y$ 为边长的元体）：假设边界上有向该元体传递的热流密度为 $q_w$，由能量守恒定律得其热平衡式
+
+    $$
+    \lambda\frac{\Delta y}{2}\frac{t_{m-1,n}-t_{m,n}}{\Delta x}+\lambda\frac{\Delta x}{2}\frac{t_{m,n-1}-t_{m,n}}{\Delta y}+q_w\frac{\Delta x+\Delta y}{2}+\dot\Phi\frac{\Delta x\Delta y}{4}=0
+    $$
+
+    **内角顶**（教材图 4-4，节点代表 $3/4$ 个元体）：以含有内热源及第三类边界条件（$h_1,t_{f1}$）的内角顶为例，教材式 (4-3)：
+
+    $$
+    \lambda\Delta y\frac{t_{m-1,n}-t_{m,n}}{\Delta x}+\lambda\Delta x\frac{t_{m,n+1}-t_{m,n}}{\Delta y}+\lambda\frac{\Delta y}{2}\frac{t_{m+1,n}-t_{m,n}}{\Delta x}+\lambda\frac{\Delta x}{2}\frac{t_{m,n-1}-t_{m,n}}{\Delta y}+\frac34\Delta x\Delta y\dot\Phi_{m,n}+\left(\frac{\Delta x}{2}+\frac{\Delta y}{2}\right)h_1\left(t_{f1}-t_{m,n}\right)=0
+    $$
+
+    同理可以导出其他几种类型边界节点的离散方程。
+
+!!! tip "讨论有关 $q_w$ 的三种情况"
+    1. 若是绝热边界，令上式 $q_w=0$ 即可。
+    2. 若 $q_w\ne0$ 时，流入元体，$q_w$ 取正；流出元体，$q_w$ 取负，使用上述公式。
+    3. 若属对流边界，则 $q_w=h(t_f-t_{m,n})$，将 $q_w$ 代入上式即可。$\Delta x=\Delta y$ 时，对于平直边界：出现的无量纲数 $\dfrac{h\Delta x}{\lambda}$ 是以网格步长 $\Delta x$ 为特征长度的毕渥数，即为 $Bi_\Delta$，称为**网格毕渥数**。
+
+!!! note "例：稳态、无内热源、常物性的圆截面直肋，求 $m$、$M$ 节点方程（$A_c=\pi d^2/4$，$P=\pi d$）"
+    $m$ 点（内部节点）：
+
+    $$
+    \left(-\lambda A_c\frac{t_m-t_{m-1}}{\Delta x}\right)+hP\Delta x\,(t_\infty-t_m)=\left(-\lambda A_c\frac{t_{m+1}-t_m}{\Delta x}\right)
+    $$
+
+    $M$ 点（肋端节点，半个元体加端面）：
+
+    $$
+    \left(-\lambda A_c\frac{t_M-t_{M-1}}{\Delta x}\right)+h\left(P\frac{\Delta x}{2}+A_c\right)(t_\infty-t_M)=0
+    $$
+
+### 代数方程的求解方法
+
+!!! key-point "迭代法与收敛判据"
+    导热问题的所有离散方程组成一个封闭的代数方程组后，求解代数方程组就可以得到各个节点的温度值，也就求解出了温度场。线性代数方程组的求解方法有消元法、矩阵求逆法、迭代法等，导热数值计算中常用两种迭代法。
+
+    **1. 简单迭代法**：设 $n$ 个节点的温度满足 $n$ 元方程组 $a_{i1}t_1+a_{i2}t_2+\cdots+a_{in}t_n=b_i$（$a_{ij}$、$b_i$ 为常数，且 $a_{ii}\ne0$）。改写为显函数形式 $t_i=\dfrac{1}{a_{ii}}\left(b_i-\sum_{j\ne i}a_{ij}t_j\right)$。先假设 $t_1^0,t_2^0,\dots,t_n^0$ 为方程组的解，代入各式求出另一组温度值 $t_1^1,\dots,t_n^1$，依次迭代，直到满足 $\max|t_i^k-t_i^{k-1}|\le\varepsilon$，认为 $t_1^k,\dots,t_n^k$ 就是方程的解。
+
+    **2. 高斯–塞德尔迭代法**：在简单迭代法的基础上加以改进，主要区别是在迭代运算过程中总使用最新算出的数据。例如第一次迭代时 $t_1^1=\dfrac{1}{a_{11}}\left(b_1-a_{12}t_2^0-\cdots\right)$，$t_2^1=\dfrac{1}{a_{22}}\left(b_2-a_{21}t_1^1-a_{23}t_3^0-\cdots\right)$，……。高斯–塞德尔迭代法比简单迭代法收敛速度更快。
+
+    当节点数很多时，用迭代法显然是一种有效的方法，即根据离散方程组不断采用节点温度之最新值代替假定值，直到收敛。一般采用下式判断迭代是否收敛：
+
+    $$
+    \max\left|\frac{t_i^{(k)}-t_i^{(k+1)}}{t_{\max}^{(k)}}\right|<\varepsilon
+    $$
+
+    其中上标 $(k)$ 及 $(k+1)$ 表示迭代次数，$t_{\max}^{(k)}$ 表示第 $k$ 次迭代计算的最大值，$\varepsilon$ 为事先给定的允许偏差，一般在 $10^{-3}\sim10^{-6}$ 之间。
+
+    **收敛判据（对角占优）**：每个迭代变量的系数（中心节点）大于等于其他之和，即 $\dfrac{|a_{i1}|+\cdots}{|a_{ii}|}\le1$（不含 $a_{ii}$ 的各系数绝对值之和不超过 $|a_{ii}|$）——一定收敛。
+
+### 非稳态导热问题的数值解法
+
+!!! tip "非稳态与稳态数值解的区别"
+    非稳态导热与稳态导热二者微分方程的区别在于控制方程中多了一个非稳态项 $\dfrac{\partial t}{\partial\tau}$，其中扩散项的离散方法与稳态导热一样。非稳态导热数值解法有如下特点：
+
+    1. 非稳态导热微分方程多了非稳态项，因此单值性条件中增加了初始条件。
+    2. 除了对空间域进行离散外，还需要对时间域离散。
+    3. 利用热平衡法导出节点温度方程时需要考虑控制容积的热力学能随时间的变化。
+    4. 由于时间和空间同时离散，在有些情况下空间步长和时间步长不能任意选择，否则会带来节点温度方程求解的稳定性问题。
+
+!!! key-point "一维非稳态导热：显式差分格式与稳定性条件"
+    以第三类边界条件下常物性、无内热源大平板的一维非稳态导热问题为例，其导热微分方程为 $\dfrac{\partial t}{\partial\tau}=a\dfrac{\partial^2t}{\partial x^2}$。时间导数的三种差分：
+
+    $$
+    \frac{\partial t}{\partial\tau}\bigg|_{n,i}=\frac{t_n^{(i+1)}-t_n^{(i)}}{\Delta\tau}\ (\text{向前差分})=\frac{t_n^{(i)}-t_n^{(i-1)}}{\Delta\tau}\ (\text{向后差分})=\frac{t_n^{(i+1)}-t_n^{(i-1)}}{2\Delta\tau}\ (\text{中心差分})
+    $$
+
+    **显式差分格式**（时间向前差分，空间中心差分）：
+
+    $$
+    \frac{t_n^{(i+1)}-t_n^{(i)}}{\Delta\tau}=a\frac{t_{n+1}^{(i)}-2t_n^{(i)}+t_{n-1}^{(i)}}{\Delta x^2}
+    \ \Rightarrow\
+    t_n^{(i+1)}=Fo_\Delta\left(t_{n+1}^{(i)}+t_{n-1}^{(i)}\right)+(1-2Fo_\Delta)\,t_n^{(i)},\qquad Fo_\Delta=\frac{a\Delta\tau}{\Delta x^2}
+    $$
+
+    此式为内部节点温度方程的显式差分格式。根据上式可以得到两点结论：
+
+    1. 任意一个内部节点 $n$ 在 $(i+1)$ 时的温度都可以由该节点及其相邻节点在 $i$ 时刻的温度由上式直接求出，不必联立求解方程组，这是显式差分格式的优点。这样就可以从初始温度出发依次求出各时刻的节点温度。**计算工作量小，对步长有限制，出现不合理振荡解。**
+    2. 必须满足显式差分格式的**稳定性条件**，即 $1-2Fo_\Delta\ge0$，得到
+
+    $$
+    Fo_\Delta=\frac{a\Delta\tau}{\Delta x^2}\le\frac12
+    $$
+
+    稳定性条件说明，一旦空间步长 $\Delta x$ 或时间步长 $\Delta\tau$ 的数值确定之后，另一个步长的数值就不能任意选择，必须满足稳定性条件。
+
+!!! note "隐式差分格式与边界节点的离散方程"
+    **隐式差分**：$\dfrac{t_n^{(i+1)}-t_n^{(i)}}{\Delta\tau}=a\dfrac{t_{n+1}^{(i+1)}-2t_n^{(i+1)}+t_{n-1}^{(i+1)}}{\Delta x^2}$，有 3 个未知数，计算量大，步长无限制，没有解振荡。
+
+    **边界节点**（节点 $N$ 为对流边界，节点 1 为绝热的对称面）：对 $n=1,2,\dots,N-1$ 有 $t_n^{(i+1)}=Fo_\Delta\left(t_{n+1}^{(i)}+t_{n-1}^{(i)}\right)+(1-2Fo_\Delta)t_n^{(i)}$（内部：$Fo_\Delta=\dfrac{a\Delta\tau}{\Delta x^2}\le\dfrac12$）。
+
+    对 $n=N$（边界节点），根据热平衡：$\rho c\dfrac{\Delta x}{2}\dfrac{t_N^{(i+1)}-t_N^{(i)}}{\Delta\tau}=h(t_f-t_N^{(i)})+(-\lambda)\dfrac{t_N^{(i)}-t_{N-1}^{(i)}}{\Delta x}$，得
+
+    $$
+    t_N^{(i+1)}=t_N^{(i)}\left(1-2Fo_\Delta Bi_\Delta-2Fo_\Delta\right)+2Fo_\Delta t_{N-1}^{(i)}+2Fo_\Delta Bi_\Delta t_f,\qquad Bi_\Delta=\frac{h\Delta x}{\lambda}
+    $$
+
+    对流边界的稳定性条件：$1-2Fo_\Delta Bi_\Delta-2Fo_\Delta\ge0$，即
+
+    $$
+    Fo_\Delta\le\frac{1}{2(1+Bi_\Delta)}\quad\text{（在第三类边界条件（对流）下更苛刻）}
+    $$
+
+### 作业与真题
+
+!!! note "【4-1】（西安交通大学 2005 年考研试题）如图 4-9 所示出了常物性、有均匀内热源 $\dot\Phi$ 的二维稳态导热问题局部边界区域的网格配置，试用热平衡法建立节点 0 的离散方程（有限差分方程，$\Delta x\ne\Delta y$）。"
+    节点 0 位于内角顶（代表 $3/4$ 个元体，下侧、右侧外边界为对流 $h,t_\infty$）。取导入为正，各邻点导入的热量、对流换热量与内热源之和为零：
+
+    $$
+    \lambda\Delta y\frac{t_1-t_0}{\Delta x}+\lambda\frac{\Delta x}{2}\frac{t_4-t_0}{\Delta y}+\lambda\frac{\Delta y}{2}\frac{t_2-t_0}{\Delta x}+\lambda\Delta x\frac{t_3-t_0}{\Delta y}+h\frac{\Delta x+\Delta y}{2}(t_\infty-t_0)+\frac34\dot\Phi\Delta x\Delta y=0
+    $$
+
+!!! note "【4-2】（上海交通大学 2001 年考研试题）二维无内热源稳态导热问题，网格划分如图所示，试导出图 4-10 中节点 2 的节点方程。已知顶部环境温度为 $t_f$，对流换热系数 $h$，材料 $A$ 的导热系数为 $\lambda_A$，材料 $B$ 的导热系数为 $\lambda_B$。"
+    节点 2 在顶部边界上，左半元体为材料 $A$，右半元体为材料 $B$：
+
+    $$
+    \lambda_A\frac{\Delta y}{2}\frac{t_1-t_2}{\Delta x}+(\lambda_A+\lambda_B)\frac{\Delta x}{2}\frac{t_5-t_2}{\Delta y}+\lambda_B\frac{\Delta y}{2}\frac{t_3-t_2}{\Delta x}+h\Delta x\,(t_f-t_2)=0
+    $$
+
+!!! note "【4-3】（上海交通大学 2000 年考研试题）试导出二维稳态导热问题时左上拐角节点 $(i,j)$ 的能量守恒表达式，即有限差分方程式（不需要展开、化简）。已知右侧壁绝热；顶端处于温度为 $t_f$、换热系数为 $h$ 的冷流体环境，同时受外界辐射 $q_r\ (\mathrm{W/m^2})$ 照射；有内热源 $\dot\Phi\ (\mathrm{W/m^3})$；网络 $\Delta x=\Delta y$；材料导热系数为 $\lambda$。"
+    取图 4-12 的灰色单元，有热传导、对流换热和热辐射，并且考虑内热源，得到的热平衡方程式：$\Phi_{\text{内}}+\Phi_{\text{热传导}}+\Phi_{\text{对流}}+\Phi_{\text{辐射}}=0$，即
+
+    $$
+    h\frac{\Delta x}{2}(t_f-t_{i,j})+q_r\frac{\Delta x}{2}+\left(-\lambda\frac{\Delta y}{2}\frac{t_{i,j}-t_{i-1,j}}{\Delta x}\right)+\left(-\lambda\frac{\Delta x}{2}\frac{t_{i,j}-t_{i,j-1}}{\Delta y}\right)+\dot\Phi\frac{\Delta x\Delta y}{4}=0
+    $$
+
+!!! note "【4-4】（上海九校联考 2002 年考研试题）图 4-13 给出了常物性、有均匀内热源 $\dot\Phi$、二维稳态导热问题局部边界区域的网格配置，试用热平衡法建立节点 0 的有限差分方程式（设 $\Delta x=\Delta y$）。"
+    如图 4-14 所示，0 单元为内部角点，代表 $3/4$ 个元体：
+
+    $$
+    \left(-\lambda\Delta y\frac{t_0-t_1}{\Delta x}\right)+\left(-\lambda\frac{\Delta x}{2}\frac{t_0-t_4}{\Delta y}\right)+\dot\Phi\cdot\frac34\Delta x\Delta y+h(t_\infty-t_0)\frac{\Delta x+\Delta y}{2}
+    =\left(-\lambda\Delta x\frac{t_3-t_0}{\Delta y}\right)+\left(-\lambda\frac{\Delta y}{2}\frac{t_2-t_0}{\Delta x}\right)
+    $$
+
+!!! note "【4-5】（重庆大学 2008 年考研试题；编号被遮，按顺序推定）如图 4-16 所示，一维平壁的非稳态导热，已知边界面周围流体温度 $t_f$ 和边界面与流体之间的表面传热系数 $h$，取步长为 $\Delta x$。针对边界节点 1，应用热平衡法推导出数值求解的显式差分格式，并给出数值求解的稳定性条件。"
+    $Fo=\dfrac{a\Delta\tau}{\Delta x^2}=\dfrac{\lambda\Delta\tau}{\rho c\Delta x^2}$，$Bi=\dfrac{h\Delta x}{\lambda}$。节点 1 代表半个元体，热力学能增量 $\mathrm{d}U=\Phi_\lambda+\Phi_h$：
+
+    $$
+    \rho c\frac{\Delta x}{2}\frac{t_1^{k+1}-t_1^k}{\Delta\tau}=h\left(t_f-t_1^k\right)+\lambda\frac{t_2^k-t_1^k}{\Delta x}
+    $$
+
+    $$
+    t_1^{k+1}=t_1^k+\frac{2h\Delta\tau}{\rho c\Delta x}\left(t_f-t_1^k\right)+\frac{2\lambda\Delta\tau}{\rho c\Delta x^2}\left(t_2^k-t_1^k\right)
+    =\left(1-2Bi\,Fo-2Fo\right)t_1^k+2Fo\,t_2^k+2Bi\,Fo\,t_f
+    $$
+
+    稳定性条件：$t_1^k$ 前的系数不能为负，$1-2Bi\,Fo-2Fo\ge0$，即
+
+    $$
+    Fo\le\frac{1}{2(Bi+1)}
+    $$
 
 ---
 
