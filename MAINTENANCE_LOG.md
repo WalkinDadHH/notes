@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-08 — 传热学（甲）讲义：插入 13 段讲解动画
+
+Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/major/foundation/heat-transfer/videos/`、`docs/major/foundation/heat-transfer/imgs/*-video-poster.jpg`、`docs/changelog.md`
+
+Changed:
+- 新增 13 段 3b1b 风格动画（英文配音、中英字幕，Fish Audio S2 Pro 配音，Mac 上用 3b1b-explainer-video skill 生成），放进对应小节的考情标签下方：导热微分方程、圆筒壁对数分布、变导热系数、肋片、集总参数法、边界层、普朗特数、沸腾曲线、基尔霍夫定律、角系数、辐射网络、临界热绝缘直径、对数平均温差
+- 每段视频前加一句说明；嵌入方式与流体力学页一致，`?v=20261209` 防缓存；海报从成片 60% 处截帧
+- 动画工程源文件在 `wip-videos/`（未跟踪、不发布）
+
+Why: 所有者要求把 A 类重点做成讲解视频插进讲义。
+
+Validation: 每段成片看过 hq 截图拼图，检查重叠和溢出；配音跑过 ASR 和音调/语速 QC（音频本身没有人工试听）；`./scripts/validate-mkdocs.sh` 构建通过。
+
 ## 2026-12-08 — 传热学（甲）讲义：整页改写语气，去掉 AI 腔
 
 Scope: `docs/major/foundation/heat-transfer/index.md`

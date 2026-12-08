@@ -491,6 +491,13 @@ comments: true
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导</span></div>
 
+动画从一个微元小方块的热量收支讲起，推出导热微分方程，重点看**每一项的含义**和**热扩散率 a 为什么决定谁先热透**，最后走一遍泊松方程和拉普拉斯方程。英文配音，配中英字幕，约 2 分钟。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/conduction-equation-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/conduction-equation.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/conduction-equation.mp4">下载后观看</a>。
+</video>
+
 傅里叶定律加上能量守恒，得到导热微分方程。往年简答考过“写出常物性、无内热源的一维导热微分方程，并说明热扩散率的物理意义”。
 
 !!! key-point "导热微分方程（直角坐标）"
@@ -653,6 +660,13 @@ comments: true
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
 
+动画回答一个问题：圆管壁厚正中间的温度是不是内外壁的平均值？重点看**热流密度随半径变小**，所以温度分布从直线变成**对数曲线**。英文配音，配中英字幕，约 1 分 20 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/cylinder-wall-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/cylinder-wall.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/cylinder-wall.mp4">下载后观看</a>。
+</video>
+
 回忆卷计算第 1 题考过三层平壁求导热量。三种几何都假定**稳态、常物性、无内热源、一维**。
 
 !!! key-point "单层与多层平壁"
@@ -776,6 +790,13 @@ comments: true
 ### 变导热系数与变截面 { #variable-lambda }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--mid">考试可能性：中</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：会判断曲线凹向</span></div>
+
+动画看 λ 随温度变化时，平壁里的温度分布是**向上凸还是向下凹**：哪侧 λ 大，哪侧曲线就平。最后讲怎么用平均温度下的 λ 算热流。英文配音，配中英字幕，约 1 分 10 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/variable-lambda-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/variable-lambda.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/variable-lambda.mp4">下载后观看</a>。
+</video>
 
 截面积或导热系数沿热流方向变化时，不用解微分方程，直接对傅里叶定律分离变量积分：
 
@@ -953,6 +974,13 @@ $$
 ### 肋片导热 { #fins }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导</span></div>
+
+动画从“把散热片加长一倍，散热量几乎不变”讲起，推出肋片微分方程和端部绝热的解，重点看 **th(mH) 曲线**、**肋效率**，以及**肋片为什么加在 h 小的一侧**。英文配音，配中英字幕，约 3 分 20 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/fins-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/fins.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/fins.mp4">下载后观看</a>。
+</video>
 
 **肋片**是贴在表面上的扩展体（散热片、翅片），用来增大传热面积。热量沿肋高方向导热，同时从侧面以对流散走。肋很薄，截面上温度可看成均匀，所以按“带负内热源的一维导热”处理。
 
@@ -1311,6 +1339,13 @@ $$
 ### 集总参数法 { #lumped }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会计算</span></div>
+
+动画从铜球和木块的冷却讲起，重点看**能量平衡怎么变成指数衰减**、**时间常数**和 **Bi<0.1 这条界线**。英文配音，配中英字幕，约 3 分 20 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/lumped-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/lumped.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/lumped.mp4">下载后观看</a>。
+</video>
 
 当 $Bi$ 很小时，物体内部温差远小于表面与流体间的温差，可以把整个物体看成一个温度均匀、只随时间变化的“点”。这种忽略内部导热热阻的方法叫**集总参数法**（也叫集中参数法）。导热系数大、尺寸小、表面传热系数低的物体都可能适用，比如热电偶接点、小金属球、细铜棒。
 
@@ -1935,6 +1970,13 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：理解概念</span></div>
 
+动画从“热平板为什么前缘冷却最快”讲起，重点看**边界层沿板长变厚**、**h 与 x 的平方根成反比**、**转捩后 h 的跳升**，以及层流平均 h 是末端局部 h 的 2 倍。英文配音，配中英字幕，约 1 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/boundary-layer-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/boundary-layer.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/boundary-layer.mp4">下载后观看</a>。
+</video>
+
 !!! definition "速度边界层与热边界层"
     - **速度（流动）边界层**：固体表面附近流体速度发生剧烈变化的薄层。厚度 $\delta$ 通常取 $u/u_\infty=0.99$ 处。边界层外速度梯度几乎为零，可当作理想流体。
     - **热（温度）边界层**：固体表面附近流体温度发生剧烈变化的薄层。厚度 $\delta_t$ 取 $\dfrac{t_w-t}{t_w-t_\infty}=0.99$ 处（即温度达到来流温度 99% 的位置）。
@@ -1991,6 +2033,13 @@ $$
 ### 普朗特数与两个边界层的关系 { #prandtl }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟</span></div>
+
+动画把 Pr 当成滑块来回拖，重点看**速度边界层和温度边界层谁厚**：油、水、空气、液态金属各是什么样。英文配音，配中英字幕，约 1 分 40 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/prandtl-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/prandtl.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/prandtl.mp4">下载后观看</a>。
+</video>
 
 !!! definition "普朗特数"
     $$
@@ -2627,6 +2676,13 @@ $$
 
 #### 大容器饱和沸腾曲线
 
+动画沿着沸腾曲线走一遍：自然对流、核态沸腾、临界热流密度、过渡沸腾、膜态沸腾，重点看**控制热流密度时为什么会直接跳到膜态、把管子烧毁**。英文配音，配中英字幕，约 1 分 40 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/boiling-curve-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/boiling-curve.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/boiling-curve.mp4">下载后观看</a>。
+</video>
+
 !!! definition "沸腾曲线"
     大容器饱和沸腾曲线是壁面热流密度 $q$ 与壁面过热度 $\Delta t=t_w-t_s$ 的关系曲线，共包括 4 个换热规律不同的阶段：**自然对流、核态沸腾、过渡沸腾、稳定膜态沸腾**。（图中 DNB 为 $q_{max}$ 点——“偏离核态沸腾”，D 点为 $q_{min}$ 最小热流密度点，即莱顿弗罗斯特点。）
 
@@ -2896,6 +2952,13 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟</span></div>
 
+动画从两块平板的辐射平衡推出 α=ε，重点看**这个结论成立的条件**、几个层次的适用范围，以及**选择性涂层为什么能做到 α≈0.9、ε≈0.1**。英文配音，配中英字幕，约 2 分半。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/kirchhoff-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/kirchhoff.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/kirchhoff.mp4">下载后观看</a>。
+</video>
+
 !!! key-point "吸收比取决于两方性质"
     实际物体的吸收比 $\alpha$ 不仅取决于物体本身的 **材料种类、温度及表面性质**，还与 **投入辐射的波长分布** 有关，因此和投入辐射的 **发射体温度** 有关：
 
@@ -3002,6 +3065,13 @@ $$
 ### 角系数 { #view-factor }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
+
+动画讲角系数的定义和**相对性、完整性、可加性**，再用代数法和交叉线法算三角形封闭腔，正好是 2023–2024 学年卷的计算题。英文配音，配中英字幕，约 2 分钟。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/view-factor-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/view-factor.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/view-factor.mp4">下载后观看</a>。
+</video>
 
 !!! definition "角系数 $X_{1,2}$"
     表面 1 发出的辐射能中落到表面 2 上的 **百分数** 称为表面 1 对表面 2 的角系数，记为 $X_{1,2}$（题 9-19）。它是 **几何因子**，只与两表面的相对位置有关，与表面温度和 $\varepsilon$ 无关。
@@ -3144,6 +3214,13 @@ $$
 ### 多表面系统：网络法 { #radiation-network }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会画网络</span></div>
+
+动画从表面热阻和空间热阻讲起，画出两表面、三表面的网络，重点看**节点方程**、**遮热板**和**重辐射面为什么是浮动节点**。英文配音，配中英字幕，约 3 分 40 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/radiation-network-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/radiation-network.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/radiation-network.mp4">下载后观看</a>。
+</video>
 
 !!! key-point "网络法的步骤"
     多个漫灰表面封闭空腔，任意一个表面 $i$ 净损失的辐射热流量等于该表面与所有表面交换的辐射热流量的代数和：
@@ -3470,6 +3547,13 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会判断</span></div>
 
+动画回答“包了保温层为什么散热反而变多”：**导热热阻和对流热阻此消彼长**，对总热阻求导得到 $d_{cr}=2\lambda/h$。英文配音，配中英字幕，约 2 分半。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/critical-insulation-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/critical-insulation.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/critical-insulation.mp4">下载后观看</a>。
+</video>
+
 管外包保温层，保温层越厚，导热热阻越大，但 **外表面积也越大，外侧对流热阻越小**。两个热阻一增一减，总热阻不一定单调增加。单位管长、保温层外径 $d$ 时：
 
 $$
@@ -3511,6 +3595,13 @@ $$
 ### 平均传热温差 { #lmtd }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会计算</span></div>
+
+动画从一小段面积 dA 的热平衡推出对数平均温差，重点看**Δt 为什么沿面积指数衰减**，以及顺流和逆流最后为什么是同一个公式。英文配音，配中英字幕，约 3 分半。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/lmtd-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
+  <source src="videos/lmtd.mp4?v=20261209" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/lmtd.mp4">下载后观看</a>。
+</video>
 
 换热器里，冷热流体的温度沿传热面不断变化，局部温差 $\Delta t$ 处处不同，计算 $\Phi=kA\,\Delta t_m$ 时要用合适的平均温差 $\Delta t_m$。下标约定：$'$ 表示进口，$''$ 表示出口；下标 $h$ 热流体，$c$ 冷流体；热容量 $C=q_mc_p$（W/K）。
 
