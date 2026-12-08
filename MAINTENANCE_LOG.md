@@ -1,5 +1,19 @@
 # Maintenance Log
 
+## 2026-12-08 — 传热学（甲）讲义：按课堂录音补“老师课上强调的重点”
+
+Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`、`references/heat-transfer/lecture-transcripts/`
+
+Changed:
+- “考前怎么用这一页”新增“老师课上强调的重点”一节：最要紧的三条、考试不给必须自己记的公式、一般会给的公式和表、各章课上点到的地方（表格链到对应小节）
+- 题型表和计算题清单标明三表面辐射网络是每年的压轴题；考纲取舍补充“打星号的节一般不出题”
+- 各章补充：传热学定义常考填空、圆筒壁热阻公式考试不给、两支温度计时间常数的经典题、δ/δt 关系不一定给、σ=5.67 要背、光谱选择性简答的答法、三表面网络压轴题的拿分步骤
+- 24 次课的中文字幕复制到 `references/heat-transfer/lecture-transcripts/`（不发布）
+
+Why: 用户提供了老师上课的语音转录，要求用自己的话改写、把重点标出来补进讲义。
+
+Validation: Mac 上 `mkdocs build` 通过，无裸 `$`，新锚点链接有效。
+
 ## 2026-12-07 — 传热学（甲）历年真题：补全《传热学练习》，标注回忆作者
 
 Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/major/foundation/heat-transfer/exams/`
