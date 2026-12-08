@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-07 — 传热学（甲）历年真题：补全《传热学练习》，标注回忆作者
+
+Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/major/foundation/heat-transfer/exams/`
+
+Changed:
+- 原“年份不详残卷”的首页找到了，原卷题为《传热学练习》：补全填空 11 题（含 TikZ 画的三角形通道图）和简答 1–2 题，改名为 `ht-exam-practice.pdf`，删去 `ht-exam-unknown.pdf`
+- 每份 PDF 抬头新增“回忆作者”一行，写明 cc98 回忆帖作者 ID（2023—2024：loyu_Nemo 及楼下补充者；2024—2025 对照帖：笃、lx；2025—2026：勾心豆角、狂答cs）；讲义“历年真题”表同步注明
+- 2025—2026 卷按原帖措辞把“单位面积热阻”改回“单位热阻”
+
+Why: 用户补充了练习卷首页和 2025—2026 两份回忆帖截图，并要求在 PDF 里标注各份回忆卷的作者。
+
+Validation: 五个 PDF 用 `latexmk -xelatex` 重新编译并逐页检查；Mac 上 `mkdocs build` 通过。
+
 ## 2026-12-07 — 传热学（甲）历年真题：补 2023—2024 回忆卷，校对 2024—2025 卷
 
 Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/major/foundation/heat-transfer/exams/`
