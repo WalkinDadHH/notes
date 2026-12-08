@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-07 — 传热学（甲）历年真题：补 2023—2024 回忆卷，校对 2024—2025 卷
+
+Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/major/foundation/heat-transfer/exams/`
+
+Changed:
+- 新增 `ht-exam-2023-2024.pdf`：据 cc98 回忆帖（2024-01-12）及楼下补充整理，填空只有考点，计算题无数值；合订本改为四份，按学年排序
+- 2024—2025 卷与另一份 cc98 回忆帖逐题对照，两者题目一致；计算 1 与简答 6 的不同说法在题下注明
+- 讲义补“雷诺比拟”（第五章，2023—2024 卷简答考过），以及遮热板平移/翻面、空气–水换热器污垢热阻两道简答的答题思路；“历年真题”表和简答高频清单同步更新
+
+Why: 用户补充了 cc98 上的 2023—2024 回忆帖和另一份 2024—2025 回忆帖。
+
+Validation: 五个 PDF 用 `latexmk -xelatex` 编译无错误、无 overfull，逐页检查版式；PDF 中引用的锚点在讲义中全部存在；Mac 上 `mkdocs build` 通过。
+
 ## 2026-12-07 — 传热学（甲）讲义：历年期末真题整理成 LaTeX 试卷
 
 Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/major/foundation/heat-transfer/exams/`
