@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-08 — 传热学（甲）讲义：整页改写语气，去掉 AI 腔
+
+Scope: `docs/major/foundation/heat-transfer/index.md`
+
+Changed:
+- 开头、考试攻略和第一至十章的导语、正文段落改成短句：删掉“这一节…”“先说几个…”“对比一下：”“——这正是…”“这就是…的好处”这类说明腔和总结腔，删掉第一人称（“我加的”“我用 Python 复算”）。
+- 第九章考研题标题“例 9-x”统一改为“题 9-x”（出处是辐射笔记里的考研真题，不是教材例题）。
+- 公式、锚点、事实和转录的题目答案都没有改动。
+
+Why: 所有者反馈讲义读起来像 AI 写的。
+
+Validation: Mac 上 `mkdocs build` 通过；输出 HTML 里没有失效的 `#` 锚点，也没有裸 `$`。
+
 ## 2026-12-08 — 传热学（甲）讲义：按课堂录音补“老师课上强调的重点”
 
 Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`、`references/heat-transfer/lecture-transcripts/`
