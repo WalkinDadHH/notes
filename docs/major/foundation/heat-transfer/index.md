@@ -37,7 +37,7 @@
 | 第七章 | 相变对流传热的计算 | 🚧 笔记和作业已整理 |
 | 第八章 | 热辐射基本定律和物体的辐射特性 | 🚧 笔记和作业已整理 |
 | 第九章 | 辐射传热的计算 | 🚧 笔记和作业已整理 |
-| 第十章 | 传热过程分析与换热器的热计算 | 🚧 |
+| 第十章 | 传热过程分析与换热器的热计算 | ✅ |
 | 第十一章 | 传质学简介 | 🚧 |
 | 第十二章 | 传热学专题及近期进展 | 🚧 |
 
@@ -2693,15 +2693,310 @@ $$
 
 ---
 
-## 第十章 · 传热过程分析与换热器的热计算
+## 第十章 · 传热过程分析与换热器的热计算 { #ch10 }
 
-<div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span></div>
+<div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会算管长、面积</span></div>
 
 !!! info "章节概览"
-    总传热系数、对数平均温差、效能–NTU 法。计算题每年都有。10.2.2 只看垂直折流板的管壳式和套管式，10.3.2 只要知道修正系数。
+    前九章分别讲了导热、对流、辐射，这一章把它们串起来：热量从一种流体穿过壁面传给另一种流体，叫 **传热过程**；专门完成这件事的设备叫 **换热器**。
 
-!!! warning "施工中"
-    本章笔记正在整理中，敬请期待。
+    考试上，**每份卷子都有一道逆流换热器大题**（回忆卷 14 分、2024–2025 卷 12 分），求的是传热面积或管长；填空考效能、顺流与逆流、肋片效率与效能；简答考临界热绝缘直径、逆流温度曲线的形状、保温层与肋片的比较。前人整理的不考范围：10.2.2（只留套管式、管壳式中的垂直折流板换热器，以及板式换热器最后几句）、10.3.2（知道修正系数即可）、10.4.3.2–10.4.3.4（只留 NTU 定义）、10.5、10.6.2–10.6.4。
+
+!!! note "整理说明"
+    对流、辐射笔记里没有这一章，本章依据 Typst 复习总结第 42–48 页和往年真题整理。例题用的是三份真题里的换热器计算题；回忆里没记下的数值不硬凑，只写到能确定的那一步；另配了一道数值自定的完整练习，标明“练习”。
+
+### 传热过程与传热系数 { #ht-overall }
+
+<div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会写总热阻</span></div>
+
+**传热过程** = 热流体对壁面的对流 + 壁内导热 + 壁面对冷流体的对流，三段串联。用一个 **传热系数 $k$** 把它们合起来：
+
+$$
+\Phi=kA\,\Delta t,\qquad \frac{1}{kA}=\sum R=\frac{1}{h_1A_1}+R_{\text{壁}}+\frac{1}{h_2A_2}
+$$
+
+传热系数 $k$ 和第五章的表面传热系数 $h$ 不是一回事：$h$ 只描述一侧流体与壁面的对流，$k$ 描述 **从一种流体到另一种流体的全过程**，所以 $k$ 一定小于两侧 $h$ 中较小的那个。
+
+!!! key-point "三种壁面的传热系数"
+    **平壁**（多层，面积处处相等）：
+
+    $$
+    k=\frac{1}{\dfrac1{h_1}+\sum\limits_i\dfrac{\delta_i}{\lambda_i}+\dfrac1{h_2}}
+    $$
+
+    **圆筒壁**（面积随半径变，必须说明 **以哪一侧面积为基准**）。以外表面为基准：
+
+    $$
+    k_o=\frac{1}{\dfrac{1}{h_i}\dfrac{d_o}{d_i}+\dfrac{d_o}{2\lambda}\ln\dfrac{d_o}{d_i}+\dfrac{1}{h_o}},\qquad \Phi=k_o\,\pi d_ol\,\Delta t
+    $$
+
+    **肋壁**（肋侧面积 $A_o$ 含肋片，光侧面积 $A_i$）。以光侧面积为基准：
+
+    $$
+    k_i=\frac{1}{\dfrac1{h_i}+\dfrac{\delta}{\lambda}+\dfrac{1}{h_o\eta_o\beta}},\qquad
+    \beta=\frac{A_o}{A_i}\ (\text{肋化系数}),\qquad
+    \eta_o=\frac{A_1+\eta_fA_2}{A_o}\ (\text{肋面总效率})
+    $$
+
+    $A_1$ 为肋间光壁面积，$A_2$ 为肋片面积，$\eta_f$ 为第二章的肋效率。
+
+!!! warning "易错：圆管的 $k$ 一定要配对应的面积"
+    以外表面为基准算出的 $k_o$，就只能乘外表面积 $\pi d_ol$；以内表面为基准的 $k_i$ 乘 $\pi d_il$。两者数值不同，但 $k_oA_o=k_iA_i$。薄壁管（$d_o/d_i<2$）可近似按平壁算。
+
+**污垢热阻**：换热器运行一段时间后表面结垢，相当于再串联一层热阻 $r_f$（单位 m²·K/W），以外表面为基准：
+
+$$
+k_o=\frac{1}{\dfrac{1}{h_i}\dfrac{A_o}{A_i}+r_i\dfrac{A_o}{A_i}+r_w\dfrac{A_o}{A_i}+\dfrac{r_o}{\eta_o}+\dfrac{1}{h_o\eta_o}}
+$$
+
+### 临界热绝缘直径 { #critical-insulation }
+
+<div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会判断</span></div>
+
+管外包保温层，保温层越厚，导热热阻越大，但 **外表面积也越大，外侧对流热阻越小**。两个热阻一增一减，总热阻不一定单调增加。单位管长、保温层外径 $d$ 时：
+
+$$
+R_l(d)=\frac{1}{h_i\pi d_i}+\frac{1}{2\pi\lambda_w}\ln\frac{d_o}{d_i}+\frac{1}{2\pi\lambda_{\text{ins}}}\ln\frac{d}{d_o}+\frac{1}{h_o\pi d}
+$$
+
+对 $d$ 求导令其为零：
+
+$$
+\frac{\mathrm dR_l}{\mathrm dd}=\frac{1}{2\pi\lambda_{\text{ins}}d}-\frac{1}{h_o\pi d^2}=0
+\quad\Longrightarrow\quad
+\boxed{d_{cr}=\frac{2\lambda_{\text{ins}}}{h_o}}
+$$
+
+二阶导数大于零，所以 $d=d_{cr}$ 时总热阻 **最小**、散热量 **最大**。
+
+!!! key-point "判断规则（2024–2025 卷简答、回忆卷简答 ③）"
+    - **管外径 $d_o<d_{cr}$**：刚加保温层时散热反而 **增加**，直到保温层外径超过 $d_{cr}$ 后才开始减少——这时包保温层可能 **强化传热**（电线包绝缘层就是利用这一点散热）；
+    - **管外径 $d_o\ge d_{cr}$**：一加保温层散热就减少，保温层起 **保温** 作用。
+    - 工程上的蒸汽管、热水管，管径一般远大于 $d_{cr}$（例如 $\lambda_{\text{ins}}=0.04$ W/(m·K)、$h_o=10$ W/(m²·K) 时 $d_{cr}=8$ mm），所以保温层总是起保温作用。
+
+!!! tip "简答：从热阻角度比较加保温层与加肋片（回忆卷简答 ③）"
+    - **加保温层**：增加一层导热热阻 $\dfrac{1}{2\pi\lambda}\ln\dfrac{d}{d_o}$，同时外表面积变大、外侧对流热阻变小。$d_o\ge d_{cr}$ 时总热阻增加，**削弱传热**；$d_o<d_{cr}$ 时总热阻先减小，**可能强化传热**。
+    - **加肋片**：增大换热面积，减小肋侧的对流热阻 $\dfrac{1}{h\eta_oA}$；但肋片本身有导热热阻（肋效率 $\eta_f<1$）。一般用于 $h$ 小的一侧，**强化传热**；若肋片很厚、很长或导热系数很小，使肋效率极低，肋片导热热阻超过它减少的对流热阻，加肋片反而可能 **削弱传热**（判据：第二章的肋片效能 $\varepsilon_f<1$，或 $Bi=h\delta/\lambda$ 过大）。
+    - **共同点**：都是同时改变了导热热阻和对流热阻两项，结果取决于哪一项变化更大，所以都 **不一定** 只起一种作用。
+
+### 换热器的类型 { #exchanger-types }
+
+<div class="exam-tags"><span class="exam-tag exam-tag--mid">考试可能性：中</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：认识类型</span></div>
+
+按工作原理分为 **间壁式**（两种流体被壁面隔开，最常用）、**混合式**（两种流体直接接触，如冷却塔）、**回热式**（蓄热体交替接触冷热流体）。本章只讲间壁式。
+
+| 类型 | 结构 | 要点 |
+|------|------|------|
+| 套管式 | 两根同心管，一种流体走内管，另一种走环隙 | 最简单，可做成纯 **顺流** 或纯 **逆流**；环隙特征长度用当量直径 $d_e=D-d$ |
+| 管壳式 | 管束装在壳体里，流体分走 **管程**、**壳程** | 工业最常用；壳程装垂直折流板增加扰动；“1-2 型”指壳程 1 次、管程 2 次 |
+| 板式 | 波纹板片叠成，流体在相邻板间流过 | 结构紧凑、传热系数高，但耐压、耐温性能较差 |
+
+### 平均传热温差 { #lmtd }
+
+<div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会计算</span></div>
+
+换热器里，冷热流体的温度沿传热面不断变化，局部温差 $\Delta t$ 处处不同，计算 $\Phi=kA\,\Delta t_m$ 时要用合适的平均温差 $\Delta t_m$。下标约定：$'$ 表示进口，$''$ 表示出口；下标 $h$ 热流体，$c$ 冷流体；热容量 $C=q_mc_p$（W/K）。
+
+#### 推导：对数平均温差
+
+!!! definition "推导（以顺流为例）"
+    **微元传热面** $\mathrm dA$ 上：
+
+    $$
+    \mathrm d\Phi=k\,\Delta t\,\mathrm dA,\qquad
+    \mathrm d\Phi=-C_h\,\mathrm dt_h=C_c\,\mathrm dt_c
+    $$
+
+    **温差的变化**：$\Delta t=t_h-t_c$，所以
+
+    $$
+    \mathrm d(\Delta t)=\mathrm dt_h-\mathrm dt_c=-\left(\frac1{C_h}+\frac1{C_c}\right)\mathrm d\Phi=-\mu\,\mathrm d\Phi,\qquad \mu=\frac1{C_h}+\frac1{C_c}
+    $$
+
+    代入 $\mathrm d\Phi=k\Delta t\,\mathrm dA$，分离变量积分：
+
+    $$
+    \frac{\mathrm d(\Delta t)}{\Delta t}=-\mu k\,\mathrm dA
+    \quad\Longrightarrow\quad
+    \Delta t=\Delta t'\,\mathrm e^{-\mu kA_x},\qquad \ln\frac{\Delta t''}{\Delta t'}=-\mu kA
+    $$
+
+    **平均温差**：$\Delta t_m=\dfrac1A\displaystyle\int_0^A\Delta t\,\mathrm dA=\dfrac{\Delta t'}{-\mu kA}\left(\mathrm e^{-\mu kA}-1\right)=\dfrac{\Delta t''-\Delta t'}{-\mu kA}$，再把 $-\mu kA=\ln(\Delta t''/\Delta t')$ 代入：
+
+    $$
+    \boxed{\Delta t_m=\frac{\Delta t'-\Delta t''}{\ln\dfrac{\Delta t'}{\Delta t''}}=\frac{\Delta t_{\max}-\Delta t_{\min}}{\ln\dfrac{\Delta t_{\max}}{\Delta t_{\min}}}}
+    $$
+
+    **逆流** 只有一处不同：两种流体沿 $A$ 的方向相反，$\mathrm d\Phi=-C_h\,\mathrm dt_h=-C_c\,\mathrm dt_c$，于是 $\mu=\dfrac1{C_h}-\dfrac1{C_c}$，最后得到形式完全相同的公式。$\Delta t'$、$\Delta t''$ 分别取换热器 **两端** 的温差。
+
+!!! warning "易错：两端温差怎么取"
+    - **顺流**：$\Delta t'=t_h'-t_c'$（进口端），$\Delta t''=t_h''-t_c''$（出口端）；
+    - **逆流**：一端是 $t_h'-t_c''$（热进、冷出），另一端是 $t_h''-t_c'$（热出、冷进）；
+    - 两端温差之比 $\Delta t_{\max}/\Delta t_{\min}\le2$ 时，可用算术平均 $\dfrac{\Delta t_{\max}+\Delta t_{\min}}{2}$ 近似，误差小于 4%；
+    - 一侧发生相变（温度不变）时，顺流、逆流的 $\Delta t_m$ 相同。
+
+#### 顺流与逆流的比较 { #parallel-vs-counter }
+
+!!! key-point "顺流与逆流（填空、简答高频）"
+    | | 顺流 | 逆流 |
+    |---|------|------|
+    | 流向 | 两流体同向 | 两流体反向 |
+    | 平均温差 | 较小 | **较大**（进出口温度相同时） |
+    | 换热量（同面积、同进口温度） | 较小 | **较大** |
+    | 冷流体出口温度 | 一定低于热流体出口温度 | **可以高于** 热流体出口温度 |
+    | 壁温 | 进口端温差大，壁温分布不均 | 温差较均匀 |
+    | 缺点 | 换热效果差 | 热流体进口与冷流体出口在同一端，**该端壁温最高**，对材料不利 |
+
+    所以一般尽量采用逆流；需要限制壁温或冷流体出口温度时，才考虑顺流。**一侧有相变时，两种布置没有区别。**
+
+!!! tip "简答：逆流换热器的温度曲线是否一定下凹（2024–2025 卷）"
+    **不一定。** 由推导，$\dfrac{\mathrm d(\Delta t)}{\mathrm dA}=-\mu k\Delta t$，逆流时 $\mu=\dfrac1{C_h}-\dfrac1{C_c}$，温度曲线的弯曲方向取决于两种流体热容量 $C=q_mc_p$ 的相对大小：
+
+    - $C_h<C_c$（$\mu>0$）：沿热流体流向，温差逐渐减小，两条曲线向一个方向弯；
+    - $C_h>C_c$（$\mu<0$）：温差沿热流体流向逐渐增大，弯曲方向相反；
+    - $C_h=C_c$（$\mu=0$）：温差处处相等，两条温度线是 **平行直线**，不弯曲。
+
+    答题时画三张 $t$–$A$ 草图最清楚。热容量小的流体温度变化大，曲线更陡。
+
+**复杂布置的修正**：管壳式等交叉流动，先按逆流算 $\Delta t_{m,\text{逆}}$，再乘修正系数 $\varphi$（查图）：$\Delta t_m=\varphi\,\Delta t_{m,\text{逆}}$，$\varphi=\varphi(P,R)$，$P=\dfrac{t_c''-t_c'}{t_h'-t_c'}$，$R=\dfrac{t_h'-t_h''}{t_c''-t_c'}$。$\varphi\le1$，知道它的含义即可，不用背图。
+
+### 效能与传热单元数 { #effectiveness-ntu }
+
+<div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：会定义，会用两个特例</span></div>
+
+!!! definition "换热器效能 $\varepsilon$ 与传热单元数 NTU"
+    **效能**：实际传热量与理论上可能的最大传热量之比。最大传热量出现在热容量小的流体温度变化达到两流体进口温差时：
+
+    $$
+    \varepsilon=\frac{\Phi}{\Phi_{\max}}=\frac{\Phi}{C_{\min}(t_h'-t_c')}=\frac{(\Delta t)_{\max}}{t_h'-t_c'}
+    $$
+
+    $(\Delta t)_{\max}$ 是两种流体中进出口温度变化较大的那个（就是 $C$ 小的那种流体）。
+
+    **传热单元数**与 **热容比**：
+
+    $$
+    \text{NTU}=\frac{kA}{C_{\min}},\qquad C_r=\frac{C_{\min}}{C_{\max}}\le1
+    $$
+
+    NTU 越大，相对于流体热容量来说传热面积越大，效能越高。
+
+!!! key-point "常用的 $\varepsilon$–NTU 关系"
+    **顺流**：
+
+    $$
+    \varepsilon=\frac{1-\exp\left[-\text{NTU}(1+C_r)\right]}{1+C_r}
+    $$
+
+    **逆流**：
+
+    $$
+    \varepsilon=\frac{1-\exp\left[-\text{NTU}(1-C_r)\right]}{1-C_r\exp\left[-\text{NTU}(1-C_r)\right]}
+    $$
+
+    **一侧相变**（$C_{\max}\to\infty$，$C_r=0$）：顺流、逆流都是
+
+    $$
+    \varepsilon=1-\mathrm e^{-\text{NTU}}
+    $$
+
+    **两侧热容相等**（$C_r=1$）：顺流 $\varepsilon=\dfrac{1-\mathrm e^{-2\text{NTU}}}{2}$（最高只到 0.5）；逆流 $\varepsilon=\dfrac{\text{NTU}}{1+\text{NTU}}$。
+
+#### 两类计算与两种方法
+
+换热器热计算有 8 个量：$C_h$、$C_c$、$k$、$A$、$\Phi$ 和四个进出口温度，热平衡式 $\Phi=C_h(t_h'-t_h'')=C_c(t_c''-t_c')$ 与传热方程 $\Phi=kA\Delta t_m$ 两个方程，所以要已知其中的若干个才能求解。
+
+| | 设计计算 | 校核计算 |
+|---|----------|----------|
+| 已知 | 两侧热容量和四个温度中的三个 | 面积 $A$、两侧热容量、两个进口温度 |
+| 求 | 传热面积 $A$（或管长） | 两个出口温度、传热量 |
+| 平均温差法 | 热平衡求第四个温度 → $\Delta t_m$ → 算 $k$ → $A=\Phi/(k\Delta t_m)$ | 要先假设出口温度再迭代，较繁 |
+| $\varepsilon$–NTU 法 | 由温度算 $\varepsilon$ → 查/算 NTU → $A$ | 算 NTU → $\varepsilon$ → 直接得出口温度，**不用迭代** |
+
+考试的大题都是 **设计计算**，用平均温差法最直接。
+
+### 换热器计算题 { #exchanger-problems }
+
+<div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：限时做出</span></div>
+
+!!! key-point "逆流换热器求面积/管长：标准六步"
+    1. **热平衡**：$\Phi=q_{mh}c_{ph}(t_h'-t_h'')=q_{mc}c_{pc}(t_c''-t_c')$，求出未知的那个温度（或 $\Phi$）；
+    2. **对数平均温差**：按逆流取两端温差，$\Delta t_m=\dfrac{\Delta t_{\max}-\Delta t_{\min}}{\ln(\Delta t_{\max}/\Delta t_{\min})}$；
+    3. **管内侧 $h_i$**：每根管的流量 $q_{m1}=q_m/n$ → $u=\dfrac{q_{m1}}{\rho\pi d_i^2/4}$ → $Re=\dfrac{ud_i}{\nu}$（判湍流）→ $Nu$（题给关联式，被冷却 $n=0.3$、被加热 $n=0.4$）→ $h_i=Nu\lambda/d_i$；
+    4. **传热系数**：以外表面为基准 $\dfrac1{k_o}=\dfrac{d_o}{h_id_i}+\dfrac{d_o}{2\lambda_w}\ln\dfrac{d_o}{d_i}+\dfrac1{h_o}$（薄壁可按平壁）；
+    5. **面积**：$A=\dfrac{\Phi}{k\Delta t_m}$；
+    6. **管长**：$l=\dfrac{A}{n\pi d_o}$——**别忘了除以管数 $n$**，最后检验 $l/d>60$。
+
+!!! example "练习（数值为我设定，按回忆卷计算题 ② 的结构出）：多管逆流换热器求管长"
+    管壳式逆流换热器，热水走管内（单管程），冷水走管外。热水 90℃ 冷却到 70℃，冷水 20℃ 加热到 50℃，总传热量 $\Phi=200$ kW。管子 30 根，内径 $d_i=20$ mm，壁厚 2 mm（$d_o=24$ mm），管壁 $\lambda_w=50$ W/(m·K)，冷水侧 $h_o=3000$ W/(m²·K)。管内用 $Nu=0.023Re^{0.8}Pr^{0.3}$，忽略入口段与污垢。热水物性取定性温度 80℃：$\rho=971.8$ kg/m³，$c_p=4.195$ kJ/(kg·K)，$\lambda=0.674$ W/(m·K)，$\nu=0.365\times10^{-6}$ m²/s，$Pr=2.21$（教材附录饱和水物性，用前请对照附录核对）。求管长。
+
+    **① 热平衡**：$q_{mh}=\dfrac{\Phi}{c_p\Delta t_h}=\dfrac{200\times10^3}{4195\times20}=2.384$ kg/s，每根管 $0.0795$ kg/s。
+
+    **② 平均温差**（逆流两端）：$\Delta t_{\max}=70-20=50$℃，$\Delta t_{\min}=90-50=40$℃，
+
+    $$
+    \Delta t_m=\frac{50-40}{\ln(50/40)}=44.8\ ℃
+    $$
+
+    **③ 管内 $h_i$**：
+
+    $$
+    u=\frac{0.0795}{971.8\times\frac\pi4\times0.02^2}=0.260\ \text{m/s},\quad
+    Re=\frac{0.260\times0.02}{0.365\times10^{-6}}=1.43\times10^4\ (\text{湍流})
+    $$
+
+    $$
+    Nu=0.023Re^{0.8}Pr^{0.3}=61.4,\qquad h_i=\frac{61.4\times0.674}{0.02}=2070\ \text{W/(m}^2\cdot\text{K)}
+    $$
+
+    **④ 传热系数**（外表面基准）：
+
+    $$
+    \frac1{k_o}=\underbrace{\frac{0.024}{2070\times0.020}}_{5.80\times10^{-4}}+\underbrace{\frac{0.024}{2\times50}\ln\frac{24}{20}}_{4.4\times10^{-5}}+\underbrace{\frac{1}{3000}}_{3.33\times10^{-4}}
+    \quad\Longrightarrow\quad k_o=1045\ \text{W/(m}^2\cdot\text{K)}
+    $$
+
+    **⑤⑥ 面积与管长**：
+
+    $$
+    A=\frac{\Phi}{k_o\Delta t_m}=\frac{200\times10^3}{1045\times44.8}=4.27\ \text{m}^2,\qquad
+    l=\frac{A}{n\pi d_o}=\frac{4.27}{30\times\pi\times0.024}=1.89\ \text{m}
+    $$
+
+    检验：$l/d_i=94>60$，入口段影响可忽略。三项热阻里管内侧最大（约占 60%），要强化传热应先强化管内侧（第六章“抓主要热阻”）。
+
+!!! example "真题（年份未标的扫描卷，计算 ②）：同心套管逆流冷却机油"
+    逆流同心套管换热器冷却机油：水 0.2 kg/s，油 0.1 kg/s，油从 100℃ 冷却到 60℃，水进口 30℃，$D_i=20$ mm，$D_o=40$ mm，求管长。
+
+    回忆里没有记下题目给的物性和关联式，这里只写到能确定的步骤（物性按常用值 $c_{p,\text{油}}\approx2.13$ kJ/(kg·K)、$c_{p,\text{水}}\approx4.18$ kJ/(kg·K) 估算，考试以题给为准）：
+
+    - **热平衡**：$\Phi=0.1\times2131\times(100-60)\approx8.52$ kW，水出口 $t_c''=30+\dfrac{8524}{0.2\times4178}\approx40.2$℃；
+    - **平均温差**：两端 $100-40.2=59.8$℃、$60-30=30$℃，$\Delta t_m=\dfrac{59.8-30}{\ln(59.8/30)}\approx43.2$℃；
+    - **两侧 $h$**：水走内管（特征长度 $D_i$），油走环隙（**当量直径 $d_e=D_o-D_i=20$ mm**，油粘度大，多半是层流，用题给的层流关联式）；
+    - **管长**：$l=\dfrac{\Phi}{k\,\pi D_i\,\Delta t_m}$（薄壁，按内管面积算）。
+
+!!! example "真题（2024–2025 卷，计算 ②）：用冷却水冷却血液"
+    逆流换热器冷却血液：血液流量 5 L/min，35℃ 冷却到 25℃；冷却水 0℃ 加热到 15℃；求传热面积。
+
+    回忆没有记下传热系数和血液物性，这里写出可以确定的部分：
+
+    - **两端温差**：热进冷出端 $35-15=20$℃，热出冷进端 $25-0=25$℃；
+    - **平均温差**：$\Delta t_m=\dfrac{25-20}{\ln(25/20)}=22.4$℃（两端温差之比 1.25，用算术平均 22.5℃ 也几乎一样）；
+    - **传热量**：$\Phi=\rho\,q_V\,c_p\,(35-25)$，$q_V=5\ \text{L/min}=8.33\times10^{-5}$ m³/s，代入题给血液 $\rho$、$c_p$；
+    - **面积**：$A=\dfrac{\Phi}{k\,\Delta t_m}$。
+
+    注意 **体积流量要先换成 m³/s**，再乘密度得质量流量。
+
+### 强化与削弱传热 { #enhancement-overview .exam-skip }
+
+<div class="exam-tags"><span class="exam-tag exam-tag--low">考试可能性：低</span><span class="exam-tag">重要程度：★☆☆</span><span class="exam-tag">掌握程度：了解，配合第六章</span></div>
+
+10.5 前人整理为不考，但回忆卷考过“强化单相对流传热的原理与三种技术”，这里的分类可以拿来补充答案（详见第六章 [强化单相对流传热](#enhance-single-phase)）。
+
+- **无源技术**（不消耗外加动力）：涂层表面、粗糙表面、扩展表面（肋片）、扰流元件、涡流发生器、螺旋管、添加物、射流冲击；
+- **有源技术**（需要外加动力）：机械搅拌、表面振动、流体振动、电磁场促进混合、喷射或抽吸流体；
+- **强化的原则**：先找出 **热阻最大的环节** 再下手；
+- **削弱传热**（保温）：保温效率 $\eta=\dfrac{\Phi_0-\Phi_x}{\Phi_0}$，$\Phi_0$ 为裸管散热量，$\Phi_x$ 为加保温层后的散热量；注意 [临界热绝缘直径](#critical-insulation)。
 
 ---
 
