@@ -42,10 +42,14 @@
 \fancyfoot[R]{\scriptsize\textcolor{htgray}{WalkinDadHH's Notebook}}
 
 % ---------- 标题块 ----------
+\newcommand{\examheading}{传热学（甲）期末考试}
+\newcommand{\examcredit}{}
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
 % \examtitle{学期}{副标题}{来源说明}{题型分值}
 \newcommand{\examtitle}[4]{%
   \begin{center}
-    {\sffamily\bfseries\LARGE 传热学（甲）期末考试}\par\vspace{0.6em}
+    {\sffamily\bfseries\LARGE \examheading}\par\vspace{0.6em}
     {\sffamily\Large #1}\par\vspace{0.3em}
     {\large\textcolor{htgray}{#2}}\par
   \end{center}
@@ -54,6 +58,7 @@
     \small
     \textbf{题型与分值}：#4\par\smallskip
     \textbf{来源说明}：#3
+    \ifdefempty{\examcredit}{}{\par\smallskip\textbf{回忆作者}：\examcredit}
   \end{tcolorbox}
   \vspace{0.6em}
 }
