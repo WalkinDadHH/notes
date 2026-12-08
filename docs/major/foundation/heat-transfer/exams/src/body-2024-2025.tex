@@ -1,0 +1,75 @@
+% 2024—2025 学年秋冬学期
+\renewcommand{\examshort}{2024—2025 秋冬}
+\examtitle{2024—2025 学年秋冬学期}{clm + wyc + yhc 班}%
+{据学长整理的电子版录入，题目文字与原卷可能略有出入；计算题的已知数据按电子版照录。}%
+{填空 12 题（24 空，每空 1 分，共 24 分）；简答 8 题（每题 5 分，共 40 分）；计算 3 题（每题 12 分，共 36 分）。}
+
+\bigq{一、填空题}{（共 24 分，每空 1 分）}
+\begin{qlist}
+  \item 传热学是研究由\blank（原因）引起的\blank（现象）传递的科学。
+  \item 热流密度的含义是\blank[8em]，单位是\blank。
+  \item 热扩散系数是\blank 和\blank 之比。
+  \item 格拉晓夫数的物理含义是\blank 和\blank 之比。
+  \item 等截面直肋的肋片效率与肋高成\blank，与肋厚成\blank。
+  \item 传热学的研究中，可见光的波长范围为\blank[5em]，热辐射的波长范围为\blank[5em]。
+  \item 气体辐射有\blank 和\blank 的特点。
+  \item 表面辐射热阻为零的表面包括\blank 和\blank。
+  \item 换热器效能为\blank 换热效果与\blank 换热效果之比。
+  \item 设计肋片导热管时，除了考虑管内外换热系数、管内外流体导热系数，还要考虑\blank 和\blank 等因素。
+  \item 存在不凝性气体时，其对液体沸腾传热\blank，对气体凝结传热\blank。
+  \item 大容器沸腾传热过程随壁面过热度增大，依次遍历核态、\blank、\blank 过程。
+\end{qlist}
+
+\bigq{二、简答题}{（共 40 分，每题 5 分）}
+\begin{qlist}
+  \item 傅里叶导热定律中负号的物理意义是什么？
+  \item 导热微分方程的推导和用热平衡法建立节点温度的离散代数方程的过程近似，但前者求得的是精确解，而后者求得的是近似解，为什么？
+  \item 在冬天，为什么有风时人的体感比无风时冷？
+  \item 在冬天的早晨，有空调的室内和室外之间的玻璃上会起雾，雾起在哪一面？判断并说明理由。
+  \item 微波炉加热使用的是红外辐射吗？判断并说明理由。
+  \item 对于简单的逆流换热器，流体温度沿程函数一定是下凹的吗？判断并说明理由。
+  \item 若材料的光谱发射率随波长增大而增大，对于材料的全波长发射率随温度的变化关系，判断并说明理由。
+  \item 考虑对圆管换热器外敷保温层，什么情况下强化保温？什么情况下强化传热？判断并说明理由。
+\end{qlist}
+
+\bigq{三、计算题}{（共 36 分，每题 12 分）}
+\begin{qlist}
+  \item \calctitle{非稳态导热}将一根初始温度为 \qty{80}{\celsius}、直径为 \qty{20}{mm} 的紫铜棒，突然放到 \qty{20}{\celsius} 的空气中，5 分钟后紫铜棒温度降为 \qty{34}{\celsius}。求紫铜棒与空气之间的表面传热系数 $h$。
+  \given{紫铜棒密度 $\rho=\qty{8954}{kg/m^3}$，比热容 $c_p=\qty{314.1}{J/(kg.K)}$（电子版注：此数值不确定），导热系数 $\lambda=\qty{386}{W/(m.K)}$。}
+
+  \item \calctitle{逆流换热器}用逆流换热器以水冷却血液。血液的体积流量 $q_V=\qty{5}{L/min}$，入口温度 \qty{35}{\celsius}，出口温度 \qty{25}{\celsius}；冷却水入口温度 \qty{0}{\celsius}，出口温度 \qty{15}{\celsius}。求所需换热器的面积。
+  \given{血液密度 $\rho_{\text{blood}}=\qty{1050}{kg/m^3}$，水的密度 $\rho_{\text{water}}=\qty{1000}{kg/m^3}$，血液比热容 $c_{p,\text{blood}}=\qty{3740}{J/(kg.K)}$，水的比热容 $c_{p,\text{water}}=\qty{4198}{J/(kg.K)}$。}
+  \recallnote{电子版未给出传热系数 $k$，作答时需自行说明所取的数值或以 $k$ 表示结果。}
+
+  \item \calctitle{辐射换热}两块足够大、距离足够近的薄平板 1、2，假设板 1、2 仅相对的两面参与辐射换热（另一面绝热）。在板 1、2 之间插入足够薄的平板 3，板 3 两个表面（记为 A、B）的发射率不同。已知：
+  \[
+    t_1=\qty{300}{\celsius},\quad t_2=\qty{100}{\celsius},\quad \varepsilon_1=0.5,\quad \varepsilon_2=0.8 .
+  \]
+  \begin{enumerate}[label=(\arabic*),leftmargin=2em,topsep=0.2em]
+    \item 若 A 面朝向板 1，板 3 的稳态温度为 \qty{177.4}{\celsius}；
+    \item 若 B 面朝向板 1，板 3 的稳态温度为 \qty{255.5}{\celsius}。
+  \end{enumerate}
+  求板 3 两表面 A、B 的发射率。
+\end{qlist}
+
+\guide{
+填空 1、2 & 传热学的定义；热流密度 & \see{heat-modes}{第 1 章 · 三种基本传热方式}\\
+填空 3 & 热扩散率 $a=\lambda/(\rho c)$ & \see{conduction-equation}{第 2 章 · 导热微分方程}\\
+填空 4 & 格拉晓夫数 & \see{natural-convection}{第 6 章 · 自然对流}\\
+填空 5 & 肋效率与肋高、肋厚 & \see{fins}{第 2 章 · 肋片导热}\\
+填空 6、7 & 热辐射波长范围；气体辐射 & \see{radiation-basics}{第 8 章 · 热辐射的特点}；\see{real-emission}{第 8 章 · 实际物体}\\
+填空 8 & 表面辐射热阻为零 & \see{two-surface}{第 9 章 · 两表面封闭腔}\\
+填空 9 & 换热器效能 & \see{effectiveness-ntu}{第 10 章 · 效能与 NTU}\\
+填空 10 & 肋片管设计 & \see{fin-selection}{第 2 章 · 肋片的选用}\\
+填空 11、12 & 不凝性气体；沸腾曲线 & \see{boiling}{第 7 章 · 沸腾传热}\\
+简答 1 & 傅里叶定律的负号 & \see{fourier-law}{第 2 章 · 傅里叶定律}\\
+简答 2 & 分析解与数值解 & \see{numerical-steps}{第 4 章 · 数值解法的基本思路}\\
+简答 3、4 & 有风更冷；玻璃起雾 & \see{ch1-life}{第 1 章 · 生活现象题}\\
+简答 5 & 微波炉 & \see{radiation-life}{第 8 章 · 辐射的生活现象}\\
+简答 6 & 逆流温度曲线的凹向 & \see{parallel-vs-counter}{第 10 章 · 顺流与逆流}\\
+简答 7 & 光谱发射率与总发射率 & \see{real-emission}{第 8 章 · 实际物体的辐射特性}\\
+简答 8 & 临界热绝缘直径 & \see{critical-insulation}{第 10 章 · 临界热绝缘直径}\\
+计算 1 & 集总参数法反求 $h$ & \see{lumped}{第 3 章 · 集总参数法}\\
+计算 2 & 逆流换热器求面积 & \see{exchanger-problems}{第 10 章 · 换热器计算题}\\
+计算 3 & 遮热板反求发射率 & \see{radiation-shield}{第 9 章 · 遮热板}\\
+}
