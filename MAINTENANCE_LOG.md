@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-09 — 传热学（甲）讲义：集总参数、边界层、普朗特数动画换成加长讲解版
+
+Scope: `docs/major/foundation/heat-transfer/videos/{lumped,boundary-layer,prandtl}.mp4`、对应三张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
+
+Changed:
+- 接着替换重做的第 3–5 段动画（manimgl，4K 渲染、1080p60 发布，带背景音乐和音效）：集总参数约 4 分 20 秒（补了 Bi 的热阻比解释、Bi_V·Fo_V 的写法、时间常数和铜球例题）；边界层约 3 分 10 秒（补了无滑移、δ∝√x 的扩散解释、换热微分方程、平均 h=2h_L 的面积图）；普朗特数约 2 分 30 秒（补了 ν 和 a 的物理意义、油/空气/液态金属三种情况和 δ/δ_t≈Pr^(1/3)）。
+- 边界层热边界层一幕里两行对比标签和左上角术语卡重叠，已挪到画面中间后单独重渲该场景。
+- 防缓存参数改为 `?v=20261209e`，时长说明同步更新；`glkit/publish.py` 支持按项目指定海报截帧时间。
+
+Why: 所有者要求每段动画都讲得更清楚。
+
+Validation: 看过三段成片的抽帧拼图和海报；混音日志人声约 -20 dB、人声下音乐约 -39 dB；`./scripts/validate-mkdocs.sh` 构建通过。配音没有人工试听。
+
 ## 2026-12-09 — 传热学（甲）讲义：肋片、导热微分方程动画换成加长讲解版
 
 Scope: `docs/major/foundation/heat-transfer/videos/fins.mp4`、`docs/major/foundation/heat-transfer/videos/conduction-equation.mp4`、两张对应海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`

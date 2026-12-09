@@ -1340,10 +1340,10 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会计算</span></div>
 
-动画从铜球和木块的冷却讲起，重点看**能量平衡怎么变成指数衰减**、**时间常数**和 **Bi<0.1 这条界线**。英文配音，配中英字幕，约 3 分 20 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+动画从铜球和木块的冷却讲起，重点看**能量平衡怎么变成指数衰减**、**时间常数**和 **Bi<0.1 这条界线**。英文配音，配中英字幕，约 4 分 20 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/lumped-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/lumped.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/lumped-video-poster.jpg?v=20261209e" style="width:100%;border-radius:8px">
+  <source src="videos/lumped.mp4?v=20261209e" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/lumped.mp4">下载后观看</a>。
 </video>
 
@@ -1970,10 +1970,10 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：理解概念</span></div>
 
-动画从“热平板为什么前缘冷却最快”讲起，重点看**边界层沿板长变厚**、**h 与 x 的平方根成反比**、**转捩后 h 的跳升**，以及层流平均 h 是末端局部 h 的 2 倍。英文配音，配中英字幕，约 1 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+动画从“热平板为什么前缘冷却最快”讲起，重点看**边界层沿板长变厚**、**h 与 x 的平方根成反比**、**转捩后 h 的跳升**，以及层流平均 h 是末端局部 h 的 2 倍。英文配音，配中英字幕，约 3 分 10 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/boundary-layer-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/boundary-layer.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/boundary-layer-video-poster.jpg?v=20261209e" style="width:100%;border-radius:8px">
+  <source src="videos/boundary-layer.mp4?v=20261209e" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/boundary-layer.mp4">下载后观看</a>。
 </video>
 
@@ -2034,10 +2034,10 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟</span></div>
 
-动画把 Pr 当成滑块来回拖，重点看**速度边界层和温度边界层谁厚**：油、水、空气、液态金属各是什么样。英文配音，配中英字幕，约 1 分 40 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+动画把 Pr 当成滑块来回拖，重点看**速度边界层和温度边界层谁厚**：油、水、空气、液态金属各是什么样。英文配音，配中英字幕，约 2 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/prandtl-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/prandtl.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/prandtl-video-poster.jpg?v=20261209e" style="width:100%;border-radius:8px">
+  <source src="videos/prandtl.mp4?v=20261209e" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/prandtl.mp4">下载后观看</a>。
 </video>
 
