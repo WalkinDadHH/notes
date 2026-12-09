@@ -3215,10 +3215,10 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会画网络</span></div>
 
-动画从表面热阻和空间热阻讲起，画出两表面、三表面的网络，重点看**节点方程**、**遮热板**和**重辐射面为什么是浮动节点**。英文配音，配中英字幕，约 3 分 40 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+动画从表面热阻和空间热阻讲起，画出两表面、三表面的网络，重点看**节点方程**、**遮热板**和**重辐射面为什么是浮动节点**。英文配音，配中英字幕，约 4 分 20 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/radiation-network-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/radiation-network.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/radiation-network-video-poster.jpg?v=20261210b" style="width:100%;border-radius:8px">
+  <source src="videos/radiation-network.mp4?v=20261210b" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/radiation-network.mp4">下载后观看</a>。
 </video>
 
@@ -3596,10 +3596,10 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会计算</span></div>
 
-动画从一小段面积 dA 的热平衡推出对数平均温差，重点看**Δt 为什么沿面积指数衰减**，以及顺流和逆流最后为什么是同一个公式。英文配音，配中英字幕，约 3 分半。配音由开源模型 Fish Audio S2 Pro 生成。
+动画从一小段面积 dA 的热平衡推出对数平均温差，重点看**Δt 为什么沿面积指数衰减**，以及顺流和逆流最后为什么是同一个公式；结尾用一道完整算例（热平衡 → 两端温差 → 对数平均温差 → 面积）把考试步骤走一遍。英文配音，配中英字幕，约 4 分 20 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/lmtd-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/lmtd.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/lmtd-video-poster.jpg?v=20261210b" style="width:100%;border-radius:8px">
+  <source src="videos/lmtd.mp4?v=20261210b" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/lmtd.mp4">下载后观看</a>。
 </video>
 

@@ -1,5 +1,17 @@
 # Maintenance Log
 
+## 2026-12-10 — 传热学（甲）讲义：辐射网络、对数平均温差动画换成加长讲解版
+
+Scope: `docs/major/foundation/heat-transfer/videos/{radiation-network,lmtd}.mp4`、对应两张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`、`wip-videos/glkit/publish.py`
+
+Changed:
+- 继续替换重做的动画（manimgl，4K 渲染、1080p60 发布，带背景音乐和音效）：辐射网络约 4 分 20 秒（补了有效辐射 J 的来历、表面热阻和空间热阻、两平板算例、遮热板和低发射率板的对比、三表面和重辐射面）；对数平均温差约 4 分 20 秒（补了顺流/逆流温差分布对比、热容量对曲线形状的影响，结尾加一道完整算例），讲义里该段说明同步补一句。
+- 防缓存参数改为 `?v=20261210b`，时长说明同步更新。`publish.py` 的时长替换现在也能识别“约 3 分半”这类写法。
+
+Why: 所有者要求每段动画都讲得更清楚。
+
+Validation: 看过两段成片的抽帧拼图和海报；`./scripts/validate-mkdocs.sh` 构建通过。配音没有人工试听。
+
 ## 2026-12-10 — 传热学（甲）讲义：沸腾曲线、角系数动画换成加长讲解版
 
 Scope: `docs/major/foundation/heat-transfer/videos/{boiling-curve,view-factor}.mp4`、对应两张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
