@@ -1,5 +1,20 @@
 # Maintenance Log
 
+## 2026-12-09 — 传热学（甲）讲义：肋片、导热微分方程动画换成加长讲解版
+
+Scope: `docs/major/foundation/heat-transfer/videos/fins.mp4`、`docs/major/foundation/heat-transfer/videos/conduction-equation.mp4`、两张对应海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
+
+Changed:
+- 所有者要求 13 段动画都讲得更细，包括刚上线的导热微分方程。本条先换上做完的两段，都用 manimgl 重写了脚本、配音和画面：肋片从约 3 分 20 秒加到约 5 分 50 秒，补了微元能量平衡、m 的物理意义、端部绝热解的推导、肋效率和“肋片加在哪一侧”的数值对比；导热微分方程从约 2 分钟加到约 3 分 40 秒，补了每一项的来历、热扩散率的两种直观解释，以及简答题的答法。
+- 都是先按 4K 渲染，再缩到 1080p60 发布，带背景音乐和音效。
+- 视频和海报的防缓存参数改为 `?v=20261209d`，讲义里的时长说明同步更新。
+- 其余 11 段已经写好新脚本和画面，草稿逐场景看过拼图，正在排队配音和 4K 渲染，做完后再换。
+- 工作流：`wip-videos/glkit/` 新增 `final_queue.sh`（配音完成后自动 4K 渲染并混音）和 `publish.py`（拷贝成片、截海报、改防缓存参数和时长说明）。manimgl 的两个坑已经记下：Tex 里不能写 `\!`，PingFang 下“结”字会渲染成乱形。
+
+Why: 所有者觉得原来的动画有些地方讲得太简略。
+
+Validation: 看过两段成片的抽帧拼图；混音日志里人声约 -21 dB，人声下的音乐约 -39 dB；`./scripts/validate-mkdocs.sh` 构建通过。配音没有人工试听。
+
 ## 2026-12-09 — 传热学（甲）讲义：导热微分方程动画补回背景音乐和音效
 
 Scope: `docs/major/foundation/heat-transfer/videos/conduction-equation.mp4`、`docs/major/foundation/heat-transfer/index.md`

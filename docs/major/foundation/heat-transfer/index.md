@@ -491,10 +491,10 @@ comments: true
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导</span></div>
 
-动画从一个微元小方块的热量收支讲起，推出导热微分方程，重点看**每一项的含义**和**热扩散率 a 为什么决定谁先热透**，最后走一遍泊松方程和拉普拉斯方程。英文配音，配中英字幕，约 2 分钟。配音由开源模型 Fish Audio S2 Pro 生成。
+动画从一个微元小方块的热量收支讲起，推出导热微分方程，重点看**每一项的含义**和**热扩散率 a 为什么决定谁先热透**，最后走一遍泊松方程和拉普拉斯方程。英文配音，配中英字幕，约 3 分 40 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/conduction-equation-video-poster.jpg?v=20261209c" style="width:100%;border-radius:8px">
-  <source src="videos/conduction-equation.mp4?v=20261209c" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/conduction-equation-video-poster.jpg?v=20261209d" style="width:100%;border-radius:8px">
+  <source src="videos/conduction-equation.mp4?v=20261209d" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/conduction-equation.mp4">下载后观看</a>。
 </video>
 
@@ -975,10 +975,10 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导</span></div>
 
-动画从“把散热片加长一倍，散热量几乎不变”讲起，推出肋片微分方程和端部绝热的解，重点看 **th(mH) 曲线**、**肋效率**，以及**肋片为什么加在 h 小的一侧**。英文配音，配中英字幕，约 3 分 20 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+动画从“把散热片加长一倍，散热量几乎不变”讲起，推出肋片微分方程和端部绝热的解，重点看 **th(mH) 曲线**、**肋效率**，以及**肋片为什么加在 h 小的一侧**。英文配音，配中英字幕，约 5 分 50 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/fins-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/fins.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/fins-video-poster.jpg?v=20261209d" style="width:100%;border-radius:8px">
+  <source src="videos/fins.mp4?v=20261209d" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/fins.mp4">下载后观看</a>。
 </video>
 
