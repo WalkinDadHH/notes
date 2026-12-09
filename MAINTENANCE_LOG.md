@@ -1,5 +1,17 @@
 # Maintenance Log
 
+## 2026-12-10 — 传热学（甲）讲义：变导热系数、基尔霍夫定律动画换成加长讲解版（13 段全部完成）
+
+Scope: `docs/major/foundation/heat-transfer/videos/{variable-lambda,kirchhoff}.mp4`、对应两张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
+
+Changed:
+- 最后两段重做的动画上线（manimgl，4K 渲染、1080p60 发布，带背景音乐和音效）：变导热系数约 2 分 30 秒（补了 q 为常数时 λ 大处斜率小的道理、b>0/b<0 两种弯曲方向、分离变量积分得到平均导热系数 λ_m 的完整推导，以及常见判断题/作图题）；基尔霍夫定律约 2 分 40 秒（补了两平板热平衡推导 α=ε、两个推论、隐藏条件“投入辐射来自同温黑体”、选择性涂层的光谱加权、灰体为什么能让网络法用同一个 ε、定律成立的三个层次）。
+- 至此讲义里 13 段动画全部换成新版，防缓存参数为 `20261209d`～`20261210d`。
+
+Why: 所有者要求每段动画都讲得更清楚，包括已经上线的。
+
+Validation: 看过两段成片的抽帧拼图和海报；核对讲义里 13 个视频链接都指向新版本、时长说明都已更新；`./scripts/validate-mkdocs.sh` 构建通过。配音没有人工试听。
+
 ## 2026-12-10 — 传热学（甲）讲义：临界热绝缘直径、圆筒壁动画换成加长讲解版
 
 Scope: `docs/major/foundation/heat-transfer/videos/{critical-insulation,cylinder-wall}.mp4`、对应两张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`

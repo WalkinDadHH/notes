@@ -791,10 +791,10 @@ comments: true
 
 <div class="exam-tags"><span class="exam-tag exam-tag--mid">考试可能性：中</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：会判断曲线凹向</span></div>
 
-动画看 λ 随温度变化时，平壁里的温度分布是**向上凸还是向下凹**：哪侧 λ 大，哪侧曲线就平。最后讲怎么用平均温度下的 λ 算热流。英文配音，配中英字幕，约 1 分 10 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+动画看 λ 随温度变化时，平壁里的温度分布是**向上凸还是向下凹**：哪侧 λ 大，哪侧曲线就平。最后讲怎么用平均温度下的 λ 算热流。英文配音，配中英字幕，约 2 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/variable-lambda-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/variable-lambda.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/variable-lambda-video-poster.jpg?v=20261210d" style="width:100%;border-radius:8px">
+  <source src="videos/variable-lambda.mp4?v=20261210d" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/variable-lambda.mp4">下载后观看</a>。
 </video>
 
@@ -2952,10 +2952,10 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟</span></div>
 
-动画从两块平板的辐射平衡推出 α=ε，重点看**这个结论成立的条件**、几个层次的适用范围，以及**选择性涂层为什么能做到 α≈0.9、ε≈0.1**。英文配音，配中英字幕，约 2 分半。配音由开源模型 Fish Audio S2 Pro 生成。
+动画从两块平板的辐射平衡推出 α=ε，重点看**这个结论成立的条件**、几个层次的适用范围，以及**选择性涂层为什么能做到 α≈0.9、ε≈0.1**。英文配音，配中英字幕，约 2 分 40 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/kirchhoff-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/kirchhoff.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/kirchhoff-video-poster.jpg?v=20261210d" style="width:100%;border-radius:8px">
+  <source src="videos/kirchhoff.mp4?v=20261210d" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/kirchhoff.mp4">下载后观看</a>。
 </video>
 
