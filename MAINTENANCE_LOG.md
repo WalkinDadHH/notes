@@ -1,5 +1,17 @@
 # Maintenance Log
 
+## 2026-12-10 — 传热学（甲）讲义：临界热绝缘直径、圆筒壁动画换成加长讲解版
+
+Scope: `docs/major/foundation/heat-transfer/videos/{critical-insulation,cylinder-wall}.mp4`、对应两张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
+
+Changed:
+- 继续替换重做的动画（manimgl，4K 渲染、1080p60 发布，带背景音乐和音效）：临界热绝缘直径约 2 分 40 秒（补了导热热阻和对流热阻随直径此消彼长、求导得 d_cr=2λ/h 并验证是最小值、电线包塑料的数值例子、裸管外径和 d_cr 比较的判断方法，以及和肋片的类比）；圆筒壁约 2 分 30 秒（先讲平壁的直线分布，再讲圆筒壁热流越走越散导致对数分布，r₂=2r₁ 时中点约 41.5 ℃ 而不是 50 ℃，热阻公式、薄壁近似和球壳）。
+- 防缓存参数改为 `?v=20261210c`，时长说明同步更新。
+
+Why: 所有者要求每段动画都讲得更清楚。
+
+Validation: 看过两段成片的抽帧拼图和海报；`./scripts/validate-mkdocs.sh` 构建通过。配音没有人工试听。
+
 ## 2026-12-10 — 传热学（甲）讲义：辐射网络、对数平均温差动画换成加长讲解版
 
 Scope: `docs/major/foundation/heat-transfer/videos/{radiation-network,lmtd}.mp4`、对应两张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`、`wip-videos/glkit/publish.py`

@@ -660,10 +660,10 @@ comments: true
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
 
-动画回答一个问题：圆管壁厚正中间的温度是不是内外壁的平均值？重点看**热流密度随半径变小**，所以温度分布从直线变成**对数曲线**。英文配音，配中英字幕，约 1 分 20 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+动画回答一个问题：圆管壁厚正中间的温度是不是内外壁的平均值？重点看**热流密度随半径变小**，所以温度分布从直线变成**对数曲线**。英文配音，配中英字幕，约 2 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/cylinder-wall-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/cylinder-wall.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/cylinder-wall-video-poster.jpg?v=20261210c" style="width:100%;border-radius:8px">
+  <source src="videos/cylinder-wall.mp4?v=20261210c" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/cylinder-wall.mp4">下载后观看</a>。
 </video>
 
@@ -3547,10 +3547,10 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会判断</span></div>
 
-动画回答“包了保温层为什么散热反而变多”：**导热热阻和对流热阻此消彼长**，对总热阻求导得到 $d_{cr}=2\lambda/h$。英文配音，配中英字幕，约 2 分半。配音由开源模型 Fish Audio S2 Pro 生成。
+动画回答“包了保温层为什么散热反而变多”：**导热热阻和对流热阻此消彼长**，对总热阻求导得到 $d_{cr}=2\lambda/h$。英文配音，配中英字幕，约 2 分 40 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/critical-insulation-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/critical-insulation.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/critical-insulation-video-poster.jpg?v=20261210c" style="width:100%;border-radius:8px">
+  <source src="videos/critical-insulation.mp4?v=20261210c" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/critical-insulation.mp4">下载后观看</a>。
 </video>
 
