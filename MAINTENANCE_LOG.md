@@ -1,5 +1,19 @@
 # Maintenance Log
 
+## 2026-12-09 — 传热学（甲）讲义：导热微分方程动画换成 manimgl 重制版
+
+Scope: `docs/major/foundation/heat-transfer/videos/conduction-equation.mp4`、`docs/major/foundation/heat-transfer/imgs/conduction-equation-video-poster.jpg`、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
+
+Changed:
+- “导热微分方程与热扩散率”小节的视频换成用 manimgl（3b1b 自己用的引擎）重做的版本，配音和字幕不变。新版的变化：两根杆按解析解实时传热，并画出温度曲线；微元体改成真 3D，带光照和镜头运动；内热源画成发光点；推导用逐符号变形；泊松方程和拉普拉斯方程配了 3D 温度曲面。
+- 先按 4K 渲染，再用 lanczos 缩到 1080p60，文件大小约 12 MB。
+- 视频和海报的防缓存参数改为 `?v=20261209b`，海报换成 3D 微元体那一帧。
+- 工程源文件在 `wip-videos/heateq_gl/`，未跟踪，不发布。
+
+Why: 所有者认为原版视频质感不够，看过新旧对比后要求替换。
+
+Validation: 逐场景核对画面时长和音频计划，误差在 0.01 s 以内；看过成片抽帧拼图；`./scripts/validate-mkdocs.sh` 构建通过。配音没有人工试听。
+
 ## 2026-12-08 — 传热学（甲）讲义：插入 13 段讲解动画
 
 Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/major/foundation/heat-transfer/videos/`、`docs/major/foundation/heat-transfer/imgs/*-video-poster.jpg`、`docs/changelog.md`

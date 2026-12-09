@@ -493,8 +493,8 @@ comments: true
 
 动画从一个微元小方块的热量收支讲起，推出导热微分方程，重点看**每一项的含义**和**热扩散率 a 为什么决定谁先热透**，最后走一遍泊松方程和拉普拉斯方程。英文配音，配中英字幕，约 2 分钟。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/conduction-equation-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/conduction-equation.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/conduction-equation-video-poster.jpg?v=20261209b" style="width:100%;border-radius:8px">
+  <source src="videos/conduction-equation.mp4?v=20261209b" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/conduction-equation.mp4">下载后观看</a>。
 </video>
 
