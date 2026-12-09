@@ -1,5 +1,17 @@
 # Maintenance Log
 
+## 2026-12-10 — 传热学（甲）讲义：沸腾曲线、角系数动画换成加长讲解版
+
+Scope: `docs/major/foundation/heat-transfer/videos/{boiling-curve,view-factor}.mp4`、对应两张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
+
+Changed:
+- 继续替换重做的动画（manimgl，4K 渲染、1080p60 发布，带背景音乐和音效）：沸腾曲线约 2 分 50 秒（补了自然对流、核态、过渡、膜态四段各自的机理，临界热流密度的量级，控制壁温和控制热流两种加热方式的区别）；角系数约 3 分钟（补了“射线落到 2 上的比例”的直观定义、相对性/完整性/可加性三条性质的例子、三角形封闭腔推导和交叉线法）。
+- 防缓存参数改为 `?v=20261210a`，时长说明同步更新。
+
+Why: 所有者要求每段动画都讲得更清楚。
+
+Validation: 看过两段成片的抽帧拼图和海报；`./scripts/validate-mkdocs.sh` 构建通过。配音没有人工试听。
+
 ## 2026-12-09 — 传热学（甲）讲义：集总参数、边界层、普朗特数动画换成加长讲解版
 
 Scope: `docs/major/foundation/heat-transfer/videos/{lumped,boundary-layer,prandtl}.mp4`、对应三张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`

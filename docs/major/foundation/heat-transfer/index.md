@@ -2676,10 +2676,10 @@ $$
 
 #### 大容器饱和沸腾曲线
 
-动画沿着沸腾曲线走一遍：自然对流、核态沸腾、临界热流密度、过渡沸腾、膜态沸腾，重点看**控制热流密度时为什么会直接跳到膜态、把管子烧毁**。英文配音，配中英字幕，约 1 分 40 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+动画沿着沸腾曲线走一遍：自然对流、核态沸腾、临界热流密度、过渡沸腾、膜态沸腾，重点看**控制热流密度时为什么会直接跳到膜态、把管子烧毁**。英文配音，配中英字幕，约 2 分 50 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/boiling-curve-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/boiling-curve.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/boiling-curve-video-poster.jpg?v=20261210a" style="width:100%;border-radius:8px">
+  <source src="videos/boiling-curve.mp4?v=20261210a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/boiling-curve.mp4">下载后观看</a>。
 </video>
 
@@ -3066,10 +3066,10 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
 
-动画讲角系数的定义和**相对性、完整性、可加性**，再用代数法和交叉线法算三角形封闭腔，正好是 2023–2024 学年卷的计算题。英文配音，配中英字幕，约 2 分钟。配音由开源模型 Fish Audio S2 Pro 生成。
+动画讲角系数的定义和**相对性、完整性、可加性**，再用代数法和交叉线法算三角形封闭腔，正好是 2023–2024 学年卷的计算题。英文配音，配中英字幕，约 3 分钟。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/view-factor-video-poster.jpg?v=20261209" style="width:100%;border-radius:8px">
-  <source src="videos/view-factor.mp4?v=20261209" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/view-factor-video-poster.jpg?v=20261210a" style="width:100%;border-radius:8px">
+  <source src="videos/view-factor.mp4?v=20261210a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/view-factor.mp4">下载后观看</a>。
 </video>
 
