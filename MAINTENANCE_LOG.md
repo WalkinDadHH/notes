@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-09 — 传热学（甲）讲义：导热微分方程动画补回背景音乐和音效
+
+Scope: `docs/major/foundation/heat-transfer/videos/conduction-equation.mp4`、`docs/major/foundation/heat-transfer/index.md`
+
+Changed:
+- 上午换上的 manimgl 重制版漏了混音这一步，只有配音。现已补回原来的合成背景音乐，以及按动画事件触发的音效，音乐和旧版是同一段。
+- 防缓存参数改为 `?v=20261209c`。
+- 工作流：manimgl 版本的渲染、拼接、混音脚本统一放在 `wip-videos/glkit/`。用 `finish.sh` 一步完成拼接、配音和混音。渲染改用 GitHub master 版的 manimgl。
+
+Why: 所有者发现新版视频没有 BGM。
+
+Validation: 新旧成片的平均响度都是 -23.6 dB；音画逐场景对齐，误差在 0.01 s 以内。
+
 ## 2026-12-09 — 传热学（甲）讲义：导热微分方程动画换成 manimgl 重制版
 
 Scope: `docs/major/foundation/heat-transfer/videos/conduction-equation.mp4`、`docs/major/foundation/heat-transfer/imgs/conduction-equation-video-poster.jpg`、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
