@@ -1,5 +1,19 @@
 # Maintenance Log
 
+## 2026-12-10 — 传热学（甲）讲义：不考范围写明节标题
+
+Scope: `docs/major/foundation/heat-transfer/index.md`（考纲取舍、第 1–10 章“章节概览”）、`docs/changelog.md`
+
+Changed:
+- 所有者反馈“前人整理的不考范围：1.4–1.7”这类只写节号的说法不够明确。现在“考纲取舍”里的不考范围都写成“节号 + 教材标题”，括号注明这一节里仍然要看的部分；原来写“第 5–10 章：见各章”的地方也逐章列全。
+- 第 1–10 章开头“章节概览”里的不考范围同步写上节标题；第 6 章补一句指向考纲取舍的链接。
+- 顺手改正第 7 章概览：原来写的“7.5–7.8”会把 7.6.3 强化沸腾传热的原则和技术也算成不考，按前人整理的原表改为只列 7.6.1 和 7.6.2。
+- 节标题对照的是 `references/heat-transfer/` 里陶文铨《传热学》第 6 版的目录和正文页（该 PDF 为扫描件，页码偏移约 +15）。
+
+Why: 只写节号的话，读者要翻教材才知道哪些内容不用看。
+
+Validation: `./scripts/validate-mkdocs.sh` 构建通过；在输出 HTML 里检查考纲取舍列表能正常渲染。
+
 ## 2026-12-10 — 传热学（甲）讲义：变导热系数、基尔霍夫定律动画换成加长讲解版（13 段全部完成）
 
 Scope: `docs/major/foundation/heat-transfer/videos/{variable-lambda,kirchhoff}.mp4`、对应两张海报、`docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
