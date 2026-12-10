@@ -1119,3 +1119,15 @@ html:has(> body[data-md-color-scheme="slate"]) {
 @keyframes site-rise {
   from { opacity: 0; transform: translateY(.6rem); }
 }
+
+/* 前人整理为不考的提示框和段落：整体变淡，标题后注“不考” */
+.md-typeset .admonition.exam-skip,
+.md-typeset details.exam-skip {
+  opacity: .55;
+}
+
+.md-typeset .admonition.exam-skip > .admonition-title::after,
+.md-typeset details.exam-skip > summary::after {
+  content: "（不考）";
+  font-weight: 400;
+}
