@@ -1,0 +1,98 @@
+% 传热学（甲）历年真题排版样式
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{htexam}[2026/12/07 heat transfer past exams]
+
+\RequirePackage{fontspec}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont{Noto Serif CJK SC}[BoldFont=* Bold]
+  \setCJKsansfont{Noto Sans CJK SC}[BoldFont=* Bold]
+  \setCJKfamilyfont{zhkai}{Noto Serif CJK SC}
+}{}
+\RequirePackage[a4paper,margin=2.3cm,top=2.4cm,bottom=2.4cm,headsep=0.6cm]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage[per-mode=symbol,inter-unit-product=\ensuremath{\cdot}]{siunitx}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs,tabularx,array}
+\RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage[hidelinks]{hyperref}
+
+\definecolor{htmain}{HTML}{3F51B5}
+\definecolor{htgray}{HTML}{6B7280}
+\definecolor{htnote}{HTML}{F3F4F8}
+
+\sisetup{output-decimal-marker={.}}
+\newcommand{\degC}{\,\unit{\celsius}}
+\newcommand{\blank}[1][4em]{\hspace{0.2em}\underline{\hspace{#1}}\hspace{0.2em}}
+\newcommand{\handout}{https://walkindadhh.github.io/notes/major/foundation/heat-transfer/}
+\newcommand{\sec@link}[2]{\href{\handout\##1}{\textcolor{htmain}{#2}}}
+\newcommand{\see}[2]{\sec@link{#1}{#2}}
+\newcommand{\chsec}[2]{第 #1 章\ #2}
+
+% ---------- 页眉页脚 ----------
+\newcommand{\examshort}{}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\textcolor{htgray}{传热学（甲）历年真题}}
+\fancyhead[R]{\small\textcolor{htgray}{\examshort}}
+\fancyfoot[C]{\small 第 \thepage{} 页\quad 共 \pageref*{LastPage} 页}
+\fancyfoot[R]{\scriptsize\textcolor{htgray}{WalkinDadHH's Notebook}}
+
+% ---------- 标题块 ----------
+\newcommand{\examheading}{传热学（甲）期末考试}
+\newcommand{\examcredit}{}
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+% \examtitle{学期}{副标题}{来源说明}{题型分值}
+\newcommand{\examtitle}[4]{%
+  \begin{center}
+    {\sffamily\bfseries\LARGE \examheading}\par\vspace{0.6em}
+    {\sffamily\Large #1}\par\vspace{0.3em}
+    {\large\textcolor{htgray}{#2}}\par
+  \end{center}
+  \vspace{0.4em}
+  \begin{tcolorbox}[colback=htnote,colframe=htnote,arc=2pt,boxsep=4pt,left=6pt,right=6pt]
+    \small
+    \textbf{题型与分值}：#4\par\smallskip
+    \textbf{来源说明}：#3
+    \ifdefempty{\examcredit}{}{\par\smallskip\textbf{回忆作者}：\examcredit}
+  \end{tcolorbox}
+  \vspace{0.6em}
+}
+
+% ---------- 大题 ----------
+\newcommand{\bigq}[2]{%
+  \par\vspace{1.1em}
+  {\sffamily\bfseries\large #1}\hspace{0.8em}{\normalsize\textcolor{htgray}{#2}}\par
+  \vspace{0.5em}
+}
+\newlist{qlist}{enumerate}{1}
+\setlist[qlist]{label=\arabic*.,leftmargin=2em,itemsep=0.75em,parsep=0.2em,topsep=0.3em}
+
+\newcommand{\calctitle}[1]{\textbf{#1}\quad}
+\newcommand{\given}[1]{\par\smallskip{\small\textcolor{htgray}{已知：}#1}}
+\newcommand{\recallnote}[1]{\par\smallskip{\small\textcolor{htgray}{【注】#1}}}
+
+% ---------- 复习指引 ----------
+\newcommand{\guide}[1]{%
+  \par\vspace{1.4em}
+  \begin{tcolorbox}[colback=white,colframe=htmain!60,arc=2pt,
+    title={\sffamily 复习指引：每道题对应讲义的哪一节},fonttitle=\bfseries,
+    coltitle=white,colbacktitle=htmain!80,boxsep=3pt,left=4pt,right=4pt]
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{@{}l X >{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+  \toprule
+  题号 & 考点 & 讲义位置\\ \midrule
+  #1
+  \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  {\scriptsize\textcolor{htgray}{讲义地址：\url{https://walkindadhh.github.io/notes/major/foundation/heat-transfer/}，点击蓝色链接直接跳转。}}
+  \end{tcolorbox}
+}
+
+\endinput
