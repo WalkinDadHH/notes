@@ -1,5 +1,17 @@
 # Maintenance Log
 
+## 2026-12-14 — 自控讲义标题规范与网站发布
+
+Scope: `docs/major/foundation/automatic-control/index.md`、`docs/changelog.md`、本地离线版与打印版。
+
+Changed:
+- 各章小节、例题、提示框和表头统一采用教材术语，保留原有锚点与习题编号。网站入口为首页推荐阅读及专业课程下的专业基础课。
+- 发布 Markdown 源码与 MkDocs 页面。首次部署时本地远端跟踪引用较旧，已在发布分支合并保留前次部署记录，页面内容未变。后续部署使用独立构建目录。
+
+Why: 与工流、传热学单页讲义的章节命名和网站阅读方式保持一致。
+
+Validation: 校验构建通过，标题锚点无变化。站点和本地版共用同一份 Markdown，682 处公式、40 处折叠内容、10 幅图，390 px 视口检查通过。
+
 ## 2026-12-14 — 自动控制理论秋冬学期复习讲义
 
 Scope: `docs/major/foundation/automatic-control/`、首页推荐、两级专业课程索引、`mkdocs.yml`、`docs/changelog.md`、本地 `output/automatic-control/`。
