@@ -6,7 +6,7 @@
 
 ## 2026
 
-- `12-14` 加了[自动控制理论讲义](major/foundation/automatic-control/index.md)。按课堂回放整理了考查范围，章节标题沿用教材术语。重绘了 10 幅图。[题 5-12](major/foundation/automatic-control/index.md#fig-5-4) 可调节增益，对照奈氏图和伯德图判断稳定性。
+- `12-14` 加了[自动控制理论讲义](major/foundation/automatic-control/index.md)。[期末考试范围](major/foundation/automatic-control/index.md#scope)列明第五章必考内容、第六章计算要求和不考范围。重绘了 10 幅图。[题 5-12](major/foundation/automatic-control/index.md#fig-5-4) 可调节增益，对照奈氏图和伯德图判断稳定性。
 - `12-10` 传热学讲义正文里不考的内容也标灰了，考过的照常显示
 - `12-10` 传热学讲义的“不考范围”都补上了节标题，不用再对着教材目录查节号
 - `12-10` 变导热系数和基尔霍夫定律两段也换好了，传热学 13 段动画全部重做完
