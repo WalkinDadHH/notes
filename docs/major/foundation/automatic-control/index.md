@@ -268,8 +268,8 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会列信号方程</span></div>
 
-<figure markdown="span">
-  ![负反馈系统中扰动在两个前向环节之间相加](imgs/02-feedback.png){ width="96%" }
+<figure markdown="span" data-control="02-feedback">
+  ![负反馈系统中扰动在两个前向环节之间相加](imgs/02-feedback.svg){ width="96%" }
   <figcaption>图 2-1　扰动 N 加在两个环节之间，抵达输出只经过 G₂。图按信号方程绘制。</figcaption>
 </figure>
 
@@ -304,8 +304,8 @@ $$
 
 $P_k$ 是第 $k$ 条前向通路增益。$\Delta_k$ 是删掉与它接触的全部回路后重算的特征式。回路增益取各支路增益的代数积，支路上的负号须计入。
 
-<figure markdown="span">
-  ![梅森公式的两条前向通路和三条回边](imgs/02-mason.png){ width="96%" }
+<figure markdown="span" data-control="02-mason">
+  ![梅森公式的两条前向通路和三条回边](imgs/02-mason.svg){ width="96%" }
   <figcaption>图 2-2　题 2-15(c) 的信号流图。支路 e 跨过两个中间节点，与反向支路 h、g、f 构成回路。</figcaption>
 </figure>
 
@@ -377,9 +377,9 @@ $$
 
 **往年回忆题 · 二阶系统超调量校核**　若闭环特征式为 $s^2+20s+1000$，且分子是常数、直流增益为正，超调小于 5% 吗？配系数得 $\omega_n=\sqrt{1000}$，$\zeta\omega_n=10$，$\omega_d=30$。于是 $t_p=\pi/30$ s，$M_p=e^{-\pi/3}=0.3509$，约 **35.1%**，不满足。若只知道分母、有无零点不明，须写明这个前提。
 
-<figure markdown="span">
-  ![无零点二阶系统的阶跃响应与误差带](imgs/03-step.png){ width="96%" }
-  <figcaption>图 3-1　取单位直流增益。曲线第一次经过 1 后还会冲出绿色带，不能把这时读作调节时间。</figcaption>
+<figure markdown="span" data-control="03-step">
+  ![无零点二阶系统的阶跃响应与误差带](imgs/03-step.svg){ width="96%" }
+  <figcaption>图 3-1　固定 ωₙ = √1000 rad/s。红圈表示第一峰。原题曲线第一次进入 ±5% 误差带（黑圈）后又越出，调节时间取最后一次进入的时刻（实心点）。原题阻尼比为 1/√10。</figcaption>
 </figure>
 
 ??? example "题 3-3、3-5｜由阶跃响应确定二阶系统参数"
@@ -524,9 +524,9 @@ $$
 
 非零交点为 $\pm j\sqrt{12}$，$K^*=84$。劳斯首列 $1,7,(84-K^*)/7,K^*$，故 **$0<K^*<84$** 时稳定。边界上可直接分解成 $(s+7)(s^2+12)$。
 
-<figure markdown="span">
-  ![三个实极点的根轨迹与虚轴交点](imgs/04-locus.png){ width="76%" }
-  <figcaption>图 4-1　左支从 −4 向左走，另两支先相向再分离。虚线是渐近线，红点是非零虚轴交点。</figcaption>
+<figure markdown="span" data-control="04-locus">
+  ![三个实极点的根轨迹与虚轴交点](imgs/04-locus.svg){ width="76%" }
+  <figcaption>图 4-1　叉号表示开环极点，红圈表示闭环极点。增益增至约 6.065 时两支分离，增至 84 时穿过虚轴。</figcaption>
 </figure>
 
 ### 根轨迹的典型例题与广义根轨迹 { #root-homework }
@@ -653,9 +653,9 @@ $$
 3. 两个折点相隔一个十倍频程，第二处折点的纵坐标为 $86.02-60=26.02$ dB。此后斜率为 $-80$ dB/dec，故在 $10$ rad/s 处为 $-53.98$ dB。
 4. 相频特性为 $\varphi=-180^\circ-\arctan\omega-\arctan(10\omega)$。相角从 $-180^\circ$ 连续减小，趋于 $-360^\circ$。
 
-<figure markdown="span">
-  ![两个积分环节接两个惯性环节的伯德幅值图](imgs/05-bode.png){ width="96%" }
-  <figcaption>图 5-1　蓝线是这道题要求的折线。红虚线给出真实幅值，折点附近的误差最明显。</figcaption>
+<figure markdown="span" data-control="05-bode">
+  ![两个积分环节接两个惯性环节的伯德幅值图](imgs/05-bode.svg){ width="96%" }
+  <figcaption>图 5-1　蓝实线为渐近线，红虚线为精确幅频特性。在两个转折频率处，渐近值均比精确值高约 3.05 dB。</figcaption>
 </figure>
 
 !!! tip "对数幅频渐近线的斜率与定位"
@@ -674,9 +674,9 @@ $$
 
 **作业 5-9(b)** 的两处折点高度为 $+20,-20$ dB。图中 10 标在虚线脚下。
 
-<figure markdown="span">
-  ![低频延长线与真正的中段零分贝交点](imgs/05-reverse.png){ width="96%" }
-  <figcaption>图 5-2　红点 10 用来求增益，绿点约 31.6 才是分段渐近线穿过 0 dB 的位置。</figcaption>
+<figure markdown="span" data-control="05-reverse">
+  ![低频延长线与真正的中段零分贝交点](imgs/05-reverse.svg){ width="96%" }
+  <figcaption>图 5-2　低频延长线在 10 rad/s 处过零（空心点），中段渐近线在约 31.6 rad/s 处过零（实心点）。</figcaption>
 </figure>
 
 1. 初始斜率 $-40$，分母有 $s^2$。延长线在 10 处过 0 dB，故 $20\lg K-40\lg10=0$，$K=100$。
@@ -727,8 +727,8 @@ $$
 
     $U$ 恒负。$\tau>T$ 时在第三象限，$T>\tau$ 时在第二象限，都由负实轴远处趋向原点。若相等，约成 $K/s^2$，闭环出现纯虚根。
 
-<figure markdown="span">
-  ![十幅正频曲线与开环右极点数、原点极点数](imgs/05-counting.png){ width="96%" }
+<figure markdown="span" data-control="05-counting">
+  ![十幅正频曲线与开环右极点数、原点极点数](imgs/05-counting.svg){ width="96%" }
   <figcaption>图 5-3　按 5-11 的十种结构自选参数重绘局部，轴比例不同，保留教材图示的穿越关系。红叉表示临界点 −1，图中省略了无穷远处的补弧。</figcaption>
 </figure>
 
@@ -763,9 +763,9 @@ $$
 \omega_g=1/\sqrt T,\qquad L(j\omega_g)=-\frac{KT}{T+1}.
 $$
 
-<figure markdown="span">
-  ![同一系统增益变化前后的奈氏图局部](imgs/05-nyquist.png){ width="96%" }
-  <figcaption>图 5-4　固定 T = 2，放大负实轴交点附近。红叉为 −1，箭头沿正频方向。原点极点对应的无穷远补弧在画面外。</figcaption>
+<figure markdown="span" data-control="05-nyquist" id="fig-5-4">
+  ![增益变化对奈氏曲线与负实轴交点的影响](imgs/05-nyquist.svg){ width="96%" }
+  <figcaption>图 5-4　固定 T = 2，圆圈标出负实轴交点 −2K/3，红叉表示 −1。K 从 1 增到 2 时，交点由 −2/3 移至 −4/3。图 5-4 与<a href="#fig-5-5">图 5-5</a> 共用增益 K，初值为 1。</figcaption>
 </figure>
 
 **判稳。** $P=0$，原点的一阶极点补弧不穿越目标段。交点在 $-1$ 左侧会从下往上穿一次，$N=-1$，$Z=2$。稳定要求交点在右侧，即 $KT<T+1$。
@@ -799,9 +799,9 @@ $$
 \approx11.42^\circ.
 $$
 
-<figure markdown="span">
-  ![同一伯德图读相角裕度与幅值裕度](imgs/05-margins.png){ width="96%" }
-  <figcaption>图 5-5　沿绿色竖线从上往下读相角，沿橙色竖线从下往上读幅值。两条竖线对应不同频率。</figcaption>
+<figure markdown="span" data-control="05-margins" id="fig-5-5">
+  ![同一伯德图读相角裕度与幅值裕度](imgs/05-margins.svg){ width="96%" }
+  <figcaption>图 5-5　实心点对应剪切频率 ωc，在下图读相角裕度。空心圈对应相位交越频率 ωg，在上图读幅值裕度。K = 1.5 时两线重合，<a href="#fig-5-4">奈氏曲线</a>通过 −1。</figcaption>
 </figure>
 
 当 $T=2$、$K=1.5$ 时，奈氏曲线通过 $(-1,0)$，两种裕度分别为 $0^\circ$ 和 $0$ dB。此时闭环特征多项式可分解为
@@ -901,9 +901,9 @@ $$
 | 相角裕度的改善原理 | 直接补相位，补偿新增的相位损失 | 压低中高频，让交越左移到原系统相位较好的位置 |
 | 典型代价 | 带宽增加，高频噪声更容易通过 | 带宽变小，响应可能变慢 |
 
-<figure markdown="span">
-  ![互为倒数的超前和滞后校正网络](imgs/06-compensation.png){ width="96%" }
-  <figcaption>图 6-1　同一对折点 0.2 和 5 rad/s，交换零、极点。图中只有校正网络本身，需与原系统幅值和相位分别相加。</figcaption>
+<figure markdown="span" data-control="06-compensation">
+  ![互为倒数的超前和滞后校正网络](imgs/06-compensation.svg){ width="96%" }
+  <figcaption>图 6-1　初始转折频率为 0.2 和 5 rad/s。交换零、极点，超前网络（实线）变为滞后网络（虚线）。两转折频率的几何平均值固定为 1 rad/s。</figcaption>
 </figure>
 
 **超前校正的作用原理（12/2 课堂简答示例，01:33:36）**　写出超前网络的传递函数，画出幅频和相频，再解释怎么用。可答：利用网络的正相角补偿原系统的相角滞后，增大相角裕度。将最大超前角对应的频率尽量放在**校正后**的剪切频率附近。
@@ -1030,3 +1030,6 @@ $$
 课堂依据为 2026 年 9 月 16 日至 12 月 9 日的 13 个授课日期。12 份中文字幕按时间检索并对照课件，11 月 4 日仅有课堂投屏，11 月 11 日字幕约到 1 小时 41 分。自动字幕中的同音术语按教材校正，回放表是要点转述。
 
 教材以科学出版社《自动控制原理基础教程》第五版为准。作业以本届题图、参数和讲评为准，重点对照 10 月 10 日、10 月 21 日、11 月 18 日和 12 月 9 日习题课。图按方程或原题关系重绘。旧届三页回忆稿、2025 习题课、旧版第五六章作业参考答案及论坛截图用于辨认题型，不能代替本届复习课。
+
+<link rel="stylesheet" href="diagrams.css">
+<script defer src="diagrams.js"></script>

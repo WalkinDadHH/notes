@@ -1,0 +1,119 @@
+/* 仅用于自控讲义的图下参数。无脚本和打印版显示教材参数的原图。 */
+figure[data-control] {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+figure[data-control] .ac-original,
+.ac-result:empty {
+  display: none;
+}
+.ac-live {
+  width: 100%;
+  max-width: 42rem;
+  margin: auto;
+  color: inherit;
+  font: inherit;
+  font-size: 0.87em;
+  font-style: normal;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ac-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto;
+}
+[data-control="04-locus"] .ac-plot {
+  max-width: 30rem;
+  margin: auto;
+}
+[data-md-color-scheme="slate"] .ac-plot {
+  filter: brightness(0.9);
+}
+.ac-line,
+.ac-stops {
+  display: flex;
+  gap: 0.7em;
+  justify-content: center;
+  align-items: center;
+  margin: 0.6em auto 0;
+  max-width: 34em;
+}
+.ac-line .ac-input[type="range"] {
+  flex: 1;
+  min-width: 4em;
+  height: 2em;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--md-typeset-a-color, #155da0);
+  cursor: pointer;
+  appearance: auto;
+}
+.ac-line select {
+  color: inherit;
+  font: inherit;
+  background: var(--md-default-bg-color, white);
+  border-bottom: 1px solid currentColor;
+  padding: 0.15em 0.4em;
+  appearance: auto;
+  cursor: pointer;
+}
+.ac-line .ac-number {
+  min-width: 3.6em;
+  text-align: right;
+}
+.ac-stops {
+  margin-top: 0;
+  gap: 1.35em;
+}
+.ac-stops .ac-stop {
+  padding: 0.25em;
+  font: inherit;
+  color: var(--md-typeset-a-color, #155da0);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.ac-live :is(input, select, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.ac-result:not(:empty) {
+  display: block;
+  margin-top: 0.35em;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+@media (max-width: 520px) {
+  .ac-live {
+    font-size: 0.81em;
+  }
+  .ac-line {
+    gap: 0.4em;
+  }
+  .ac-result {
+    min-height: 3.2em;
+  }
+}
+@media print {
+  figure[data-control] .ac-live {
+    display: none !important;
+  }
+  figure[data-control] .ac-original {
+    display: block !important;
+  }
+  figure[data-control] img {
+    max-height: 95mm;
+    object-fit: contain;
+  }
+}
+figure[data-control] > br {
+  display: none;
+}
+figure[data-control][id] {
+  scroll-margin-top: 5rem;
+}
