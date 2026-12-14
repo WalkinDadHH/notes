@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-14 — 自动控制理论秋冬学期复习讲义
+
+Scope: `docs/major/foundation/automatic-control/`、首页推荐、两级专业课程索引、`mkdocs.yml`、`docs/changelog.md`、本地 `output/automatic-control/`。
+
+Changed:
+- 新增自控单页，按 12 份中文字幕、11 月 4 日投屏、第五版教材、本届作业与习题课交叉整理。首页列老师谈范围的时间，旧届回忆单列，第九章为预习，保留总复习待核实项。
+- 第五章两次作业配图讲解，订正 5-9(c) 旧作业稿的起始斜率；5-12 配增益滑块，分别用奈氏、劳斯和裕度核对。共 10 幅重绘图、40 处折叠内容。原作业及教材未放进站点。
+- 网站以 `index.md` 为正文，入口在专业基础课、首页推荐阅读和更新记录。离线单文件 HTML 与 26 页 A4 打印稿仅留本地。
+
+Why: 课程从秋学期改为秋冬学期，需要区分本届明确要求和往年题型，方便按作业题号查漏补缺。
+
+Validation: 用 miniforge Python 运行 scripts/validate-mkdocs.sh 通过。Chrome 验证站点与离线版 682 处公式无排版错误，390 px 视口无整页横向溢出，锚点正常。核验 K = 1、1.5、2 的三种状态与特征根一致。逐页渲染 PDF 检查，抽查重点页。未刷新跟踪的 site/。
+
 ## 2026-12-10 — 传热学（甲）讲义：正文里的不考内容标灰
 
 Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/stylesheets/extra.css`、`docs/changelog.md`

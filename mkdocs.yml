@@ -136,6 +136,7 @@ nav:
       - 工程热力学（甲）: major/foundation/thermodynamics/index.md
       - 工程流体力学（甲）Ⅰ: major/foundation/fluid-mechanics/index.md
       - 传热学（甲）: major/foundation/heat-transfer/index.md
+      - 自动控制理论: major/foundation/automatic-control/index.md
       - 能源与环境系统工程概论: major/foundation/energy-environment/index.md
   - 笔记:
     - notes/index.md
