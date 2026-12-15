@@ -394,13 +394,13 @@
     }
     if (id === "05-bode" || id === "05-reverse") {
       const inverse = id === "05-reverse";
-      H = 424;
+      H = inverse ? 424 : 594;
       const { X, Y, curve, trace, guide } = frame(
-        [65, 53, W - 32, 350],
+        [65, 53, W - 32, inverse ? 350 : 297],
         inverse ? [0.5, 2000, -55, 55] : [0.01, 16, -80, 145],
         inverse ? [1, 10, 100, 1000] : [0.01, 0.1, 1, 10],
         inverse ? [-40, -20, 0, 20, 40] : [-80, -40, 0, 40, 80, 120],
-        rad,
+        inverse ? rad : "",
         "L  /  dB",
         true,
       );
@@ -411,7 +411,7 @@
         const w = 10 ** (v / 100);
         group("asymptotes", () => {
           for (let x of [0.1, 1]) {
-            line(X(x), Y(approx(x)), X(x), 350, grey, 1.5, "5 5");
+            line(X(x), Y(approx(x)), X(x), 297, grey, 1.5, "5 5");
             dot(X(x), Y(approx(x)), blue, 4);
           }
           curve([0.01, 0.1, 1, 16].map((x) => [x, approx(x)]));
@@ -421,7 +421,25 @@
           label(X(3.4), Y(21), "−80", blue);
           label(W - 32, 29, "斜率单位  dB/dec", grey, "end");
         });
+        // 5-8(2) 两个积分环节贡献 −180°，两项惯性相角按连续相位相加。
+        const phase = (x) => -180 - ((atan(x) + atan(10 * x)) * 180) / PI;
+        const B = frame(
+          [65, 355, W - 32, 522],
+          [0.01, 16, -370, -170],
+          [0.01, 0.1, 1, 10],
+          [-360, -315, -270, -225, -180],
+          rad,
+          "φ  /  °",
+          true,
+        );
+        group("phase", () => {
+          B.trace(phase);
+          for (const f of [0.1, 1]) dot(B.X(f), B.Y(phase(f)), blue, 3);
+        });
         group("cursor", () => {
+          B.guide(w, teal);
+          dot(B.X(w), B.Y(phase(w)), teal, 5);
+          label(W - 32, 329, "φ = " + fmt(phase(w)) + "°", teal, "end");
           guide(w, teal);
           dot(X(w), Y(approx(w)), blue, 6, true);
           dot(X(w), Y(exact(w)), red, 4);
@@ -433,7 +451,9 @@
           fmt(exact(w)) +
           " dB　相差 " +
           fmt(approx(w) - exact(w)) +
-          " dB";
+          " dB　相角 " +
+          fmt(phase(w)) +
+          "°";
       } else {
         const a = sqrt(10),
           b = 100 * a;
@@ -469,6 +489,48 @@
           arrow(X(80), Y(23), X(10 * a) + 4, Y(0) - 7, teal);
         });
       }
+    }
+    if (id === "05-resonance") {
+      // 5-9(c) 只改变共轭极点的阻尼。精确幅值含分子 s² 和高频惯性环节。
+      H = 425;
+      const zeta = v / 100;
+      const { X, Y, trace, curve } = frame(
+        [64, 52, W - 36, 350],
+        [0.08, 125, -30, 54],
+        [0.1, 1, 10, 100],
+        [-20, 0, 20, 40],
+        rad,
+        "L  /  dB",
+        true,
+      );
+      const mag = (w) => 20 * log10((10 * w * w) / (hypot(1 - w * w, 2 * zeta * w) * hypot(1, w / 10)));
+      group("asymptotes", () => {
+        curve(
+          [
+            [0.08, 20 + 40 * log10(0.08)],
+            [1, 20],
+            [10, 20],
+            [125, 20 - 20 * log10(12.5)],
+          ],
+          blue,
+          "",
+          3,
+        );
+        for (const x of [1, 10]) line(X(x), Y(20), X(x), 350, grey, 1.4, "5 5");
+        label(X(0.24), Y(16), "+40", blue);
+        label(X(4.3), Y(11), "0", blue);
+        label(X(42), Y(20), "−20", blue);
+        label(W - 36, 28, "斜率单位  dB/dec", grey, "end");
+      });
+      group("exact", () => {
+        trace(mag, red, "6 4", 1200);
+        const level = mag(1);
+        line(X(1), Y(20), X(1), Y(level), teal, 2.5);
+        dot(X(1), Y(20), blue, 4, true);
+        dot(X(1), Y(level), red, 4);
+        label(X(1.5), Y(max(level, 33)), fmt(level, 1) + " dB", red, "start");
+      });
+      readout = "ω = 1 rad/s 时，精确值 " + fmt(mag(1)) + " dB，渐近值 20 dB";
     }
     if (id === "05-counting") {
       // 题 5-11 示意。常数为重绘取值，因子 [a,b] 表示 a+bs。
@@ -569,9 +631,12 @@
       const status = K < 1.5 ? "稳定" : K === 1.5 ? "临界稳定" : "不稳定";
       const margin = "γ = " + fmt(180 + phase(wc)) + "°　h = " + fmt(-mag(wg)) + " dB";
       if (id === "05-nyquist") {
-        H = 402;
+        // 保持复平面横纵坐标等比例，单位圆与曲线交点对应剪切频率。
+        const scale = (W - 24 - 65) / 2.36;
+        const bottom = 52 + scale * 1.27;
+        H = bottom + 70;
         const { X, Y, curve } = frame(
-          [65, 52, W - 24, 332],
+          [65, 52, W - 24, bottom],
           [-2.15, 0.21, -0.85, 0.42],
           [-2, -1.5, -1, -0.5, 0],
           [-0.8, -0.6, -0.4, -0.2, 0, 0.2],
@@ -585,20 +650,37 @@
           return [a * q, -b * q];
         };
         const z = (-2 * K) / 3;
+        group("unit-circle", () => {
+          curve(
+            samples(180, (t) => {
+              const a = ((-205 + 90 * t) * PI) / 180;
+              return [cos(a), sin(a)];
+            }),
+            grey,
+            "6 5",
+            2,
+          );
+          label(X(-0.34), Y(-0.665), "|L| = 1", grey);
+        });
         group("negative-ray", () => {
           line(X(-2.15), Y(0), X(-1), Y(0), red, 3);
-          label(X(-1), Y(0) - 68, "−1", red);
+          label(X(-1.17), Y(0.325), "−1", red);
           cross(X(-1), Y(0), red, 7);
         });
         group("response", () => {
           curve(samples(380, (t) => point(0.27 * 100 ** t)));
-          for (let w of [0.525 + 0.075 * (K - 0.5), 1.14]) {
+          // 在入图边缘内侧标出方向，避开单位圆交点及负实轴交点。
+          const entry = zero((w) => Math.min(point(w)[0] + 1.94, point(w)[1] + 0.70), 0.1, wg);
+          for (const w of [entry, 1.14]) {
             const pt = (w) => [X(point(w)[0]), Y(point(w)[1])];
             head(...pt(w - 0.025), ...pt(w), blue, 14);
           }
-          dot(X(z), Y(0), teal, 8, true);
-          if (K === 1.5) cross(X(-1), Y(0), red, 6);
-          label(W - 24, 28, "K = " + fmt(K) + "　交点  " + fmt(z, 3), teal, "end");
+          const [cx, cy] = point(wc);
+          line(X(0), Y(0), X(cx), Y(cy), teal, 1.6, "5 5");
+          dot(X(z), Y(0), red, 7, true);
+          dot(X(cx), Y(cy), teal, 4);
+          if (K === 1.5) cross(X(-1), Y(0), red, 7);
+          label(W - 24, 28, "K = " + fmt(K) + "　交点  " + fmt(z, 3), red, "end");
         });
         readout = "闭环" + status + "　" + margin;
       } else {
@@ -721,7 +803,8 @@
     "02-mason": "题 2-15(c) 的信号流图",
     "03-step": "二阶系统单位阶跃响应与调节时间",
     "04-locus": "三阶系统的根轨迹和闭环极点",
-    "05-bode": "题 5-8(2) 的渐近线和精确幅值",
+    "05-bode": "题 5-8(2) 的对数幅频特性和相频特性",
+    "05-resonance": "题 5-9(c) 不同阻尼比下的幅频特性与同一组渐近线",
     "05-reverse": "题 5-9(b) 的两个零分贝交点",
     "05-counting": "题 5-11 的正频率曲线局部",
     "05-nyquist": "题 5-12 的奈氏曲线与负实轴交点",
@@ -790,6 +873,18 @@
         [-100, "0.1"],
         [0, "1"],
         [100, "10"],
+      ],
+    },
+    "05-resonance": {
+      label: "阻尼比 ζ",
+      lo: 2,
+      hi: 50,
+      start: 5,
+      format: (x) => fmt(x / 100),
+      stops: [
+        [5, "原题"],
+        [10, "0.10"],
+        [30, "0.30"],
       ],
     },
     "05-nyquist": gain,
