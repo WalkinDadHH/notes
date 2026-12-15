@@ -1346,7 +1346,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#formulas" class="md-nav__link">
     <span class="md-ellipsis">
       
         常用公式
@@ -2143,7 +2143,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#formulas" class="md-nav__link">
     <span class="md-ellipsis">
       
         常用公式
@@ -2652,18 +2652,18 @@
 </ul>
 </div>
 <h2 id="scope">期末考试范围与重点<a class="headerlink" href="#scope" title="Permanent link">¶</a></h2>
-<p><span class="exam-tag exam-tag--must">必考</span> <strong>第五章　频域分析法</strong></p>
+<p><span class="exam-tag exam-tag--must">必考</span> <strong>第五章　<a href="#ch5">频域分析法</a></strong></p>
 <ul>
 <li><strong>作图</strong>　给定开环传递函数，画<a href="#bode">伯德图</a>和<a href="#nyquist">奈氏图</a>。</li>
 <li><strong>判稳</strong>　根据伯德图或奈氏图判断<strong>闭环系统的稳定性</strong>。</li>
 <li><strong>计算</strong>　求<a href="#margins">相角裕度和幅值裕度</a>，分清剪切频率和相位交越频率。</li>
 </ul>
-<p><strong>明确不考</strong>　第七章线性离散系统、第八章非线性控制系统。笔试不考 MATLAB 作图命令，<strong>第六章不考完整校正装置的参数设计</strong>。</p>
+<p><strong>明确不考</strong>　第七章线性离散系统、第八章非线性控制系统。笔试不考 MATLAB 作图命令，<strong>第六章不考完整校正装置的参数设计</strong>，但要会算<a href="#pre-design">校正前的性能指标</a>。</p>
 <p><strong>其余考查要求</strong></p>
 <ul>
 <li><strong>第五章重点</strong>　由<a href="#inverse">伯德图反求传递函数</a>，求正弦稳态响应，根据低、中、高频段分析稳态误差、快速性、稳定性和抗干扰能力。</li>
 <li><strong>第四章重点</strong>　<a href="#root-rules">绘制根轨迹</a>，标明实轴段、渐近线、分离点和箭头，求虚轴交点及稳定增益范围。</li>
-<li><strong>第六章要求计算</strong>　按稳态误差确定开环增益，再画<strong>未校正系统</strong>的伯德图，求剪切频率和相角裕度，见<a href="#pre-design">题 6-2</a>。超前、滞后校正要能说明作用原理。</li>
+<li><strong>第六章</strong>　由稳态误差确定增益，画未校正系统的伯德图，求剪切频率和相角裕度。能说明超前与滞后校正各自的作用。</li>
 <li><strong>第一至三章复习重点</strong>　控制系统的基本概念、传递函数、梅森公式、阶跃响应、劳斯判据和稳态误差。考试提供拉普拉斯变换表，仍须会做部分分式展开和反变换。</li>
 <li><strong>第九章待定</strong>　状态空间分析列入教学内容，期末考查要求尚未明确。</li>
 </ul>
@@ -2910,7 +2910,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="_2">常用公式<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<h3 id="formulas">常用公式<a class="headerlink" href="#formulas" title="Permanent link">¶</a></h3>
 <table>
 <thead>
 <tr>
@@ -2921,44 +2921,74 @@
 </thead>
 <tbody>
 <tr>
-<td>闭环传递函数</td>
+<td><a href="#feedback">闭环传递函数</a></td>
 <td><span class="arithmatex">\(\Phi=G/(1+GH)\)</span></td>
 <td>负反馈，其他独立输入置零</td>
 </tr>
 <tr>
-<td>稳态误差</td>
+<td><a href="#mason">梅森公式</a></td>
+<td><span class="arithmatex">\(C/R=\sum_k P_k\Delta_k/\Delta\)</span></td>
+<td>计算 <span class="arithmatex">\(\Delta_k\)</span> 时删去与第 <span class="arithmatex">\(k\)</span> 条通路接触的回路</td>
+</tr>
+<tr>
+<td><a href="#routh">三阶稳定条件</a></td>
+<td><span class="arithmatex">\(a,b,c&gt;0\)</span> 且 <span class="arithmatex">\(ab&gt;c\)</span></td>
+<td>闭环特征式 <span class="arithmatex">\(s^3+as^2+bs+c\)</span></td>
+</tr>
+<tr>
+<td><a href="#error">稳态误差</a></td>
 <td><span class="arithmatex">\(e_{\rm ss}=\lim_{s\to0}sE(s)\)</span></td>
 <td><span class="arithmatex">\(sE(s)\)</span> 的极点均在左半平面</td>
 </tr>
 <tr>
-<td>二阶系统峰值时间</td>
+<td><a href="#overshoot">二阶系统峰值时间</a></td>
 <td><span class="arithmatex">\(t_p=\pi/(\omega_n\sqrt{1-\zeta^2})\)</span></td>
 <td>标准欠阻尼二阶系统，单位阶跃输入</td>
 </tr>
 <tr>
-<td>相对超调量</td>
+<td><a href="#overshoot">相对超调量</a></td>
 <td><span class="arithmatex">\(M_p=\exp[-\pi\zeta/\sqrt{1-\zeta^2}]\)</span></td>
 <td>标准欠阻尼二阶系统，无附加零点</td>
 </tr>
 <tr>
-<td>根轨迹渐近线</td>
+<td><a href="#root-rules">根轨迹渐近线</a></td>
 <td><span class="arithmatex">\(\sigma_a=(\sum p_i-\sum z_i)/(n-m)\)</span>，<span class="arithmatex">\(\theta_k=(2k+1)180^\circ/(n-m)\)</span></td>
 <td>常规正增益根轨迹，<span class="arithmatex">\(n&gt;m\)</span></td>
 </tr>
 <tr>
-<td>奈氏判据</td>
+<td><a href="#root-rules">根轨迹增益</a></td>
+<td><span class="arithmatex">\(K^*=-D(s)/N(s)\)</span></td>
+<td><span class="arithmatex">\(D+K^*N=0\)</span>，根轨迹上的 <span class="arithmatex">\(K^*\)</span> 为非负实数</td>
+</tr>
+<tr>
+<td><a href="#bode">分段渐近线</a></td>
+<td><span class="arithmatex">\(L_2=L_1+m\lg(\omega_2/\omega_1)\)</span></td>
+<td>同一直线段上，斜率 <span class="arithmatex">\(m\)</span> 的单位为 dB/dec</td>
+</tr>
+<tr>
+<td><a href="#sine">正弦稳态响应</a></td>
+<td><span class="arithmatex">\(A_{\rm out}=A_{\rm in}\lvert F(j\omega)\rvert\)</span>，<span class="arithmatex">\(\theta_{\rm out}=\theta_{\rm in}+\arg F(j\omega)\)</span></td>
+<td><span class="arithmatex">\(F\)</span> 为输入到所求输出的稳定传递函数</td>
+</tr>
+<tr>
+<td><a href="#nyquist">奈氏判据</a></td>
 <td><span class="arithmatex">\(Z=P-2(N_+-N_-)\)</span></td>
 <td>正频率曲线按穿越计数，计入补弧</td>
 </tr>
 <tr>
-<td>相角裕度</td>
+<td><a href="#margins">相角裕度</a></td>
 <td><span class="arithmatex">\(\gamma=180^\circ+\varphi(\omega_c)\)</span></td>
 <td>在开环幅值为 0 dB 处读相角</td>
 </tr>
 <tr>
-<td>幅值裕度</td>
+<td><a href="#margins">幅值裕度</a></td>
 <td><span class="arithmatex">\(K_g=1/\lvert L(j\omega_g)\rvert\)</span></td>
 <td>在开环相角为 <span class="arithmatex">\(-180^\circ\)</span> 处读模值</td>
+</tr>
+<tr>
+<td><a href="#pre-design">校正前的增益</a></td>
+<td><span class="arithmatex">\(e_{\rm ss}=A/K_v\)</span>，<span class="arithmatex">\(K_v=\lim_{s\to0}sL(s)\)</span></td>
+<td>闭环稳定、单位负反馈、I 型系统，输入 <span class="arithmatex">\(At\)</span></td>
 </tr>
 </tbody>
 </table>
@@ -3316,6 +3346,16 @@ s^4+3s^3+4s^2+(2+K)s+2K=0.
 <p>首列为 <span class="arithmatex">\(1,3,(10-K)/3,(20-10K-K^2)/(10-K),2K\)</span>。依次要求 <span class="arithmatex">\(K&gt;0\)</span>，<span class="arithmatex">\(K&lt;10\)</span>，<span class="arithmatex">\(K^2+10K-20&lt;0\)</span>，交集为 <strong><span class="arithmatex">\(0&lt;K&lt;3\sqrt5-5\)</span></strong>。</p>
 </details>
 <details class="example">
+<summary>补充例题｜劳斯表首元为零与整行全零</summary>
+<p><strong>首元为零，其余项不全为零。</strong> 对 <span class="arithmatex">\(s^4+2s^3+2s^2+4s+1\)</span>，前三行分别为 <span class="arithmatex">\((1,2,1)\)</span>、<span class="arithmatex">\((2,4,0)\)</span>、<span class="arithmatex">\((0,1,0)\)</span>。用正数 <span class="arithmatex">\(\varepsilon\)</span> 代替第三行首元，首列为</p>
+<div class="arithmatex">\[
+1,\quad 2,\quad \varepsilon,\quad
+4-\frac{2}{\varepsilon},\quad 1.
+\]</div>
+<p>当 <span class="arithmatex">\(\varepsilon\to0^+\)</span> 时，符号依次为 <span class="arithmatex">\(+,+,+,-,+\)</span>，变号两次，有两个右半平面根。</p>
+<p><strong>整行全零。</strong> 对 <span class="arithmatex">\(s^3+7s^2+12s+84\)</span>，前两行是 <span class="arithmatex">\((1,12)\)</span>、<span class="arithmatex">\((7,84)\)</span>，第三行全零。上一行给出辅助多项式 <span class="arithmatex">\(A(s)=7s^2+84\)</span>。用 <span class="arithmatex">\(A'(s)=14s\)</span> 的系数替换零行后，首列全正。但 <span class="arithmatex">\(A(s)=0\)</span> 给出 <span class="arithmatex">\(s=\pm j\sqrt{12}\)</span>，所以系统处于<strong>临界稳定</strong>。这正是<a href="#old-root">图 4-1</a> 中增益为 84 的情形。</p>
+</details>
+<details class="example">
 <summary>题 3-12｜测速反馈系数的稳定范围</summary>
 <p>图 3-49 中，<span class="arithmatex">\(10/[s(s+1)]\)</span> 与 <span class="arithmatex">\(\tau s\)</span> 构成内环，再串联 <span class="arithmatex">\(1+1/s\)</span>，最后闭合单位外环。特征式为 <span class="arithmatex">\(s^3+(1+10\tau)s^2+10s+10\)</span>。首列是 <span class="arithmatex">\(1,1+10\tau,100\tau/(1+10\tau),10\)</span>，得 <span class="arithmatex">\(\tau&gt;0\)</span>。取 0 时可提出 <span class="arithmatex">\(s^2+10\)</span>，出现纯虚根。</p>
 </details>
@@ -3441,6 +3481,21 @@ K^*-7\omega^2=0,\quad \omega(12-\omega^2)=0.
 <p>将 <span class="arithmatex">\(s=j\omega\)</span> 代入特征方程并令 <span class="arithmatex">\(x=\omega^2\)</span>。非零频率满足 <span class="arithmatex">\(x^2-43.5x+45.5=0\)</span>，<span class="arithmatex">\(K^*=79.5x-10.5x^2\)</span>。大根给出负增益，舍去。小根约 1.0724，取未舍入值代回，得 <span class="arithmatex">\(\omega\approx1.0356\)</span>，<span class="arithmatex">\(K^*\approx73.18\)</span>。中途太早取整会放大误差。</p>
 </details>
 <details class="example">
+<summary>题 4-6｜四阶系统的实轴分离点与复平面重根</summary>
+<p>开环为 <span class="arithmatex">\(K^*/[s(s+4)(s^2+4s+20)]\)</span>。开环极点为 <span class="arithmatex">\(0,-4,-2\pm4j\)</span>，实轴段是 <span class="arithmatex">\((-4,0)\)</span>，四条渐近线经过 <span class="arithmatex">\(-2\)</span>，方向为 <span class="arithmatex">\(\pm45^\circ,\pm135^\circ\)</span>。</p>
+<p>令 <span class="arithmatex">\(x=s+2\)</span>，则 <span class="arithmatex">\(s(s+4)=x^2-4\)</span>，<span class="arithmatex">\(s^2+4s+20=x^2+16\)</span>。特征方程化为</p>
+<div class="arithmatex">\[
+(x^2+6)^2=100-K^*,\qquad
+x^2=-6\pm\sqrt{100-K^*}.
+\]</div>
+<ul>
+<li><span class="arithmatex">\(K^*=64\)</span> 时，一对实根在 <span class="arithmatex">\(s=-2\)</span> 相遇，随后沿直线 <span class="arithmatex">\(\operatorname{Re}s=-2\)</span> 上下分离。</li>
+<li><span class="arithmatex">\(K^*=100\)</span> 时，<span class="arithmatex">\(x^2=-6\)</span>，在 <span class="arithmatex">\(s=-2\pm j\sqrt6\)</span> 各出现一个二重根。原来从 <span class="arithmatex">\(-2\pm4j\)</span> 出发的分支在这里与从实轴分离的分支相遇。</li>
+<li>代 <span class="arithmatex">\(s=j\omega\)</span>，虚部为 <span class="arithmatex">\(8\omega(10-\omega^2)\)</span>。取 <span class="arithmatex">\(\omega^2=10\)</span>，由实部得 <span class="arithmatex">\(K^*=260\)</span>。劳斯表首列为 <span class="arithmatex">\(1,8,26,(2080-8K^*)/26,K^*\)</span>，所以稳定区间为 <strong><span class="arithmatex">\(0&lt;K^*&lt;260\)</span></strong>。</li>
+</ul>
+<p>若题目只问实轴分离点，只答 <span class="arithmatex">\(s=-2\)</span>。绘制完整根轨迹时，还应画出复平面上的两个汇合位置。</p>
+</details>
+<details class="example">
 <summary>题 4-8｜反馈零点对稳定范围的影响</summary>
 <p><span class="arithmatex">\(G=K^*/[s^2(s+2)(s+5)]\)</span>。单位反馈的特征式为 <span class="arithmatex">\(s^4+7s^3+10s^2+K^*\)</span>，缺一次项，正增益下不能渐近稳定。</p>
 <p>改用 <span class="arithmatex">\(H=1+2s\)</span>，特征式多出 <span class="arithmatex">\(2K^*s\)</span>。劳斯首列第三项为 <span class="arithmatex">\(b=(70-2K^*)/7\)</span>，下一项为 <span class="arithmatex">\(K^*(2b-7)/b\)</span>。要求 <span class="arithmatex">\(K^*&gt;0,b&gt;7/2\)</span>，得 <strong><span class="arithmatex">\(0&lt;K^*&lt;91/4\)</span></strong>。边界代入得到 <span class="arithmatex">\(\omega=\sqrt{13/2}\)</span>，与根轨迹穿过虚轴的位置相同。</p>
@@ -3516,7 +3571,8 @@ e_{\rm ss}(t)=0.6325\sin(t+48.435^\circ)-0.7906\cos(2t-26.565^\circ).
 </details>
 <details class="example">
 <summary>往年回忆题｜正弦输入下的全响应与稳态响应</summary>
-<p>单位负反馈得 <span class="arithmatex">\(\Phi=1/(s+1)\)</span>，<span class="arithmatex">\(\Phi_e=s/(s+1)\)</span>。若只问稳态，<span class="arithmatex">\(c_{\rm ss}=3\sin(2t-63.435^\circ)/\sqrt5\)</span>，<span class="arithmatex">\(e_{\rm ss}=6\sin(2t+26.565^\circ)/\sqrt5\)</span>。</p>
+<p>已知单位负反馈系统的开环传递函数 <span class="arithmatex">\(L(s)=1/s\)</span>，输入 <span class="arithmatex">\(r(t)=3\sin 2t\)</span>，求零初始条件下的输出与偏差。</p>
+<p>由 <span class="arithmatex">\(\Phi=L/(1+L)\)</span>、<span class="arithmatex">\(\Phi_e=1/(1+L)\)</span> 得 <span class="arithmatex">\(\Phi=1/(s+1)\)</span>，<span class="arithmatex">\(\Phi_e=s/(s+1)\)</span>。若只问稳态，<span class="arithmatex">\(c_{\rm ss}=3\sin(2t-63.435^\circ)/\sqrt5\)</span>，<span class="arithmatex">\(e_{\rm ss}=6\sin(2t+26.565^\circ)/\sqrt5\)</span>。</p>
 <p>若问从零初值开始的完整响应，<span class="arithmatex">\(C(s)=6/[(s^2+4)(s+1)]\)</span>，拆项得</p>
 <div class="arithmatex">\[
 c(t)=0.6\sin2t-1.2\cos2t+1.2e^{-t},
@@ -3587,10 +3643,36 @@ L(s)=\frac{200}{s^2(s+1)(10s+1)}.
 <li>相频特性为 <span class="arithmatex">\(\varphi=-180^\circ-\arctan\omega-\arctan(10\omega)\)</span>。相角从 <span class="arithmatex">\(-180^\circ\)</span> 连续减小，趋于 <span class="arithmatex">\(-360^\circ\)</span>。</li>
 </ol>
 <figure data-control="05-bode">
-  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/05-bode.svg" data-desc-position="bottom"><img alt="两个积分环节接两个惯性环节的伯德幅值图" src="imgs/05-bode.svg" width="96%"></a>
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/05-bode.svg" data-desc-position="bottom"><img alt="两个积分环节与两个惯性环节串联的伯德图" src="imgs/05-bode.svg" width="96%"></a>
 <br>
-<figcaption>图 5-1　蓝实线为渐近线，红虚线为精确幅频特性。在两个转折频率处，渐近值均比精确值高约 3.05 dB。</figcaption>
+<figcaption>图 5-1　题 5-8(2) 只要求上图的蓝色渐近线。红虚线为精确幅值，下图为连续相角。两图的竖线对应同一频率。</figcaption>
 </figure>
+<p><strong>转折频率处的精确值。</strong> 在 <span class="arithmatex">\(\omega=0.1\)</span> 处，两个惯性环节分别使幅值降低 <span class="arithmatex">\(10\lg 2\)</span> 和 <span class="arithmatex">\(10\lg 1.01\)</span> dB。故精确幅值为 <span class="arithmatex">\(86.02-3.01-0.04=82.97\)</span> dB。两处折点的幅值误差相同，相角不同。</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\omega\)</span>（rad/s）</th>
+<th>渐近值（dB）</th>
+<th>精确值（dB）</th>
+<th>连续相角</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(0.1\)</span></td>
+<td><span class="arithmatex">\(86.02\)</span></td>
+<td><span class="arithmatex">\(82.97\)</span></td>
+<td><span class="arithmatex">\(-230.71^\circ\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1\)</span></td>
+<td><span class="arithmatex">\(26.02\)</span></td>
+<td><span class="arithmatex">\(22.97\)</span></td>
+<td><span class="arithmatex">\(-309.29^\circ\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>若计算器在第一处给出 <span class="arithmatex">\(129.29^\circ\)</span>，须减去 <span class="arithmatex">\(360^\circ\)</span>。本题低频相角从 <span class="arithmatex">\(-180^\circ\)</span> 开始，两项惯性环节继续产生相角滞后。</p>
 <div class="admonition tip">
 <p class="admonition-title">对数幅频渐近线的斜率与定位</p>
 <p>任何直线段都用 <span class="arithmatex">\(L_2=L_1+m\lg(\omega_2/\omega_1)\)</span>。低频线在 <span class="arithmatex">\(\omega=1\)</span> 的<strong>延长线高度</strong>才一定等于 <span class="arithmatex">\(20\lg K\)</span>。本题 <span class="arithmatex">\(46.02\)</span> 与 <span class="arithmatex">\(26.02\)</span> 分别属于两条不同的线。</p>
@@ -3631,6 +3713,19 @@ L(s)\approx\frac{10s^2}{(s^2+0.1s+1)(1+s/10)}.
 \]</div>
 <p>只有三段直线还不足以求阻尼比。这里用到了虚线峰值，且忽略邻近因子对峰高的小幅影响。</p>
 </div>
+<figure data-control="05-resonance" id="fig-5-2c">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/05-resonance.svg" data-desc-position="bottom"><img alt="题 5-9(c) 的幅频渐近线和随阻尼比变化的精确幅值" src="imgs/05-resonance.svg" width="96%"></a>
+<br>
+<figcaption>图 5-2(c)　固定增益及转折频率，改变阻尼比。蓝色渐近线保持不变，红色精确曲线在 1 rad/s 附近的峰高随阻尼比减小而增大。</figcaption>
+</figure>
+<details class="example">
+<summary>题 5-9© 验算｜转折频率处的幅值与阻尼比</summary>
+<p>将 <span class="arithmatex">\(s=j\)</span> 代入上式，二阶因子的实部为零。保留末端惯性环节，得到</p>
+<div class="arithmatex">\[
+\lvert L(j)\rvert=\frac{10}{2\zeta\sqrt{1.01}}.
+\]</div>
+<p>取 <span class="arithmatex">\(\zeta=0.05\)</span>，在 <span class="arithmatex">\(1\)</span> rad/s 处为 <span class="arithmatex">\(39.96\)</span> dB，与题图约 <span class="arithmatex">\(40\)</span> dB 相符。阻尼比加倍至 <span class="arithmatex">\(0.10\)</span>，同一频率的幅值减半，降低 <span class="arithmatex">\(6.02\)</span> dB。这里算的是<strong>指定频率处的幅值</strong>，实际峰值频率可与转折频率略有偏差。</p>
+</details>
 <h3 id="nyquist">奈奎斯特稳定判据与穿越计数<a class="headerlink" href="#nyquist" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会作图、判稳</span></div>
 
@@ -3662,66 +3757,109 @@ V=-\frac{K(\tau-T)}{\omega(1+T^2\omega^2)}.
 </figure>
 <details class="example">
 <summary>题 5-11｜奈氏曲线判稳与闭环右半平面极点计数</summary>
-<p>按教材 p.209 <strong>图示参数和曲线形状</strong>计数。参数符号相同也可能画出不同的轨迹。下表不对同结构的任意参数作保证。</p>
+<p>只统计实轴上 <span class="arithmatex">\(-1\)</span> 左侧的穿越。下表按图 5-3 计数，<span class="arithmatex">\(N\)</span> 已计入补弧。参数改变后，交点可能移到 <span class="arithmatex">\(-1\)</span> 的另一侧。</p>
 <table>
 <thead>
 <tr>
 <th>图</th>
-<th>(a)</th>
-<th>(b)</th>
-<th>©</th>
-<th>(d)</th>
-<th>(e)</th>
-<th>(f)</th>
-<th>(g)</th>
-<th>(h)</th>
-<th>(i)</th>
-<th>(j)</th>
+<th>穿越方向与补弧</th>
+<th><span class="arithmatex">\(P\)</span></th>
+<th><span class="arithmatex">\(N\)</span></th>
+<th><span class="arithmatex">\(Z=P-2N\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><span class="arithmatex">\(P\)</span></td>
+<td>(a)</td>
+<td>从下向上穿越一次</td>
+<td>0</td>
+<td><span class="arithmatex">\(-1\)</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>曲线在 <span class="arithmatex">\(-1\)</span> 右侧穿越，补弧不穿越目标段</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
+</tr>
+<tr>
+<td>©</td>
+<td>正频曲线位于上半平面，补弧从下向上穿越一次</td>
+<td>0</td>
+<td><span class="arithmatex">\(-1\)</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>(d)</td>
+<td>曲线位于下半平面，补弧尚未穿过负实轴</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
+</tr>
+<tr>
+<td>(e)</td>
+<td>曲线沿正虚轴下降，补弧顺时针转过 <span class="arithmatex">\(270^\circ\)</span></td>
 <td>0</td>
+<td><span class="arithmatex">\(-1\)</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>(f)</td>
+<td>补弧负穿越一次，正频曲线正穿越一次</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>(g)</td>
+<td>先向上再向下，两次穿越抵消</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>(h)</td>
+<td>起点在 <span class="arithmatex">\(-1\)</span> 左侧，向下离开</td>
 <td>1</td>
+<td><span class="arithmatex">\(+1/2\)</span></td>
+<td>0</td>
+</tr>
+<tr>
+<td>(i)</td>
+<td>起点在 <span class="arithmatex">\(-1\)</span> 右侧，全程无有效穿越</td>
 <td>1</td>
+<td>0</td>
 <td>1</td>
 </tr>
 <tr>
-<td><span class="arithmatex">\(N\)</span></td>
-<td>−1</td>
-<td>0</td>
-<td>−1</td>
-<td>0</td>
-<td>−1</td>
-<td>0</td>
-<td>0</td>
-<td>½</td>
-<td>0</td>
-<td>−½</td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(Z\)</span></td>
-<td>2</td>
-<td>0</td>
-<td>2</td>
-<td>0</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
+<td>(j)</td>
+<td>补弧从负实轴远端向上离开</td>
 <td>1</td>
+<td><span class="arithmatex">\(-1/2\)</span></td>
 <td>2</td>
 </tr>
 </tbody>
 </table>
-<p>习题课点了四幅。(d) 补弧后净数为零。(e) 是 <span class="arithmatex">\(K/s^3\)</span>，原曲线在正虚轴上，补弧扫过 <span class="arithmatex">\(270^\circ\)</span> 带来一次负穿越。(g) 一上一下抵消。(i) 有一个开环右极点，<span class="arithmatex">\(N=0\)</span> 仍得 <span class="arithmatex">\(Z=1\)</span>。另看 (h)，起点从 <span class="arithmatex">\(-1\)</span> 左边向下离开，正半次恰好抵消 <span class="arithmatex">\(P=1\)</span>。</p>
+<p>图中没有曲线经过临界点，故 <strong>(b)、(d)、(f)、(g)、(h) 稳定</strong>。其余各图最后一列就是闭环右半平面极点数。</p>
+</details>
+<details class="example">
+<summary>题 5-11©、(d)｜两个积分环节的补弧方向</summary>
+<p>两图低频相角都趋近 <span class="arithmatex">\(-180^\circ\)</span>。用 <span class="arithmatex">\(L=K(1+\tau s)/[s^2(1+Ts)]\)</span> 表示，取 <span class="arithmatex">\(\tau=0\)</span> 得图 © 的结构，取 <span class="arithmatex">\(\tau&gt;T\)</span> 得图 (d) 的情形。由题 5-5 的虚部表达式，</p>
+<div class="arithmatex">\[
+\operatorname{Im}L(j\omega)\sim\frac{K(T-\tau)}{\omega}
+\qquad(\omega\to0^+).
+\]</div>
+<p>沿奈氏轮廓计数时，补弧从正实轴远端顺时针转向低频起点。图 © 的起点在负实轴上方，补弧须越过负实轴，记 <span class="arithmatex">\(-1\)</span>。图 (d) 的起点在下方，补弧到达起点时尚未穿越，记 0。</p>
+</details>
+<details class="example">
+<summary>题 5-11(h)、(i)｜开环含右半平面极点时的半次穿越</summary>
+<p>取图中示意模型 <span class="arithmatex">\(L=K/(s-1)\)</span>。开环有一个右半平面极点，<span class="arithmatex">\(P=1\)</span>。正频曲线由 <span class="arithmatex">\(-K\)</span> 出发，随频率增加向下离开实轴。</p>
+<ul>
+<li>图 (h) 取 <span class="arithmatex">\(K=2\)</span>，起点为 <span class="arithmatex">\(-2\)</span>，计正半次，<span class="arithmatex">\(Z=1-2\times\tfrac12=0\)</span>。</li>
+<li>图 (i) 取 <span class="arithmatex">\(K=0.7\)</span>，起点为 <span class="arithmatex">\(-0.7\)</span>，没有有效穿越，<span class="arithmatex">\(Z=1\)</span>。</li>
+</ul>
+<p>直接解 <span class="arithmatex">\(1+L=0\)</span>，闭环极点为 <span class="arithmatex">\(s=1-K\)</span>。两图分别为 <span class="arithmatex">\(-1\)</span> 和 <span class="arithmatex">\(0.3\)</span>。若 <span class="arithmatex">\(K=1\)</span>，曲线恰从临界点出发，闭环极点在原点，不能按半次穿越处理。</p>
 </details>
 <details class="example">
 <summary>往年回忆题｜两个惯性环节串联时的闭环稳定性</summary>
@@ -3742,7 +3880,7 @@ L(j\omega)=\frac{-K(T+1)\omega^2}{D_\omega}
 <figure data-control="05-nyquist" id="fig-5-4">
   <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/05-nyquist.svg" data-desc-position="bottom"><img alt="增益变化对奈氏曲线与负实轴交点的影响" src="imgs/05-nyquist.svg" width="96%"></a>
 <br>
-<figcaption>图 5-4　固定 T = 2，圆圈标出负实轴交点 −2K/3，红叉表示 −1。K 从 1 增到 2 时，交点由 −2/3 移至 −4/3。图 5-4 与<a href="#fig-5-5">图 5-5</a> 共用增益 K，初值为 1。</figcaption>
+<figcaption>图 5-4　固定 T = 2。虚线圆弧是单位圆，实心点对应剪切频率，空心圈对应负实轴交点 −2K/3，红叉表示 −1。图 5-4 与<a href="#fig-5-5">图 5-5</a> 共用增益 K，初值为 1。</figcaption>
 </figure>
 <p><strong>判稳。</strong> <span class="arithmatex">\(P=0\)</span>，原点的一阶极点补弧不穿越目标段。交点在 <span class="arithmatex">\(-1\)</span> 左侧会从下往上穿一次，<span class="arithmatex">\(N=-1\)</span>，<span class="arithmatex">\(Z=2\)</span>。稳定要求交点在右侧，即 <span class="arithmatex">\(KT&lt;T+1\)</span>。</p>
 <table>
@@ -3791,7 +3929,8 @@ L(j\omega)=\frac{-K(T+1)\omega^2}{D_\omega}
 </tr>
 </tbody>
 </table>
-<p>继续做 5-12，取 <span class="arithmatex">\(T=2,K=1\)</span>。上节交点为 <span class="arithmatex">\(-2/3\)</span>，所以还能把增益放大到原来的 <strong>1.5 倍</strong>才到临界，<span class="arithmatex">\(h=20\lg1.5=3.52\)</span> dB。再令模平方等于 1，得</p>
+<p>在<a href="#fig-5-4">奈氏图</a>上，单位圆上的点到原点的距离等于 1，故实心点对应 <span class="arithmatex">\(\omega_c\)</span>。从原点向该点作射线，与负实轴之间的有向夹角给出相角裕度。空心圈在负实轴上，对应 <span class="arithmatex">\(\omega_g\)</span>，到原点的距离为 <span class="arithmatex">\(A_g\)</span>，取倒数即为幅值裕度倍数。</p>
+<p><strong>题 5-12 的稳定裕度。</strong> 取 <span class="arithmatex">\(T=2,K=1\)</span>。上节交点为 <span class="arithmatex">\(-2/3\)</span>，所以还能把增益放大到原来的 <strong>1.5 倍</strong>才到临界，<span class="arithmatex">\(h=20\lg1.5=3.52\)</span> dB。再令模平方等于 1，得</p>
 <div class="arithmatex">\[
 \omega_c^2(1+\omega_c^2)(1+4\omega_c^2)=1,\quad
 \omega_c\approx0.5716\ \mathrm{rad/s}.
@@ -3815,9 +3954,45 @@ L(j\omega)=\frac{-K(T+1)\omega^2}{D_\omega}
 <p>只看幅值高于 0 dB 的区间。相位随频率增加<strong>向上</strong>穿 <span class="arithmatex">\(-180^\circ\)</span> 为正，<strong>向下</strong>为负，方向与奈氏平面看起来相反。必要时计入相位补线和等价的奇数倍 <span class="arithmatex">\(180^\circ\)</span> 线。仍用 <span class="arithmatex">\(Z=P-2(N_+-N_-)\)</span>。刚好同时过 0 dB 和 <span class="arithmatex">\(-180^\circ\)</span> 要另查临界。</p>
 <p>常见开环无右极点、单次常规交越的系统，可用 <span class="arithmatex">\(\gamma&gt;0,K_g&gt;1\)</span>（即 <span class="arithmatex">\(h&gt;0\)</span> dB）判断稳定。遇到多次交越或开环不稳定，回到完整判据。只有幅值图而相位未知，不能随意断言稳定。</p>
 </div>
+<p><strong>题 5-12 的伯德图判稳。</strong> 取 <span class="arithmatex">\(T=2\)</span>，有 <span class="arithmatex">\(\varphi=-90^\circ-\arctan\omega-\arctan(2\omega)\)</span>。增大 <span class="arithmatex">\(K\)</span> 时相频曲线不动，幅频曲线整体上移。相角只在 <span class="arithmatex">\(\omega_g=1/\sqrt2\)</span> 处向下穿过 <span class="arithmatex">\(-180^\circ\)</span>，只需判断这一频率处的对数幅值是否大于零。</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(K\)</span></th>
+<th><span class="arithmatex">\(L_{\rm dB}(\omega_g)=20\lg(2K/3)\)</span></th>
+<th>穿越计数与结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(1\)</span></td>
+<td><span class="arithmatex">\(-3.52\)</span> dB</td>
+<td>穿越发生在 0 dB 以下，不计入。<span class="arithmatex">\(N=0\)</span>，闭环稳定</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1.5\)</span></td>
+<td><span class="arithmatex">\(0\)</span> dB</td>
+<td>奈氏曲线经过 <span class="arithmatex">\(-1\)</span>。有一对纯虚根，临界稳定</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(2\)</span></td>
+<td><span class="arithmatex">\(+2.50\)</span> dB</td>
+<td>0 dB 以上有一次向下穿越，<span class="arithmatex">\(N=-1\)</span>，闭环有两个右半平面极点</td>
+</tr>
+</tbody>
+</table>
+<p>表中第二列是<strong>开环对数幅值</strong>。幅值裕度 <span class="arithmatex">\(h\)</span> 与它符号相反，例如 <span class="arithmatex">\(K=2\)</span> 时 <span class="arithmatex">\(h=-2.50\)</span> dB。</p>
+<details class="example">
+<summary>补充例题｜由幅值裕度和稳态误差确定增益范围</summary>
+<p>题 5-12 取 <span class="arithmatex">\(T=2\)</span>，单位负反馈。要求幅值裕度至少为 2 倍，单位斜坡稳态误差不超过 <span class="arithmatex">\(1.5\)</span>，求 <span class="arithmatex">\(K\)</span> 的取值范围。</p>
+<p>由 <span class="arithmatex">\(K_g=3/(2K)\ge2\)</span>，得 <span class="arithmatex">\(K\le3/4\)</span>。由 <span class="arithmatex">\(K_v=K\)</span> 及 <span class="arithmatex">\(1/K\le1.5\)</span>，得 <span class="arithmatex">\(K\ge2/3\)</span>。两条件与稳定范围 <span class="arithmatex">\(0&lt;K&lt;1.5\)</span> 取交集，得到</p>
+<div class="arithmatex">\[
+\boxed{\frac23\le K\le\frac34}.
+\]</div>
+<p>若把误差上限改为 1，则要求 <span class="arithmatex">\(K\ge1\)</span>，与 <span class="arithmatex">\(K\le3/4\)</span> 矛盾。只调比例增益无法同时满足这两项指标。</p>
+</details>
 <h3 id="second-margin">典型二阶系统的剪切频率与相角裕度<a class="headerlink" href="#second-margin" title="Permanent link">¶</a></h3>
-<div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会还原开环</span></div>
-
+<p></p><div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会还原开环</span></div><p></p>
 <p><strong>题 5-15</strong>　题设 <span class="arithmatex">\(\omega_n=3,\zeta=0.7\)</span> 描述<strong>闭环</strong>典型二阶系统。按单位负反馈还原开环，求的是开环剪切频率及相角裕度。</p>
 <div class="arithmatex">\[
 \Phi=\frac9{s^2+4.2s+9}
@@ -3829,7 +4004,15 @@ L=\frac{\Phi}{1-\Phi}=\frac9{s(s+4.2)}.
 \omega_c\approx1.945\ \mathrm{rad/s},\qquad
 \gamma=90^\circ-\arctan(\omega_c/4.2)\approx65.16^\circ.
 \]</div>
-<p>此例在有限频率内相位不达 <span class="arithmatex">\(-180^\circ\)</span>，通常记幅值裕度为无穷大。把闭环幅值降到零频幅值的 <span class="arithmatex">\(1/\sqrt2\)</span> 算出来的是带宽频率，回答的是另一个问题。</p>
+<p>此例在有限频率内相位不达 <span class="arithmatex">\(-180^\circ\)</span>，通常记幅值裕度为无穷大。本题求的是开环剪切频率。若改求闭环带宽，须使用原来的 <span class="arithmatex">\(\Phi\)</span>。</p>
+<details class="example">
+<summary>题 5-15 对照计算｜闭环带宽频率</summary>
+<p>本题 <span class="arithmatex">\(\Phi(0)=1\)</span>，故令 <span class="arithmatex">\(\lvert\Phi(j\omega_b)\rvert^2=1/2\)</span>，得</p>
+<div class="arithmatex">\[
+(9-\omega_b^2)^2+4.2^2\omega_b^2=162.
+\]</div>
+<p>展开后为 <span class="arithmatex">\(\omega_b^4-0.36\omega_b^2-81=0\)</span>，取正根得 <span class="arithmatex">\(\omega_b\approx3.030\)</span> rad/s。与开环的 <span class="arithmatex">\(\omega_c\approx1.945\)</span> rad/s 不同，二者分别由闭环相对下降 3 dB 和开环通过 0 dB 确定。</p>
+</details>
 <h3 id="bands">开环频率特性与闭环系统性能<a class="headerlink" href="#bands" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会解释取舍</span></div>
 
@@ -3880,8 +4063,12 @@ L=\frac{\Phi}{1-\Phi}=\frac9{s(s+4.2)}.
 </ol>
 <div class="admonition key-point">
 <p class="admonition-title">校正前的定量分析要求</p>
-<p><strong>要求计算到第 3 步为止</strong>，即确定开环增益、画未校正系统的伯德图、求剪切频率和相角裕度。下列校正网络参数设计供核对作业。</p>
+<p><strong>要求计算到未校正系统的剪切频率和相角裕度为止。</strong>下列校正网络参数设计供核对作业。</p>
 </div>
+<details class="example">
+<summary>题 6-2｜单独调节比例增益能否达到指标</summary>
+<p>原系统相角裕度 <span class="arithmatex">\(\gamma=90^\circ-\arctan\omega_c\)</span>。要使 <span class="arithmatex">\(\gamma\ge45^\circ\)</span>，必须有 <span class="arithmatex">\(\omega_c\le1\)</span> rad/s，与 <span class="arithmatex">\(\omega_c\ge7.5\)</span> rad/s 矛盾。增大 <span class="arithmatex">\(K\)</span> 会使剪切频率右移，但相角裕度随之减小，因此需要引入超前校正。</p>
+</details>
 <details class="example exam-skip">
 <summary>题 6-2 拓展｜串联超前校正装置的参数设计</summary>
 <p>取新交越频率 8。原环路模 <span class="arithmatex">\(20/(8\sqrt{65})\)</span>，相角为 <span class="arithmatex">\(-90^\circ-\arctan 8\)</span>。用 <span class="arithmatex">\(G_c=(1+aTs)/(1+Ts)\)</span>，<span class="arithmatex">\(a&gt;1\)</span>，将最大超前角放在 8。此处模为 <span class="arithmatex">\(\sqrt a\)</span>，故 <span class="arithmatex">\(a=10.4\)</span>，<span class="arithmatex">\(T=1/(8\sqrt a)=0.03876\)</span> s。</p>
@@ -4074,10 +4261,10 @@ B=\begin{bmatrix}0\\1\end{bmatrix},\quad C=\begin{bmatrix}1&amp;0\end{bmatrix},\
 </table>
 <h3 id="test">期末综合自测<a class="headerlink" href="#test" title="Permanent link">¶</a></h3>
 <p>以下是按本届要求编的练习，建议用 30 分钟。顺序按知识点安排，不代表卷面结构。</p>
-<p><strong>一、填空。</strong> ① 传递函数定义对初始状态的要求是什么？② 低频斜率为 −40 dB/dec 的常规开环系统是什么型？③ 相位为 −180° 时幅值为 −8 dB，幅值裕度是几倍？④ 闭环幅值相对零频下降 3 dB 对应哪个频率？⑤ 直接抬高中高频、补偿相位滞后的是哪种串联校正？⑥ 状态空间表达式包括哪两个方程？</p>
+<p><strong>一、填空。</strong> ① 传递函数定义对初始状态的要求是什么？② 低频斜率为 −40 dB/dec 的常规开环系统是什么型？③ 相位为 −180° 时幅值为 −8 dB，幅值裕度是几倍？④ 闭环幅值相对零频下降 3 dB 对应哪个频率？⑤ 直接抬高中高频、补偿相位滞后的是哪种串联校正？⑥ 正频奈氏曲线由下向上穿过 <span class="arithmatex">\((-\infty,-1)\)</span>，按本课约定记正穿越还是负穿越？</p>
 <details class="example">
 <summary>填空题参考答案</summary>
-<p>① 零初始条件。② II 型，假设无额外原点零点抵消。③ <span class="arithmatex">\(10^{8/20}\approx2.51\)</span> 倍。④ 闭环带宽频率 <span class="arithmatex">\(\omega_b\)</span>。⑤ 超前校正。⑥ 状态方程、输出方程。</p>
+<p>① 零初始条件。② II 型，假设无额外原点零点抵消。③ <span class="arithmatex">\(10^{8/20}\approx2.51\)</span> 倍。④ 闭环带宽频率 <span class="arithmatex">\(\omega_b\)</span>。⑤ 超前校正。⑥ 负穿越，<span class="arithmatex">\(N_-\)</span> 增加 1。</p>
 </details>
 <p><strong>二、简答。</strong> 在单位负反馈系统中，把开环增益加倍，原相频曲线怎么变？低频误差、剪切频率和相角裕度是否都会改善？</p>
 <details class="example">
@@ -4091,7 +4278,20 @@ B=\begin{bmatrix}0\\1\end{bmatrix},\quad C=\begin{bmatrix}1&amp;0\end{bmatrix},\
 <p>代 <span class="arithmatex">\(\omega=1\)</span> 得模 <span class="arithmatex">\(K/(\sqrt2\sqrt{1.25})=1\)</span>。所以 <span class="arithmatex">\(\omega_c=1\)</span>，<span class="arithmatex">\(\gamma=90^\circ-45^\circ-\arctan0.5\approx18.43^\circ\)</span>。由虚部为零得到 <span class="arithmatex">\(\omega_g=\sqrt2\)</span>，交点为 <span class="arithmatex">\(-K/3\)</span>，幅值裕度 <span class="arithmatex">\(3/K\approx1.897\)</span> 倍，即 5.56 dB。</p>
 <p><span class="arithmatex">\(K_v=K\)</span>，单位斜坡误差 <span class="arithmatex">\(1/K\approx0.6325\)</span>。加倍后 <span class="arithmatex">\(K=\sqrt{10}&gt;3\)</span>，闭环不稳定，此时不能把误差继续除以二。</p>
 </details>
-<p><strong>四、作图。</strong> 画 <span class="arithmatex">\(K^*/[s(s+3)(s+4)]\)</span> 的常规根轨迹，写两条实轴段、三条渐近线、一个有效分离点、一对非零虚轴交点和稳定区间。画完再<a href="#old-root">看图 4-1</a>。</p>
+<p><strong>四、作图。</strong> 画 <span class="arithmatex">\(K^*/[s(s+3)(s+4)]\)</span> 的常规根轨迹，写两条实轴段、三条渐近线、一个有效分离点、一对非零虚轴交点和稳定区间。</p>
+<details class="example">
+<summary>根轨迹作图题参考答案</summary>
+<p>实轴段为 <span class="arithmatex">\((-\infty,-4)\)</span>、<span class="arithmatex">\((-3,0)\)</span>。渐近线交点为 <span class="arithmatex">\(-7/3\)</span>，倾角为 <span class="arithmatex">\(60^\circ,180^\circ,300^\circ\)</span>。有效分离点为 <span class="arithmatex">\((-7+\sqrt{13})/3\)</span>。增益为 84 时穿过 <span class="arithmatex">\(\pm j\sqrt{12}\)</span>，故 <span class="arithmatex">\(0&lt;K^*&lt;84\)</span> 时闭环稳定。分支方向见<a href="#old-root">图 4-1</a>。</p>
+</details>
+<p><strong>五、由图反求。</strong> 已知最小相位单位负反馈系统的开环增益为正。低频渐近线斜率为 <span class="arithmatex">\(-20\)</span> dB/dec，在 <span class="arithmatex">\(0.1\)</span> rad/s 处为 <span class="arithmatex">\(40\)</span> dB。转折频率为 <span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(10\)</span> rad/s，后两段斜率依次为 <span class="arithmatex">\(-40\)</span>、<span class="arithmatex">\(-20\)</span> dB/dec。求开环传递函数、单位斜坡稳态误差及渐近线的 0 dB 交点。</p>
+<details class="example">
+<summary>反求题参考答案与稳定性检验</summary>
+<p>低频段有一个积分环节。由 <span class="arithmatex">\(20\lg K-20\lg0.1=40\)</span> 得 <span class="arithmatex">\(K=10\)</span>。在 1 处斜率减 20，在 10 处加 20，分别对应一个极点和一个零点，故</p>
+<div class="arithmatex">\[
+L(s)=\frac{10(1+s/10)}{s(1+s)}.
+\]</div>
+<p>闭环特征式为 <span class="arithmatex">\(s^2+2s+10\)</span>，两根均在左半平面。<span class="arithmatex">\(K_v=10\)</span>，单位斜坡稳态误差为 <span class="arithmatex">\(0.1\)</span>。第一处折点高度是 <span class="arithmatex">\(20\)</span> dB，在中段令 <span class="arithmatex">\(20-40\lg\omega=0\)</span>，得 <span class="arithmatex">\(\omega=\sqrt{10}\)</span> rad/s。此处求的是渐近线交点，若要求精确剪切频率，应另解 <span class="arithmatex">\(\lvert L(j\omega)\rvert=1\)</span>。</p>
+</details>
 <h3 id="sources">资料说明<a class="headerlink" href="#sources" title="Permanent link">¶</a></h3>
 <p>本讲义按《自动控制原理基础教程》第五版编排，考查要求依据本届课堂讲解，例题采用本届作业的题图和参数。页码为教材印刷页码，正文第 1 页对应扫描版第 7 页。</p>
 <p><link rel="stylesheet" href="diagrams.css"></p>
