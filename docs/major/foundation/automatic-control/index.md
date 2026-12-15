@@ -18,7 +18,7 @@ comments: true
 
 ## 期末考试范围与重点 { #scope }
 
-<span class="exam-tag exam-tag--must">必考</span> **第五章　[频域分析法](#ch5)**。12 月 2 日课上老师的原话是"这些都是必考的点"：
+<span class="exam-tag exam-tag--must">必考</span> **第五章　[频域分析法](#ch5)**。12 月 2 日课上老师的原话是“这些都是必考的点”：
 
 - **作图**：给开环传递函数，画[伯德图](#bode)和[奈氏图](#nyquist)。
 - **判稳**：看伯德图或奈氏图，判断**闭环**稳不稳定。
@@ -202,9 +202,10 @@ comments: true
 以水箱为例。截面积 $A$，液位 $h$，进水 $q_i$，出水 $q_o$。水箱里水的增加速度 = 进水 − 出水；出水和液位近似成正比，$q_o=h/R_h$（$R_h$ 叫液阻）：
 
 $$
-A\dot h=q_i-\frac{h}{R_h}
-\quad\Longrightarrow\quad
-\frac{H(s)}{Q_i(s)}=\frac{R_h}{AR_hs+1}.
+\begin{gathered}
+A\dot h=q_i-\frac{h}{R_h}\\[4pt]
+\Longrightarrow\ \frac{H(s)}{Q_i(s)}=\frac{R_h}{AR_hs+1}.
+\end{gathered}
 $$
 
 这是一个**一阶惯性环节**，时间常数 $T=AR_h$。直观理解：水箱越粗（$A$ 大），同样的进水让液位变化得越慢。
@@ -222,13 +223,19 @@ $$
     **不能直接用 $C=G\cdot R$**，因为初始条件不为零。要先还原微分方程：$\ddot c+3\dot c+2c=2r$，再带着初值做拉氏变换：
 
     $$
-    [s^2C-sc(0)-\dot c(0)]+3[sC-c(0)]+2C=\frac2s.
+    \begin{aligned}
+    &[s^2C-sc(0)-\dot c(0)]\\[2pt]
+    &+3[sC-c(0)]+2C=\frac2s.
+    \end{aligned}
     $$
 
     代入 $c(0)=-1$，左边多出 $s+3$，整理得
 
     $$
-    C=\frac{2/s-s-3}{s^2+3s+2}=\frac1s-\frac4{s+1}+\frac2{s+2}.
+    \begin{aligned}
+    C&=\frac{2/s-s-3}{s^2+3s+2}\\[3pt]
+    &=\frac1s-\frac4{s+1}+\frac2{s+2}.
+    \end{aligned}
     $$
 
     所以 $c(t)=1-4e^{-t}+2e^{-2t}$。验算：$t=0$ 时 $1-4+2=-1$ ✓，终值 1 ✓。
@@ -237,7 +244,10 @@ $$
     理想反相放大器：同相端接地，反相端“虚地”（电压约为 0），且不吸电流。所以流过输入阻抗的电流全部流过反馈阻抗：
 
     $$
-    \frac{U_i}{Z_i}=-\frac{U_o}{Z_f}\quad\Longrightarrow\quad \frac{U_o}{U_i}=-\frac{Z_f}{Z_i}.
+    \begin{gathered}
+    \frac{U_i}{Z_i}=-\frac{U_o}{Z_f}\\[4pt]
+    \Longrightarrow\ \frac{U_o}{U_i}=-\frac{Z_f}{Z_i}.
+    \end{gathered}
     $$
 
     输入端是 $R_0$ 并 $C_0$：$Z_i=R_0/(1+sR_0C_0)$；反馈是 $R_1$。代入得 $-\dfrac{R_1}{R_0}(1+sR_0C_0)$。别忘了负号。
@@ -259,8 +269,10 @@ $$
 考试会给变换表，但你得会把一个复杂分式拆成表里有的形式。
 
 $$
-\mathcal L\{\dot y\}=sY-y(0),\qquad
+\begin{gathered}
+\mathcal L\{\dot y\}=sY-y(0),\\[4pt]
 \mathcal L\{\ddot y\}=s^2Y-sy(0)-\dot y(0).
+\end{gathered}
 $$
 
 | 时域（$t\ge0$） | 复域 | 提醒 |
@@ -287,7 +299,10 @@ $$
     $x^0$、$x^1$、$x^2$ 的系数 $-1,0,-1$ 依次就是 $\frac{1}{(s+1)^3}$、$\frac{1}{(s+1)^2}$、$\frac{1}{s+1}$ 的系数。于是
 
     $$
-    F=\frac1{2s}+\frac1{2(s+2)}-\frac1{s+1}-\frac1{(s+1)^3},
+    \begin{aligned}
+    F={}&\frac1{2s}+\frac1{2(s+2)}\\[3pt]
+    &-\frac1{s+1}-\frac1{(s+1)^3},
+    \end{aligned}
     $$
 
     $$
@@ -302,7 +317,10 @@ $$
     因为 $C=\Phi\cdot\frac1s$，所以 $\Phi=sC$：
 
     $$
-    \Phi=s\left(\frac1s+\frac{1}{s+1}-\frac{2}{s+2}\right)=\frac{3s+2}{(s+1)(s+2)}.
+    \begin{aligned}
+    \Phi&=s\left(\frac1s+\frac{1}{s+1}-\frac{2}{s+2}\right)\\[3pt]
+    &=\frac{3s+2}{(s+1)(s+2)}.
+    \end{aligned}
     $$
 
     脉冲响应是阶跃响应的导数：$-e^{-t}+4e^{-2t}$（因为 $c(0)=0$，不会多出冲激项）。
@@ -313,7 +331,10 @@ $$
     延时定理要求函数写成 $(t-a)$ 的形式，所以要把 $t^2$ 改写：$t^2=(t-a)^2+2a(t-a)+a^2$。分别取 $a=5$ 和 $a=10$：
 
     $$
-    F(s)=\frac{(25s^2+10s+2)e^{-5s}-(100s^2+20s+2)e^{-10s}}{s^3}.
+    \begin{aligned}
+    F(s)={}&\frac{(25s^2+10s+2)e^{-5s}}{s^3}\\[3pt]
+    &-\frac{(100s^2+20s+2)e^{-10s}}{s^3}.
+    \end{aligned}
     $$
 
     常见错误：直接写 $\frac{2}{s^3}(e^{-5s}-e^{-10s})$，漏了一次项和常数项。
@@ -330,7 +351,10 @@ $$
 最稳的方法是**顺着箭头把每个信号写出来**，再消元。图里：
 
 $$
-E=R-HC,\qquad C=G_2(G_1E+N).
+\begin{gathered}
+E=R-HC,\\[4pt]
+C=G_2(G_1E+N).
+\end{gathered}
 $$
 
 把第一式代入第二式，解出 $C$；再代回去求 $E$：
@@ -355,7 +379,10 @@ $$
     上支路输出 $G_1R$；下支路输入是 $R-G_3C$，输出 $G_2(R-G_3C)$。两者相加：
 
     $$
-    C=G_1R+G_2R-G_2G_3C\ \Longrightarrow\ \frac CR=\frac{G_1+G_2}{1+G_2G_3}.
+    \begin{gathered}
+    C=G_1R+G_2R-G_2G_3C\\[4pt]
+    \Longrightarrow\ \frac CR=\frac{G_1+G_2}{1+G_2G_3}.
+    \end{gathered}
     $$
 
     反馈只进了下支路，所以分母里没有 $G_1G_3$。
@@ -371,8 +398,11 @@ $$
 - **不接触**：两个回路没有公共节点。
 
 $$
-\frac CR=\frac{\sum_k P_k\Delta_k}{\Delta},\qquad
-\Delta=1-\sum L_i+\sum_{\text{两两不接触}}L_iL_j-\sum_{\text{三三不接触}}L_iL_jL_k+\cdots
+\begin{gathered}
+\frac CR=\frac{\sum_k P_k\Delta_k}{\Delta},\\[4pt]
+\Delta=1-\sum L_i+\sum_{\text{两两不接触}}L_iL_j\\[2pt]
+\qquad-\sum_{\text{三三不接触}}L_iL_jL_k+\cdots
+\end{gathered}
 $$
 
 - $P_k$：第 $k$ 条前向通路的增益。
@@ -395,20 +425,30 @@ $$
     **不接触的回路**：只有 $af$ 和 $ch$（一个在左，一个在右，不共用节点）。
 
     $$
-    \Delta=1-(af+bg+ch+efgh)+af\cdot ch.
+    \begin{aligned}
+    \Delta={}&1-(af+bg+ch+efgh)\\[2pt]
+    &+af\cdot ch.
+    \end{aligned}
     $$
 
     **余子式**：$P_1$ 经过所有节点，碰到所有回路，$\Delta_1=1$。$P_2$ 只经过 $x_1$、$x_4$，碰到了 $af$、$ch$、$efgh$，没碰到 $bg$，所以 $\Delta_2=1-bg$。
 
     $$
-    \frac CR=\frac{abcd+ed(1-bg)}{1-af-bg-ch-efgh+afch}.
+    \begin{aligned}
+    \frac CR&=\frac{abcd+ed(1-bg)}{\Delta}\\[3pt]
+    &=\tfrac{abcd+ed(1-bg)}{1-af-bg-ch-efgh+afch}.
+    \end{aligned}
     $$
 
 ??? example "课堂练习一 · 第 1 题｜交叉反馈直接列方程"
     这题用梅森容易数错，直接列方程。记 $e=R-C$，上下支路输出为 $u$、$v$：
 
     $$
-    u=G_1(e-v),\qquad v=G_2(e-u),\qquad C=u+v.
+    \begin{gathered}
+    u=G_1(e-v),\\[4pt]
+    v=G_2(e-u),\\[4pt]
+    C=u+v.
+    \end{gathered}
     $$
 
     把 $v$ 代入第一式：$(1-G_1G_2)u=G_1(1-G_2)e$；对称地得 $v$。相加再代入 $e=R-C$：
@@ -453,8 +493,10 @@ $T$ 越小，系统越快。
 二阶系统是全课的“标准件”，后面的根轨迹、频域、校正都要拿它做参照。标准形式：
 
 $$
-\Phi(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2},
-\qquad s_{1,2}=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}.
+\begin{gathered}
+\Phi(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2},\\[4pt]
+s_{1,2}=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}.
+\end{gathered}
 $$
 
 两个参数各管一件事：
@@ -476,8 +518,11 @@ $$
 $e^{-\zeta\omega_nt}$ 是衰减的包络，$\sin(\omega_d t+\beta)$ 是振荡。对它求导令其为零，第一个峰出现在 $\omega_dt=\pi$。于是得到下面一组公式：
 
 $$
-t_r=\frac{\pi-\beta}{\omega_d},\qquad t_p=\frac{\pi}{\omega_d},\qquad
+\begin{gathered}
+t_r=\frac{\pi-\beta}{\omega_d},\\[4pt]
+t_p=\frac{\pi}{\omega_d},\\[4pt]
 M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}.
+\end{gathered}
 $$
 
 !!! key-point "要记住的几件事"
@@ -523,7 +568,10 @@ $$
     **3-8**：两种结构的闭环分别是
 
     $$
-    \Phi_1=\frac{10}{s^2+2s+10}\ (\text{测速}),\qquad \Phi_2=\frac{s+10}{s^2+2s+10}\ (\text{PD}).
+    \begin{gathered}
+    \Phi_1=\frac{10}{s^2+2s+10}\ (\text{测速}),\\[4pt]
+    \Phi_2=\frac{s+10}{s^2+2s+10}\ (\text{PD}).
+    \end{gathered}
     $$
 
     阶跃响应分别为 $c_1=1-e^{-t}(\cos3t+\tfrac13\sin3t)$，$c_2=1-e^{-t}\cos3t$。超调分别约 35.1%、37.1%。斜坡误差分别是 0.2、0.1。
@@ -583,7 +631,13 @@ $$
     劳斯表第一列：
 
     $$
-    1,\quad 3,\quad \frac{10-K}{3},\quad \frac{20-10K-K^2}{10-K},\quad 2K.
+    \begin{gathered}
+    1,\\[4pt]
+    3,\\[4pt]
+    \frac{10-K}{3},\\[4pt]
+    \frac{20-10K-K^2}{10-K},\\[4pt]
+    2K.
+    \end{gathered}
     $$
 
     要求全正：$K>0$；$K<10$；$K^2+10K-20<0$，即 $K<-5+3\sqrt5\approx1.708$。取交集：**$0<K<3\sqrt5-5$**。
@@ -597,7 +651,13 @@ $$
     **首元为零**：$s^4+2s^3+2s^2+4s+1$。前三行是 $(1,2,1)$、$(2,4,0)$、$(0,1,0)$——第三行首元为 0。换成 $\varepsilon$，第一列变成
 
     $$
-    1,\quad 2,\quad \varepsilon,\quad 4-\frac{2}{\varepsilon},\quad 1.
+    \begin{gathered}
+    1,\\[4pt]
+    2,\\[4pt]
+    \varepsilon,\\[4pt]
+    4-\frac{2}{\varepsilon},\\[4pt]
+    1.
+    \end{gathered}
     $$
 
     $\varepsilon\to0^+$ 时第四项趋于 $-\infty$，符号 $+,+,+,-,+$，变号两次，两个右半平面根。
@@ -633,7 +693,11 @@ $$
 **系统型别**：开环传递函数在原点处有几个极点（几个积分环节），就是几型。积分环节越多，系统越“执着”，能消除的误差越多。
 
 $$
-K_p=\lim_{s\to0}L,\qquad K_v=\lim_{s\to0}sL,\qquad K_a=\lim_{s\to0}s^2L.
+\begin{gathered}
+K_p=\lim_{s\to0}L,\\[4pt]
+K_v=\lim_{s\to0}sL,\\[4pt]
+K_a=\lim_{s\to0}s^2L.
+\end{gathered}
 $$
 
 | 型别 | 单位阶跃 $1(t)$ | 单位斜坡 $t$ | 单位加速度 $t^2/2$ |
@@ -721,14 +785,20 @@ $$
 4. **分离点**：$K^*=-s(s+3)(s+4)=-(s^3+7s^2+12s)$，求导令其为零：
 
     $$
-    3s^2+14s+12=0\ \Longrightarrow\ s=\frac{-7\pm\sqrt{13}}{3}.
+    \begin{gathered}
+    3s^2+14s+12=0\\[4pt]
+    \Longrightarrow\ s=\frac{-7\pm\sqrt{13}}{3}.
+    \end{gathered}
     $$
 
     $-3.535$ 落在 $(-4,-3)$，那里没有轨迹，舍掉；**$-1.131$** 落在 $(-3,0)$ 上，保留。
 5. **虚轴交点**：特征方程 $s^3+7s^2+12s+K^*=0$，代 $s=j\omega$：
 
     $$
-    \text{实部：}K^*-7\omega^2=0,\qquad\text{虚部：}\omega(12-\omega^2)=0.
+    \begin{gathered}
+    \text{实部：}K^*-7\omega^2=0,\\[4pt]
+    \text{虚部：}\omega(12-\omega^2)=0.
+    \end{gathered}
     $$
 
     得 $\omega=\pm\sqrt{12}\approx\pm3.46$，$K^*=84$。
@@ -775,7 +845,10 @@ $$
     利用对称性，令 $x=s+2$：$s(s+4)=x^2-4$，$s^2+4s+20=x^2+16$。特征方程变成
 
     $$
-    (x^2-4)(x^2+16)+K^*=0\ \Longrightarrow\ (x^2+6)^2=100-K^*.
+    \begin{gathered}
+    (x^2-4)(x^2+16)+K^*=0\\[4pt]
+    \Longrightarrow\ (x^2+6)^2=100-K^*.
+    \end{gathered}
     $$
 
     - $K^*=64$：$x^2=-6\pm6$，$x=0$ 是二重根，即 **$s=-2$ 是实轴上的分离点**。之后两支沿竖线 $\mathrm{Re}\,s=-2$ 上下分开。
@@ -824,8 +897,10 @@ $$
 - **相位加上 $\angle F(j\omega)$**。
 
 $$
-A\sin(\omega t+\theta)\ \longrightarrow\
-A\,\lvert F(j\omega)\rvert\sin\bigl[\omega t+\theta+\angle F(j\omega)\bigr].
+\begin{gathered}
+A\sin(\omega t+\theta)\\[4pt]
+\longrightarrow\ A\,\lvert F(j\omega)\rvert\sin\bigl[\omega t+\theta+\angle F(j\omega)\bigr].
+\end{gathered}
 $$
 
 所以 $F(j\omega)$ 叫**频率特性**：把 $s$ 换成 $j\omega$ 就得到了。$|F(j\omega)|$ 是幅频特性，$\angle F(j\omega)$ 是相频特性。
@@ -838,15 +913,20 @@ $$
     **误差传递函数**：$\Phi_e=\dfrac{1}{1+G}=\dfrac{s+1}{s+2}$。
 
     $$
-    |\Phi_e(j\omega)|=\sqrt{\frac{1+\omega^2}{4+\omega^2}},\qquad
+    \begin{gathered}
+    |\Phi_e(j\omega)|=\sqrt{\frac{1+\omega^2}{4+\omega^2}},\\[4pt]
     \angle\Phi_e=\arctan\omega-\arctan\frac\omega2.
+    \end{gathered}
     $$
 
     - $\omega=1$：幅值 $\sqrt{2/5}=0.632$，相角 $45^\circ-26.57^\circ=18.43^\circ$。
     - $\omega=2$：幅值 $\sqrt{5/8}=0.791$，相角 $63.43^\circ-45^\circ=18.43^\circ$。
 
     $$
-    e_{\rm ss}(t)=0.632\sin(t+48.43^\circ)-0.791\cos(2t-26.57^\circ).
+    \begin{aligned}
+    e_{\rm ss}(t)={}&0.632\sin(t+48.43^\circ)\\[2pt]
+    &-0.791\cos(2t-26.57^\circ).
+    \end{aligned}
     $$
 
 ??? example "往年回忆题｜全响应和稳态响应的区别"
@@ -1001,7 +1081,10 @@ $$
     代 $s=j$：振荡环节分母 $(j)^2+0.1j+1=0.1j$，模为 $2\zeta=0.1$。惯性环节 $|1+j/10|\approx1.005$。
 
     $$
-    |L(j)|=\frac{10}{0.1\times1.005}\approx99.5\ \Rightarrow\ 39.96\text{ dB}.
+    \begin{gathered}
+    |L(j)|=\frac{10}{0.1\times1.005}\approx99.5\\[4pt]
+    \Rightarrow\ 39.96\text{ dB}.
+    \end{gathered}
     $$
 
     和图上约 40 dB 吻合。若 $\zeta$ 加倍到 0.1，这里的幅值减半，降 6 dB。
@@ -1032,7 +1115,10 @@ $$
     - 增补段也要数。
 
     $$
-    Z=P-2N,\qquad N=N_+-N_-.
+    \begin{gathered}
+    Z=P-2N,\\[4pt]
+    N=N_+-N_-.
+    \end{gathered}
     $$
 
     $Z$ 是闭环右半平面极点数。**$Z=0$ 才稳定。**曲线正好穿过 $-1$ 点时是临界稳定，单独讨论。
@@ -1041,8 +1127,10 @@ $$
     $L=\dfrac{K(1+\tau s)}{s^2(1+Ts)}$，参数都为正。代 $s=j\omega$ 并有理化：
 
     $$
-    \mathrm{Re}=-\frac{K(1+\tau T\omega^2)}{\omega^2(1+T^2\omega^2)},\qquad
+    \begin{gathered}
+    \mathrm{Re}=-\frac{K(1+\tau T\omega^2)}{\omega^2(1+T^2\omega^2)},\\[4pt]
     \mathrm{Im}=-\frac{K(\tau-T)}{\omega(1+T^2\omega^2)}.
+    \end{gathered}
     $$
 
     实部永远为负。虚部的正负取决于 $\tau$ 和 $T$ 谁大：$\tau>T$ 时虚部为负，曲线在第三象限；$\tau<T$ 时在第二象限。都是从负实轴方向的无穷远出发，趋向原点。
@@ -1106,8 +1194,10 @@ $$
 **第一步：写实部虚部。**代 $s=j\omega$，分子分母同乘分母的共轭，记 $D_\omega=(T+1)^2\omega^4+\omega^2(1-T\omega^2)^2$：
 
 $$
-L(j\omega)=\frac{-K(T+1)\omega^2}{D_\omega}
--j\,\frac{K\omega(1-T\omega^2)}{D_\omega}.
+\begin{aligned}
+L(j\omega)={}&\frac{-K(T+1)\omega^2}{D_\omega}\\[3pt]
+&-j\,\frac{K\omega(1-T\omega^2)}{D_\omega}.
+\end{aligned}
 $$
 
 **第二步：定形状。**I 型系统，$\omega\to0^+$ 时实部趋于 $-K(T+1)$、虚部趋于 $-\infty$，曲线从第三象限的无穷远出发（有一条竖直的渐近线）。$\omega\to\infty$ 时从第二象限趋向原点（$n-m=3$，终止方向 $-270^\circ$）。
@@ -1115,7 +1205,10 @@ $$
 **第三步：求和负实轴的交点。**令虚部 = 0：$1-T\omega^2=0$，得
 
 $$
-\omega_g=\frac{1}{\sqrt T},\qquad L(j\omega_g)=-\frac{KT}{T+1}.
+\begin{gathered}
+\omega_g=\frac{1}{\sqrt T},\\[4pt]
+L(j\omega_g)=-\frac{KT}{T+1}.
+\end{gathered}
 $$
 
 <figure markdown="span" id="fig-5-4">
@@ -1168,13 +1261,20 @@ $$
 *相角裕度*：先求 $\omega_c$，令 $|L(j\omega)|=1$：
 
 $$
-\omega\sqrt{1+\omega^2}\sqrt{1+4\omega^2}=1\ \Longrightarrow\ \omega_c\approx0.572\ \text{rad/s}.
+\begin{gathered}
+\omega\sqrt{1+\omega^2}\sqrt{1+4\omega^2}=1\\[4pt]
+\Longrightarrow\ \omega_c\approx0.572\ \text{rad/s}.
+\end{gathered}
 $$
 
 再算这个频率的相角：
 
 $$
-\gamma=180^\circ+\bigl(-90^\circ-\arctan\omega_c-\arctan2\omega_c\bigr)\approx11.4^\circ.
+\begin{aligned}
+\gamma&=180^\circ-90^\circ\\[2pt]
+&\quad-\arctan\omega_c-\arctan2\omega_c\\[3pt]
+&\approx11.4^\circ.
+\end{aligned}
 $$
 
 相角裕度只有 11°，虽然稳定，但很“悬”，阶跃响应会振荡得很厉害。工程上一般希望 $\gamma$ 在 $30^\circ\sim60^\circ$。
@@ -1226,16 +1326,19 @@ $$
 **陷阱**：$\omega_n$、$\zeta$ 描述的是**闭环**，而剪切频率、相角裕度是**开环**的概念。所以第一步要从闭环还原开环（单位负反馈时 $L=\Phi/(1-\Phi)$）：
 
 $$
-\Phi=\frac9{s^2+4.2s+9}
-\quad\Longrightarrow\quad
-L=\frac9{s(s+4.2)}.
+\begin{gathered}
+\Phi=\frac9{s^2+4.2s+9}\\[4pt]
+\Longrightarrow\ L=\frac9{s(s+4.2)}.
+\end{gathered}
 $$
 
 令 $|L(j\omega_c)|=1$：$\dfrac{9}{\omega_c\sqrt{\omega_c^2+4.2^2}}=1$，平方后 $\omega_c^4+17.64\omega_c^2-81=0$，解出
 
 $$
-\omega_c\approx1.945\ \text{rad/s},\qquad
+\begin{gathered}
+\omega_c\approx1.945\ \text{rad/s},\\[4pt]
 \gamma=180^\circ-90^\circ-\arctan\frac{\omega_c}{4.2}\approx65.2^\circ.
+\end{gathered}
 $$
 
 这个系统的相角最多到 $-180^\circ$ 但到不了，所以幅值裕度是无穷大。
@@ -1246,7 +1349,10 @@ $$
     **闭环带宽 $\omega_b$**：闭环幅值降到零频值的 $\frac1{\sqrt2}$（即降 3 dB）时的频率。用的是 $\Phi$：
 
     $$
-    (9-\omega_b^2)^2+(4.2\omega_b)^2=2\times81\ \Longrightarrow\ \omega_b\approx3.03\ \text{rad/s}.
+    \begin{gathered}
+    (9-\omega_b^2)^2+(4.2\omega_b)^2=2\times81\\[4pt]
+    \Longrightarrow\ \omega_b\approx3.03\ \text{rad/s}.
+    \end{gathered}
     $$
 
     和 $\omega_c\approx1.945$ 不同。一个是闭环降 3 dB，一个是开环过 0 dB。两者都能反映快慢，带宽越宽、剪切频率越高，系统越快。
@@ -1300,8 +1406,10 @@ $$
 3. **算剪切频率和相角裕度**：令 $\dfrac{20}{\omega\sqrt{1+\omega^2}}=1$，解得
 
     $$
-    \omega_{c0}=\sqrt{\frac{\sqrt{1601}-1}{2}}\approx4.42\ \text{rad/s},\qquad
+    \begin{gathered}
+    \omega_{c0}=\sqrt{\frac{\sqrt{1601}-1}{2}}\approx4.42,\\[4pt]
     \gamma_0=90^\circ-\arctan4.42\approx12.8^\circ.
+    \end{gathered}
     $$
 
 **结论**：剪切频率不够（4.42 < 7.5），相角裕度更不够（12.8° < 45°）。需要在 7.5 附近补相角——这就是超前校正要干的事。
@@ -1313,8 +1421,11 @@ $$
     选新的剪切频率 8 rad/s。用 $G_c=\dfrac{1+aTs}{1+Ts}$（$a>1$），让最大超前角正好出现在 8 处。超前网络在最大超前角处把幅值抬高 $\sqrt a$ 倍，要正好补上原系统在 8 处的不足，得 $a=10.4$，$T=\dfrac{1}{8\sqrt a}\approx0.0388$ s。
 
     $$
-    G_c\approx\frac{1+0.403s}{1+0.0388s},\qquad
-    \gamma\approx90^\circ-\arctan8+\arcsin\frac{a-1}{a+1}\approx62.7^\circ.
+    \begin{gathered}
+    G_c\approx\frac{1+0.403s}{1+0.0388s},\\[4pt]
+    \gamma\approx90^\circ-\arctan8+\arcsin\frac{a-1}{a+1}\\[3pt]
+    \approx62.7^\circ.
+    \end{gathered}
     $$
 
     课件用 $\alpha<1$ 的记法，和这里的 $a$ 互为倒数。
@@ -1398,14 +1509,21 @@ $$
 **状态**：知道了它，再知道以后的输入，就能完全确定系统以后的行为。比如一个小车，知道位置和速度，再知道以后的推力，就能算出以后的运动。位置和速度就是一组状态变量。
 
 $$
-\dot x=Ax+Bu\quad(\text{状态方程}),\qquad y=Cx+Du\quad(\text{输出方程}).
+\begin{gathered}
+\dot x=Ax+Bu\quad(\text{状态方程}),\\[4pt]
+y=Cx+Du\quad(\text{输出方程}).
+\end{gathered}
 $$
 
 **例**：$\ddot y+3\dot y+2y=u$。取 $x_1=y$，$x_2=\dot y$，则 $\dot x_1=x_2$，$\dot x_2=-2x_1-3x_2+u$：
 
 $$
-A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix},\quad
-B=\begin{bmatrix}0\\1\end{bmatrix},\quad C=\begin{bmatrix}1&0\end{bmatrix},\quad D=0.
+\begin{gathered}
+A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix},\\[4pt]
+B=\begin{bmatrix}0\\1\end{bmatrix},\\[4pt]
+C=\begin{bmatrix}1&0\end{bmatrix},\\[4pt]
+D=0.
+\end{gathered}
 $$
 
 **和传递函数的关系**：$G(s)=C(sI-A)^{-1}B+D$。代入上例得 $\dfrac{1}{s^2+3s+2}$。状态变量的选法不唯一，矩阵会变，但传递函数不变。

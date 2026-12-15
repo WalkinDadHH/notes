@@ -6,6 +6,7 @@
 
 ## 2026
 
+- `12-15` [制冷原理](major/foundation/refrigeration/index.md)的例题都补了一段“思路”，先说为什么这么算。R134a 三张工况图也换成和其他图同一风格。[自动控制理论](major/foundation/automatic-control/index.md)里的长公式拆成了几行，手机上不用左右划了。
 - `12-15` [制冷原理](major/foundation/refrigeration/index.md)每章开头先讲清楚这一章在干嘛，难懂的地方补了大白话解释。压焓图、温熵图、相图都按真实物性重画了。
 - `12-15` [制冷原理](major/foundation/refrigeration/index.md#conditions)用三组压焓图说明蒸发温度和冷凝温度怎样影响冷量与功率。[3 kW 房间空调器](major/foundation/refrigeration/index.md#r22-data)补了查表数据、可打印的作图练习和两套解答。
 - `12-15` [自动控制理论](major/foundation/automatic-control/index.md)整篇重写了一遍，每节先讲为什么、再讲公式、最后一步步算例题。11 张图全部用 Python 按题目参数重画，奈氏图每一幅都验算过稳不稳定。
