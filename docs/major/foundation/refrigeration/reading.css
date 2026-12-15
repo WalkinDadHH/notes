@@ -118,3 +118,122 @@ article.md-typeset:has(#r22-data) table:not([class]) {
     & td:nth-child(6) { grid-area: 1 / 3; }
   }
 }
+/* A4 copy from the same Material article, including every tab and solution. */
+@page refrigeration {
+  size: A4;
+  margin: 16mm 17mm;
+  @bottom-center {
+    content: "制冷原理　·　" counter(page) " / " counter(pages);
+    font: 9pt serif;
+    color: #455362;
+  }
+}
+@media print {
+  html:has(article #r22-data), body:has(article #r22-data) {
+    page: refrigeration;
+    background: white;
+  }
+  article.md-typeset:has(#r22-data) {
+    font-size: 10.5pt;
+    line-height: 1.52;
+    margin: 0;
+    color: #182632;
+    --site-surface: #fff;
+    --site-sunken: #f1f4f5;
+    --md-default-bg-color: #fff;
+    --md-default-fg-color: #182632;
+    --md-default-fg-color--light: #475762;
+  }
+  article.md-typeset:has(#r22-data) :is(p, li, summary, .admonition-title) {
+    font-size: 10.5pt;
+    line-height: 1.54;
+    widows: 2;
+    orphans: 2;
+  }
+  article.md-typeset:has(#r22-data) :is(p, ul, ol, .exam-tags, .admonition, details, figure, div.arithmatex) {
+    margin-block: .6em;
+  }
+  article.md-typeset:has(#r22-data) :is(ul, ol) li { margin-bottom: .32em; }
+  article.md-typeset:has(#r22-data) :is(.md-typeset__scrollwrap, .md-typeset__table) {
+    display: block;
+    padding: 0;
+    margin: .25em 0;
+    overflow: visible;
+  }
+  article.md-typeset:has(#r22-data) table:not([class]) {
+    font-size: 9.5pt;
+    line-height: 1.42;
+    width: 100%;
+  }
+  article.md-typeset:has(#r22-data) table:not([class]) :is(th, td) {
+    font-size: 9.5pt;
+    line-height: 1.42;
+    padding: .31em .5em;
+  }
+  article.md-typeset:has(#r22-data) .tabbed-set,
+  article.md-typeset:has(#r22-data) .tabbed-block {
+    display: block;
+    break-inside: auto;
+    margin: 0;
+    padding: 0;
+  }
+  article.md-typeset:has(#r22-data) .tabbed-labels { display: none; }
+  article.md-typeset:has(#r22-data) .tabbed-block:has(table) { margin-block: .7em; }
+  article.md-typeset:has(#r22-data) figure img {
+    max-width: 143mm;
+    max-height: 92mm;
+    filter: none;
+    padding: 0;
+  }
+  article.md-typeset:has(#r22-data) figcaption {
+    font-size: 9pt;
+    margin-block: .1em;
+  }
+  article.md-typeset:has(#r22-data) :is(h1, h2, h3, h4) {
+    margin: .9em 0 .3em;
+    line-height: 1.4;
+  }
+  article.md-typeset:has(#r22-data) h1 { font-size: 21pt; margin-top: 0; }
+  article.md-typeset:has(#r22-data) h2 { font-size: 15pt; }
+  article.md-typeset:has(#r22-data) h3 { font-size: 12pt; }
+  article.md-typeset:has(#r22-data) h4 { font-size: 11pt; }
+  article.md-typeset:has(#r22-data) :is(h2, h3, h4)::before { content: none; }
+  article.md-typeset:has(#r22-data) mjx-container[display] { margin: .48em 0 !important; }
+  article.md-typeset:has(#r22-data) .md-button { font-size: 10pt; padding: .25em .6em; }
+}
+@media print {
+  article.md-typeset:has(#r22-data) .tabbed-set:has(img) + details {
+    break-inside: auto;
+    page-break-inside: auto;
+    overflow: visible;
+  }
+  article.md-typeset:has(#r22-data) figure figcaption {
+    font-style: normal;
+    color: #314657;
+    line-height: 1.45;
+  }
+  article.md-typeset:has(#r22-data) .tabbed-set:has(table) .tabbed-block::before {
+    display: block;
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #1c4860;
+    margin-bottom: 3pt;
+    break-after: avoid;
+  }
+  article.md-typeset:has(#r22-data) .tabbed-set:has(table) .tabbed-block {
+    &:nth-child(1)::before { content: "热力学基础"; }
+    &:nth-child(2)::before { content: "工质与相平衡"; }
+    &:nth-child(3)::before { content: "单级循环"; }
+    &:nth-child(4)::before { content: "功率与热负荷"; }
+    &:nth-child(5)::before { content: "吸收式与热泵"; }
+  }
+}
+@media print {
+  .md-main__inner:has(article #r22-data) { margin-top: 0; }
+  article.md-typeset:has(#r22-data) hr:has(+ #past-exams) { display: none; }
+  article.md-typeset:has(#r22-data) #exam-map + p { display: none; }
+  article.md-typeset:has(#r22-data) :is(#past-exams, #exam-map) + p + .md-typeset__scrollwrap table:not([class]) :is(td, th) {
+    padding-block: .23em;
+  }
+  article.md-typeset:has(#r22-data) #exam-map { margin-top: .5em; }
+}
