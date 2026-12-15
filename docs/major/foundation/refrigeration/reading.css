@@ -1,0 +1,120 @@
+/* Keep local print and small-screen adjustments inside this article. */
+article.md-typeset:has(#r22-data) table:not([class]) {
+  font-variant-numeric: tabular-nums;
+}
+@media screen and (max-width: 44.9375em) {
+  article.md-typeset:has(#r22-data) table:not([class]) {
+    font-size: .68rem;
+    line-height: 1.6;
+  }
+  article.md-typeset:has(#r22-data) table:not([class]) :is(th, td) {
+    min-width: 0;
+    font-size: .82rem;
+    padding: .56em .42em;
+  }
+  article.md-typeset:has(#r22-data) table:not([class]) th {
+    word-break: normal;
+  }
+  article.md-typeset:has(#r22-data) figure {
+    margin: 1em auto;
+  }
+  article.md-typeset:has(#r22-data) figure img {
+    width: 100%;
+  }
+  article.md-typeset:has(#r22-data) figcaption {
+    margin: .45em auto;
+    font-size: .76em;
+    line-height: 1.7;
+    text-align: left;
+    font-style: normal;
+  }
+  /* The global inline math scroll hint also counts invisible MathML. */
+  article.md-typeset:has(#r22-data) span.arithmatex {
+    display: inline;
+    overflow: visible;
+    vertical-align: baseline;
+  }
+  article.md-typeset:has(#r22-data) div.arithmatex > * {
+    padding-inline: 0;
+  }
+}
+@media screen and (max-width: 389px) {
+  article.md-typeset:has(#r22-data) .arithmatex {
+    font-size: .90em;
+  }
+}
+@media screen and (max-width: 350px) {
+  article.md-typeset:has(#r22-data) span.arithmatex {
+    display: inline-block;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+}
+@media print {
+  article.md-typeset:has(#r22-data) :is(figure, tr, summary, div.arithmatex) {
+    break-inside: avoid;
+  }
+  article.md-typeset:has(#r22-data) :is(h2, h3, h4, summary, .exam-tags) {
+    break-after: avoid;
+  }
+  article.md-typeset:has(#r22-data) figure img {
+    max-height: 128mm;
+    object-fit: contain;
+  }
+  article.md-typeset:has(#r22-data) .tabbed-set .tabbed-block {
+    display: block;
+  }
+  article.md-typeset:has(#r22-data) table:not([class]) :is(td, th) {
+    min-width: 0;
+    padding: .4em .5em;
+  }
+}
+/* Preserve every table cell and link when Material switches to phone width. */
+@media screen and (max-width: 36em) {
+  article.md-typeset:has(#r22-data) :is(#overview + .md-typeset__scrollwrap, .tabbed-set:has(a[href="#brayton"])) table:not([class]) {
+    display: block;
+    width: 100%;
+  }
+  article.md-typeset:has(#r22-data) :is(#overview + .md-typeset__scrollwrap, .tabbed-set:has(a[href="#brayton"])) :is(tbody, .md-typeset__table) {
+    display: block;
+    width: 100%;
+  }
+  article.md-typeset:has(#r22-data) :is(#overview + .md-typeset__scrollwrap, .tabbed-set:has(a[href="#brayton"])) thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  article.md-typeset:has(#r22-data) :is(#overview + .md-typeset__scrollwrap, .tabbed-set:has(a[href="#brayton"])) tbody tr {
+    display: grid;
+    padding: .5em .6em;
+    align-items: center;
+    gap: .25em .5em;
+    border-bottom: 1px solid var(--site-hairline);
+  }
+  article.md-typeset:has(#r22-data) :is(#overview + .md-typeset__scrollwrap, .tabbed-set:has(a[href="#brayton"])) table:not([class]) td {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  article.md-typeset:has(#r22-data) .tabbed-set:has(a[href="#brayton"]) {
+    & tbody tr { grid-template-columns: 1fr auto; }
+    & td:first-child { font-weight: 700; }
+    & td:nth-child(2), & td:nth-child(3) { grid-column: 1 / -1; }
+    & td:nth-child(2) { padding-block: .22em; }
+    & td:nth-child(3) { font-size: .78rem; }
+    & td:last-child { grid-area: 1 / 2; }
+    & td:last-child a::before { content: "§ "; }
+  }
+  article.md-typeset:has(#r22-data) #overview + .md-typeset__scrollwrap {
+    & tbody tr { grid-template-columns: 1fr auto auto; }
+    & td:first-child { grid-area: 1 / 1; font-weight: 700; }
+    & td:nth-child(2) { grid-area: 2 / 1 / 3 / -1; font-weight: 700; }
+    & td:nth-child(3) { grid-area: 3 / 1 / 4 / -1; }
+    & td:nth-child(4) { grid-area: 4 / 1; }
+    & td:nth-child(4)::before { content: "考试可能性　"; }
+    & td:nth-child(5) { grid-area: 4 / 2 / 5 / -1; }
+    & td:nth-child(6) { grid-area: 1 / 3; }
+  }
+}

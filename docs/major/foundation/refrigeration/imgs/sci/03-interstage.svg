@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 695" width="1000" height="695" data-output-profile="SCIENTIFIC_SCHEMATIC"><title>两级节流与中间完全冷却</title><desc>为什么高压级流量大于低压级流量。原理示意，非比例图。</desc>
+<g id="background" data-layer="background">
+<rect id="background-001" x="0" y="0" width="1000" height="695" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+</g>
+<g id="containers" data-layer="containers">
+</g>
+<g id="nodes" data-layer="nodes">
+<rect id="nodes-001" x="347.0" y="40" width="306" height="72" rx="5" fill="#fbede6" stroke="#233340" stroke-width="2.5"/>
+<rect id="nodes-002" x="347.0" y="580" width="306" height="72" rx="5" fill="#eaf3f8" stroke="#233340" stroke-width="2.5"/>
+<path id="nodes-003" d="M131 158 h48 l-48 48h48Z" fill="#ffffff" stroke="#233340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="nodes-004" d="M131 509 h48 l-48 48h48Z" fill="#ffffff" stroke="#233340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="nodes-005" cx="845" cy="154" r="43" stroke="#233340" fill="#ffffff" stroke-width="3"/>
+<circle id="nodes-006" cx="845" cy="496" r="43" stroke="#233340" fill="#ffffff" stroke-width="3"/>
+<rect id="nodes-007" x="383" y="224" width="234" height="238" rx="30" fill="#fff" stroke="#233340" stroke-width="2.8"/>
+<path id="nodes-008" d="M385 368 q29 -11 58 0 t58 0 t58 0 t56 0 V432Q615 460 588 460 H412 Q385 460 385 432Z" fill="#eaf3f8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="nodes-009" cx="413" cy="349" r="4.5" stroke="#71808a" fill="#ffffff" stroke-width="1.7"/>
+<circle id="nodes-010" cx="435" cy="332" r="4.5" stroke="#71808a" fill="#ffffff" stroke-width="1.7"/>
+<circle id="nodes-011" cx="458" cy="353" r="4.5" stroke="#71808a" fill="#ffffff" stroke-width="1.7"/>
+<circle id="nodes-012" cx="545" cy="342" r="4.5" stroke="#71808a" fill="#ffffff" stroke-width="1.7"/>
+<circle id="nodes-013" cx="572" cy="355" r="4.5" stroke="#71808a" fill="#ffffff" stroke-width="1.7"/>
+<circle id="nodes-014" cx="586" cy="327" r="4.5" stroke="#71808a" fill="#ffffff" stroke-width="1.7"/>
+</g>
+<g id="connectors" data-layer="connectors">
+<path id="connectors-001" d="M347.0 76h20l26.6 20 l26.6 -40 l26.6 40 l26.6 -40 l26.6 40 l26.6 -40 l26.6 40 l26.6 -40 l26.6 40 l26.6 -20h20" fill="none" stroke="#bf4625" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-002" d="M347.0 616h20l26.6 20 l26.6 -40 l26.6 40 l26.6 -40 l26.6 40 l26.6 -40 l26.6 40 l26.6 -40 l26.6 40 l26.6 -20h20" fill="none" stroke="#1168a4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-003" d="M811.675 181.09L829.52 113.924" fill="none" stroke="#233340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-004" d="M878.325 181.09L860.48 113.924" fill="none" stroke="#233340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-005" d="M811.675 523.09L829.52 455.924" fill="none" stroke="#233340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-006" d="M878.325 523.09L860.48 455.924" fill="none" stroke="#233340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-007" d="M845 76L653 76" fill="none" stroke="#bf4625" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-008" d="M347 76L155 76" fill="none" stroke="#bf4625" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-009" d="M155 76L155 158" fill="none" stroke="#bf4625" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-010" d="M155 206L155 287" fill="none" stroke="#233340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-011" d="M155 287L383 287" fill="none" stroke="#233340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-012" d="M845 378L617 378" fill="none" stroke="#bf4625" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-013" d="M845 453L845 378" fill="none" stroke="#bf4625" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-014" d="M845 616L845 539" fill="none" stroke="#1168a4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-015" d="M653 616L845 616" fill="none" stroke="#1168a4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-016" d="M155 616L347 616" fill="none" stroke="#1168a4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-017" d="M155 557L155 616" fill="none" stroke="#1168a4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-018" d="M500 491L155 491" fill="none" stroke="#1168a4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-019" d="M500 206L845 206" fill="none" stroke="#233340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-020" d="M845 111L845 76" fill="none" stroke="#bf4625" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-021" d="M500 224L500 206" fill="none" stroke="#233340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-022" d="M845 206L845 197" fill="none" stroke="#233340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-023" d="M500 462L500 491" fill="none" stroke="#1168a4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-024" d="M155 491L155 509" fill="none" stroke="#1168a4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="labels" data-layer="labels">
+<text id="labels-001" x="500" y="19" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">冷凝器</text>
+<text id="labels-002" x="500" y="674" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">蒸发器</text>
+<text id="labels-003" x="869" y="76" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">e</text>
+<text id="labels-004" x="131" y="76" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">d</text>
+<text id="labels-005" x="347" y="261" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">a</text>
+<text id="labels-006" x="653" y="351" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">b</text>
+<text id="labels-007" x="475" y="185" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">g</text>
+<text id="labels-008" x="525" y="508" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">f</text>
+<text id="labels-009" x="129" y="616" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">j</text>
+<text id="labels-010" x="870" y="616" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">c</text>
+<text id="labels-011" x="68" y="182" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">高压阀</text>
+<text id="labels-012" x="68" y="533" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">低压阀</text>
+<text id="labels-013" x="936" y="154" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">高压级</text>
+<text id="labels-014" x="936" y="496" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">低压级</text>
+<text id="labels-015" x="500" y="270" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">开式</text>
+<text id="labels-016" x="500" y="307" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">中冷器</text>
+<text id="labels-017" x="661" y="170" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">饱和蒸气</text>
+<text id="labels-018" x="295" y="450" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">饱和液体</text>
+<text id="labels-019" x="245" y="321" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">高压阀后</text>
+<text id="labels-020" x="769" y="335" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="25" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">低压级排气</text>
+<text id="labels-021" x="500" y="413" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">液相</text>
+<text id="labels-022" x="719" y="113" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="23" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">高压级流量</text>
+<text id="labels-023" x="252" y="579" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="23" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">低压级流量</text>
+</g>
+<g id="annotations" data-layer="annotations">
+<path id="annotations-001" d="M736.8399999999999 76.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-002" d="M238.84 76.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-003" d="M155.0 126.96000000000001 l6.559999999999999 -16.0 l-13.12 8.033683002406637e-16Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-004" d="M155.0 256.44 l6.559999999999999 -16.0 l-13.12 8.033683002406637e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-005" d="M281.88 287.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-006" d="M718.12 378.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-007" d="M845.0 405.68 l-6.5600000000000005 16.0 l13.12 8.033683002406637e-16Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-008" d="M845.0 567.64 l-6.5600000000000005 16.0 l13.12 8.033683002406637e-16Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-009" d="M761.1600000000001 616.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-010" d="M263.16 616.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-011" d="M155.0 596.0 l6.559999999999999 -16.0 l-13.12 8.033683002406637e-16Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-012" d="M312.28000000000003 491.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-013" d="M687.72 206.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="annotations-014" cx="845" cy="76" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-015" cx="155" cy="76" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-016" cx="347" cy="287" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-017" cx="653" cy="378" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-018" cx="500" cy="206" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-019" cx="500" cy="491" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-020" cx="155" cy="616" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-021" cx="845" cy="616" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+</g>
+</svg>

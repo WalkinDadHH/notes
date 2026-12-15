@@ -66,6 +66,7 @@
 ---
 
 !!! note "推荐阅读"
+    - [:material-snowflake: 制冷原理](major/foundation/refrigeration/index.md)
     - [:material-chart-bell-curve: 自动控制理论](major/foundation/automatic-control/index.md)
     - [:material-waves: 工程流体力学（甲）Ⅰ](major/foundation/fluid-mechanics/index.md)
     - [:material-pencil-outline: 常微分方程讲义](math/ode/index.md)

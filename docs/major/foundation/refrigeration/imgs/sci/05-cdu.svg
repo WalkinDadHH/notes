@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 445" width="1000" height="445" data-output-profile="SCIENTIFIC_SCHEMATIC"><title>冷板式液冷</title><desc>冷却水是否进入芯片冷板。原理示意，非比例图。</desc>
+<g id="background" data-layer="background">
+<rect id="background-001" x="0" y="0" width="1000" height="445" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+</g>
+<g id="containers" data-layer="containers">
+</g>
+<g id="nodes" data-layer="nodes">
+<rect id="nodes-001" x="406" y="70" width="188" height="296" rx="7" fill="#f4f7f8" stroke="#233340" stroke-width="2.6"/>
+<circle id="nodes-002" cx="304.5" cy="334" r="24" stroke="#233340" fill="#ffffff" stroke-width="2.7"/>
+<circle id="nodes-003" cx="725.0" cy="334" r="24" stroke="#233340" fill="#ffffff" stroke-width="2.7"/>
+<rect id="nodes-004" x="49" y="128" width="103" height="42" rx="5" fill="#eaf3f8" stroke="#233340" stroke-width="2"/>
+<rect id="nodes-005" x="49" y="197" width="103" height="42" rx="5" fill="#eaf3f8" stroke="#233340" stroke-width="2"/>
+<rect id="nodes-006" x="49" y="266" width="103" height="42" rx="5" fill="#eaf3f8" stroke="#233340" stroke-width="2"/>
+<rect id="nodes-007" x="847" y="145" width="120" height="147" rx="6" fill="#fbede6" stroke="#233340" stroke-width="2.5"/>
+</g>
+<g id="connectors" data-layer="connectors">
+<path id="connectors-001" d="M457 102v17l25 25l-25 25l-25 25l25 25l25 25l-25 25l-25 25l25 25v15" fill="none" stroke="#bf4625" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-002" d="M543 102v17l25 25l-25 25l-25 25l25 25l25 25l-25 25l-25 25l25 25v15" fill="none" stroke="#1168a4" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-003" d="M500 84L500 352" fill="none" stroke="#233340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-004" d="M481 157L518 157" fill="none" stroke="#233340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path id="connectors-005" d="M481 218L518 218" fill="none" stroke="#233340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path id="connectors-006" d="M481 279L518 279" fill="none" stroke="#233340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path id="connectors-007" d="M152 102L457 102" fill="none" stroke="#bf4625" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-008" d="M457 334L328.5 334" fill="none" stroke="#1168a4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-009" d="M280.5 334L100 334" fill="none" stroke="#1168a4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-010" d="M318.5 315L280.5 334L318.5 353" fill="none" stroke="#233340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-011" d="M543 102L907 102" fill="none" stroke="#bf4625" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-012" d="M907 334L749.0 334" fill="none" stroke="#1168a4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-013" d="M701.0 334L543 334" fill="none" stroke="#1168a4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-014" d="M739.0 315L701.0 334L739.0 353" fill="none" stroke="#233340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-015" d="M49 149h17v12h66v-12H73v-12h66v12h13" fill="none" stroke="#1168a4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-016" d="M49 218h17v12h66v-12H73v-12h66v12h13" fill="none" stroke="#1168a4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-017" d="M49 287h17v12h66v-12H73v-12h66v12h13" fill="none" stroke="#1168a4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-018" d="M49 149L49 334" fill="none" stroke="#1168a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-019" d="M49 334L100 334" fill="none" stroke="#1168a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-020" d="M152 287L152 102" fill="none" stroke="#bf4625" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-021" d="M152 124L152 102" fill="none" stroke="#bf4625" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-022" d="M858 153L858 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-023" d="M869 153L869 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-024" d="M880 153L880 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-025" d="M891 153L891 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-026" d="M902 153L902 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-027" d="M913 153L913 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-028" d="M924 153L924 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-029" d="M935 153L935 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-030" d="M946 153L946 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-031" d="M957 153L957 284" fill="none" stroke="#71808a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-032" d="M907 102V145L861 160H951V190H861V220H951V250H861V276L907 292V334" fill="none" stroke="#233340" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="labels" data-layer="labels">
+<text id="labels-001" x="304.5" y="382" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">二次泵</text>
+<text id="labels-002" x="304.5" y="68" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">45 °C</text>
+<text id="labels-003" x="304.5" y="297" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">35 °C</text>
+<text id="labels-004" x="304.5" y="205" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">二次侧</text>
+<text id="labels-005" x="304.5" y="244" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="23" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">机柜循环</text>
+<text id="labels-006" x="725.0" y="382" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">一次泵</text>
+<text id="labels-007" x="725.0" y="68" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">40 °C</text>
+<text id="labels-008" x="725.0" y="297" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">30 °C</text>
+<text id="labels-009" x="725.0" y="205" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">一次侧</text>
+<text id="labels-010" x="725.0" y="244" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="23" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">设施循环</text>
+<text id="labels-011" x="500" y="33" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">CDU</text>
+<text id="labels-012" x="500" y="403" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">板式换热器</text>
+<text id="labels-013" x="99" y="382" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">芯片冷板</text>
+<text id="labels-014" x="904" y="382" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">干冷器</text>
+</g>
+<g id="annotations" data-layer="annotations">
+<path id="annotations-001" d="M519.72 157.0 l-11.0 -4.51 l-0.0 9.02Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-002" d="M519.72 218.0 l-11.0 -4.51 l-0.0 9.02Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-003" d="M519.72 279.0 l-11.0 -4.51 l-0.0 9.02Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-004" d="M318.92 102.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-005" d="M381.86 334.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-006" d="M178.32 334.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-007" d="M740.6 102.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-008" d="M816.52 334.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-009" d="M610.52 334.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-010" d="M62.2 149.0 l-10.0 -4.1 l-0.0 8.2Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-011" d="M150.2 149.0 l-10.0 -4.1 l-0.0 8.2Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-012" d="M62.2 218.0 l-10.0 -4.1 l-0.0 8.2Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-013" d="M150.2 218.0 l-10.0 -4.1 l-0.0 8.2Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-014" d="M62.2 287.0 l-10.0 -4.1 l-0.0 8.2Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-015" d="M150.2 287.0 l-10.0 -4.1 l-0.0 8.2Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="annotations-016" cx="907" cy="218" r="47" stroke="#233340" fill="#ffffff" stroke-width="2.4"/>
+<path id="annotations-017" transform="rotate(0 907 218)" d="M907 218Q868 188 904 178Q918 176 907 218" fill="#8c9ca5" stroke="#233340" stroke-width="1.5"/>
+<path id="annotations-018" transform="rotate(120 907 218)" d="M907 218Q868 188 904 178Q918 176 907 218" fill="#8c9ca5" stroke="#233340" stroke-width="1.5"/>
+<path id="annotations-019" transform="rotate(240 907 218)" d="M907 218Q868 188 904 178Q918 176 907 218" fill="#8c9ca5" stroke="#233340" stroke-width="1.5"/>
+<circle id="annotations-020" cx="907" cy="218" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+</g>
+</svg>

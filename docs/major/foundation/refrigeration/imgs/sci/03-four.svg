@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 743" width="1000" height="743" data-output-profile="SCIENTIFIC_SCHEMATIC"><title>四种理论循环</title><desc>过冷和过热各移动哪个端点。原理示意，非比例图。</desc>
+<g id="background" data-layer="background">
+<rect id="background-001" x="0" y="0" width="1000" height="743" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+</g>
+<g id="containers" data-layer="containers">
+</g>
+<g id="nodes" data-layer="nodes">
+</g>
+<g id="connectors" data-layer="connectors">
+<path id="connectors-001" d="M59 320L457 320" fill="none" stroke="#233340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-002" d="M59 320L59 75" fill="none" stroke="#233340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-003" d="M94 299L160 144 C212 27 316 76 326 144Q341 217 339 263L338 299" fill="none" stroke="#71808a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-004" d="M339 263L387 144" fill="none" stroke="#233340" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-005" d="M387 144L160 144" fill="none" stroke="#bf4625" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-006" d="M160 144L160 263" fill="none" stroke="#233340" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-007" d="M160 263L339 263" fill="none" stroke="#1168a4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-008" d="M559 320L957 320" fill="none" stroke="#233340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-009" d="M559 320L559 75" fill="none" stroke="#233340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-010" d="M594 299L660 144 C712 27 816 76 826 144Q841 217 839 263L838 299" fill="none" stroke="#71808a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-011" d="M882 263L930 144" fill="none" stroke="#233340" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-012" d="M930 144L660 144" fill="none" stroke="#bf4625" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-013" d="M660 144L660 263" fill="none" stroke="#233340" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-014" d="M660 263L839 263" fill="none" stroke="#1168a4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-015" d="M839 263L882 263" fill="none" stroke="#1168a4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-016" d="M59 690L457 690" fill="none" stroke="#233340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-017" d="M59 690L59 445" fill="none" stroke="#233340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-018" d="M94 669L160 514 C212 397 316 446 326 514Q341 587 339 633L338 669" fill="none" stroke="#71808a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-019" d="M339 633L387 514" fill="none" stroke="#233340" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-020" d="M387 514L160 514" fill="none" stroke="#bf4625" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-021" d="M160 514L126 514" fill="none" stroke="#bf4625" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-022" d="M126 514L126 633" fill="none" stroke="#233340" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-023" d="M126 633L339 633" fill="none" stroke="#1168a4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-024" d="M559 690L957 690" fill="none" stroke="#233340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-025" d="M559 690L559 445" fill="none" stroke="#233340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-026" d="M594 669L660 514 C712 397 816 446 826 514Q841 587 839 633L838 669" fill="none" stroke="#71808a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-027" d="M882 633L930 514" fill="none" stroke="#233340" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-028" d="M930 514L660 514" fill="none" stroke="#bf4625" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-029" d="M660 514L626 514" fill="none" stroke="#233340" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-030" d="M626 514L626 633" fill="none" stroke="#233340" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-031" d="M626 633L839 633" fill="none" stroke="#1168a4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-032" d="M839 633L882 633" fill="none" stroke="#233340" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="labels" data-layer="labels">
+<text id="labels-001" x="24" y="29" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="32" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">a</text>
+<text id="labels-002" x="250" y="29" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="26" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">饱和循环</text>
+<text id="labels-003" x="30" y="79" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">lg p</text>
+<text id="labels-004" x="453" y="347" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="26" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">h</text>
+<text id="labels-005" x="145" y="287" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">5</text>
+<text id="labels-006" x="358" y="284" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">1</text>
+<text id="labels-007" x="406" y="125" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">2</text>
+<text id="labels-008" x="137" y="132" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">4</text>
+<text id="labels-009" x="524" y="29" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="32" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">b</text>
+<text id="labels-010" x="750" y="29" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="26" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">过热循环</text>
+<text id="labels-011" x="530" y="79" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">lg p</text>
+<text id="labels-012" x="953" y="347" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="26" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">h</text>
+<text id="labels-013" x="645" y="287" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">5</text>
+<text id="labels-014" x="901" y="284" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">1</text>
+<text id="labels-015" x="949" y="125" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">2</text>
+<text id="labels-016" x="821" y="286" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">0</text>
+<text id="labels-017" x="637" y="132" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">4</text>
+<text id="labels-018" x="24" y="399" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="32" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">c</text>
+<text id="labels-019" x="250" y="399" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="26" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">过冷循环</text>
+<text id="labels-020" x="30" y="449" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">lg p</text>
+<text id="labels-021" x="453" y="717" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="26" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">h</text>
+<text id="labels-022" x="139" y="657" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">5</text>
+<text id="labels-023" x="358" y="654" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">1</text>
+<text id="labels-024" x="406" y="495" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">2</text>
+<text id="labels-025" x="176" y="537" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">3</text>
+<text id="labels-026" x="103" y="502" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">4</text>
+<text id="labels-027" x="524" y="399" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="32" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">d</text>
+<text id="labels-028" x="750" y="399" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="26" font-weight="700" font-style="normal" fill="#000000" dominant-baseline="central">回热循环</text>
+<text id="labels-029" x="530" y="449" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="24" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">lg p</text>
+<text id="labels-030" x="953" y="717" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="26" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">h</text>
+<text id="labels-031" x="639" y="657" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">5</text>
+<text id="labels-032" x="901" y="654" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">1</text>
+<text id="labels-033" x="949" y="495" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">2</text>
+<text id="labels-034" x="676" y="537" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">3</text>
+<text id="labels-035" x="821" y="656" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">0</text>
+<text id="labels-036" x="603" y="502" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27.5" font-weight="400" font-style="italic" fill="#000000" dominant-baseline="central">4</text>
+</g>
+<g id="annotations" data-layer="annotations">
+<path id="annotations-001" d="M463.76 320.0 l-13.0 -5.33 l-0.0 10.66Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-002" d="M59.0 68.24 l-5.330000000000001 13.0 l10.66 6.527367439455392e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-003" d="M367.0723160770555 193.40404972563317 l-12.068953249126793 12.384424389950137 l12.167460048040013 4.907883044587564Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-004" d="M260.64 144.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-005" d="M160.0 214.2 l6.559999999999999 -16.0 l-13.12 8.033683002406637e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-006" d="M261.4 263.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="annotations-007" cx="160" cy="263" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-008" cx="339" cy="263" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-009" cx="387" cy="144" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-010" cx="160" cy="144" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<path id="annotations-011" d="M963.76 320.0 l-13.0 -5.33 l-0.0 10.66Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-012" d="M559.0 68.24 l-5.330000000000001 13.0 l10.66 6.527367439455392e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-013" d="M910.0723160770556 193.40404972563317 l-12.068953249126793 12.384424389950137 l12.167460048040013 4.907883044587564Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-014" d="M781.28 144.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-015" d="M660.0 214.2 l6.559999999999999 -16.0 l-13.12 8.033683002406637e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-016" d="M761.4000000000001 263.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-017" d="M867.6 263.0 l-12.0 -4.92 l-0.0 9.84Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="annotations-018" cx="660" cy="263" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-019" cx="882" cy="263" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-020" cx="930" cy="144" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-021" cx="839" cy="263" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-022" cx="660" cy="144" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<path id="annotations-023" d="M463.76 690.0 l-13.0 -5.33 l-0.0 10.66Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-024" d="M59.0 438.24 l-5.330000000000001 13.0 l10.66 6.527367439455392e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-025" d="M367.0723160770555 563.4040497256332 l-12.068953249126793 12.384424389950137 l12.167460048040013 4.907883044587564Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-026" d="M260.64 514.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-027" d="M136.07999999999998 514.0 l12.0 4.919999999999998 l-1.2050524503609955e-15 -9.84Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-028" d="M126.0 584.2 l6.559999999999999 -16.0 l-13.12 8.033683002406637e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-029" d="M245.07999999999998 633.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="annotations-030" cx="126" cy="633" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-031" cx="339" cy="633" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-032" cx="387" cy="514" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-033" cx="160" cy="514" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-034" cx="126" cy="514" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<path id="annotations-035" d="M963.76 690.0 l-13.0 -5.33 l-0.0 10.66Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-036" d="M559.0 438.24 l-5.330000000000001 13.0 l10.66 6.527367439455392e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-037" d="M910.0723160770556 563.4040497256332 l-12.068953249126793 12.384424389950137 l12.167460048040013 4.907883044587564Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-038" d="M781.28 514.0 l16.0 6.559999999999998 l-1.6067366004813274e-15 -13.12Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-039" d="M636.08 514.0 l12.0 4.919999999999998 l-1.2050524503609955e-15 -9.84Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-040" d="M626.0 584.2 l6.559999999999999 -16.0 l-13.12 8.033683002406637e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-041" d="M745.08 633.0 l-16.0 -6.56 l-0.0 13.12Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-042" d="M867.6 633.0 l-12.0 -4.92 l-0.0 9.84Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="annotations-043" cx="626" cy="633" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-044" cx="882" cy="633" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-045" cx="930" cy="514" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-046" cx="660" cy="514" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-047" cx="839" cy="633" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+<circle id="annotations-048" cx="626" cy="514" r="5" stroke="#233340" fill="#ffffff" stroke-width="2.6"/>
+</g>
+</svg>

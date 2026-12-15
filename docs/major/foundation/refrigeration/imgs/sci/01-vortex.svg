@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 339" width="1000" height="339" data-output-profile="SCIENTIFIC_SCHEMATIC"><title>逆流式涡流管</title><desc>外旋流与内旋流的流向。原理示意，非比例图。</desc>
+<g id="background" data-layer="background">
+<rect id="background-001" x="0" y="0" width="1000" height="339" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+</g>
+<g id="containers" data-layer="containers">
+<rect id="containers-001" x="171" y="106" width="661" height="128" rx="0" fill="#fafbfc" stroke="none" stroke-width="0"/>
+</g>
+<g id="nodes" data-layer="nodes">
+<rect id="nodes-001" x="155" y="99" width="607" height="14" rx="0" fill="#dae1e5" stroke="#233340" stroke-width="2"/>
+<rect id="nodes-002" x="150" y="106" width="22" height="38" rx="0" fill="#dae1e5" stroke="#233340" stroke-width="2"/>
+<rect id="nodes-003" x="155" y="227" width="607" height="14" rx="0" fill="#dae1e5" stroke="#233340" stroke-width="2"/>
+<rect id="nodes-004" x="150" y="196" width="22" height="38" rx="0" fill="#dae1e5" stroke="#233340" stroke-width="2"/>
+<path id="nodes-005" d="M222 114V36H276V114" fill="#ffffff" stroke="#233340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="nodes-006" d="M879 101L761 170L879 239Z" fill="#e2e8eb" stroke="#233340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="connectors" data-layer="connectors">
+<path id="connectors-001" d="M249 30L249 128" fill="none" stroke="#233340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-002" d="M879 170L950 170" fill="none" stroke="#233340" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-003" d="M233 132 H748 Q780 132 846 82H939" fill="none" stroke="#bf4625" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-004" d="M233 208 H748 Q780 208 846 258H939" fill="none" stroke="#bf4625" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-005" d="M743 139 Q706 170 638 170 H42" fill="none" stroke="#1168a4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-006" d="M291 114c55 18 55 94 0 112" fill="none" stroke="#71808a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path id="connectors-007" d="M374 114c55 18 55 94 0 112" fill="none" stroke="#71808a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path id="connectors-008" d="M457 114c55 18 55 94 0 112" fill="none" stroke="#71808a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path id="connectors-009" d="M540 114c55 18 55 94 0 112" fill="none" stroke="#71808a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path id="connectors-010" d="M623 114c55 18 55 94 0 112" fill="none" stroke="#71808a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path id="connectors-011" d="M706 114c55 18 55 94 0 112" fill="none" stroke="#71808a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path id="connectors-012" d="M460 285L460 181" fill="none" stroke="#71808a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-013" d="M611 67L611 122" fill="none" stroke="#71808a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-014" d="M163 282L163 247" fill="none" stroke="#71808a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="connectors-015" d="M849 283L870 242" fill="none" stroke="#71808a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="labels" data-layer="labels">
+<text id="labels-001" x="365" y="48" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="26" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">切向喷嘴</text>
+<text id="labels-002" x="87" y="134" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">冷流</text>
+<text id="labels-003" x="917" y="44" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">热流</text>
+<text id="labels-004" x="465" y="310" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">内层回流</text>
+<text id="labels-005" x="615" y="43" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">外层旋流</text>
+<text id="labels-006" x="163" y="309" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">冷孔板</text>
+<text id="labels-007" x="848" y="309" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, serif" font-size="27" font-weight="400" font-style="normal" fill="#000000" dominant-baseline="central">调节阀</text>
+</g>
+<g id="annotations" data-layer="annotations">
+<path id="annotations-001" d="M249.0 125.53999999999999 l6.559999999999999 -16.0 l-13.12 8.033683002406637e-16Z" fill="#233340" stroke="#233340" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-002" d="M367.36 132.0 l-18.0 -7.38 l-0.0 14.76Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-003" d="M609.36 132.0 l-18.0 -7.38 l-0.0 14.76Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-004" d="M942.36 82.0 l-18.0 -7.38 l-0.0 14.76Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-005" d="M367.36 208.0 l-18.0 -7.38 l-0.0 14.76Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-006" d="M609.36 208.0 l-18.0 -7.38 l-0.0 14.76Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-007" d="M942.36 258.0 l-18.0 -7.38 l-0.0 14.76Z" fill="#bf4625" stroke="#bf4625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-008" d="M48.16 170.0 l17.0 6.969999999999998 l-1.7071576380114102e-15 -13.94Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-009" d="M335.16 170.0 l17.0 6.969999999999998 l-1.7071576380114102e-15 -13.94Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="annotations-010" d="M531.16 170.0 l17.0 6.969999999999998 l-1.7071576380114102e-15 -13.94Z" fill="#1168a4" stroke="#1168a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

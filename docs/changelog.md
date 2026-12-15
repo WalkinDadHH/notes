@@ -6,7 +6,9 @@
 
 ## 2026
 
+- `12-15` [自动控制理论](major/foundation/automatic-control/index.md)整篇重写了一遍，每节先讲为什么、再讲公式、最后一步步算例题。11 张图全部用 Python 按题目参数重画，奈氏图每一幅都验算过稳不稳定。
 - `12-15` [自动控制理论](major/foundation/automatic-control/index.md#ch5) 补齐伯德图的相频曲线、阻尼比与谐振峰的关系，以及[题 5-11](major/foundation/automatic-control/index.md#nyquist) 十幅奈氏图的穿越计数。新增题 4-6 和由图反求传递函数的自测题。
+- `12-14` 加了[制冷原理讲义](major/foundation/refrigeration/index.md)。三届回忆卷按题号链接到各节，3 kW 房间空调器的课堂版和回忆版分开算了。
 - `12-14` 加了[自动控制理论讲义](major/foundation/automatic-control/index.md)。[期末考试范围](major/foundation/automatic-control/index.md#scope)列明第五章必考内容、第六章计算要求和不考范围。重绘了 10 幅图。[题 5-12](major/foundation/automatic-control/index.md#fig-5-4) 可调节增益，对照奈氏图和伯德图判断稳定性。
 - `12-10` 传热学讲义正文里不考的内容也标灰了，考过的照常显示
 - `12-10` 传热学讲义的“不考范围”都补上了节标题，不用再对着教材目录查节号
