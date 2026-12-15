@@ -6,6 +6,7 @@
 
 ## 2026
 
+- `12-15` [制冷原理](major/foundation/refrigeration/index.md)每章开头先讲清楚这一章在干嘛，难懂的地方补了大白话解释。压焓图、温熵图、相图都按真实物性重画了。
 - `12-15` [制冷原理](major/foundation/refrigeration/index.md#conditions)用三组压焓图说明蒸发温度和冷凝温度怎样影响冷量与功率。[3 kW 房间空调器](major/foundation/refrigeration/index.md#r22-data)补了查表数据、可打印的作图练习和两套解答。
 - `12-15` [自动控制理论](major/foundation/automatic-control/index.md)整篇重写了一遍，每节先讲为什么、再讲公式、最后一步步算例题。11 张图全部用 Python 按题目参数重画，奈氏图每一幅都验算过稳不稳定。
 - `12-15` [自动控制理论](major/foundation/automatic-control/index.md#ch5) 补齐伯德图的相频曲线、阻尼比与谐振峰的关系，以及[题 5-11](major/foundation/automatic-control/index.md#nyquist) 十幅奈氏图的穿越计数。新增题 4-6 和由图反求传递函数的自测题。
