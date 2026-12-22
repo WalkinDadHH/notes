@@ -3564,6 +3564,8 @@ $V_0$ 是原流速。水中 $c$ 约 $1000\ \mathrm{m/s}$ 量级，所以 $V_0=1\
 !!! warning "提纲未列"
     这部分课上讲过（作业 ⑨），但**期末复习提纲没有列出**。时间紧可以跳过，只看回忆卷那道题的思路。
 
+    甲Ⅱ 会正式考这部分，完整内容见[甲Ⅱ 讲义第七章](../fluid-mechanics-2/index.md#ch7)。
+
 **声速与马赫数**：小扰动在气体中传播的速度 $a=\sqrt{(\partial p/\partial\rho)_s}=\sqrt{\gamma_gRT}$；$\mathrm{Ma}=V/a$。$\mathrm{Ma}<1$ 亚声速，$=1$ 声速，$>1$ 超声速。
 
 **等熵关系**：$p/\rho^{\gamma_g}=$ 常数，$\dfrac{T_2}{T_1}=\left(\dfrac{p_2}{p_1}\right)^{(\gamma_g-1)/\gamma_g}$。
