@@ -54,6 +54,31 @@ def summer(ax, x, y, r=0.22):
     ax.plot([x - d, x + d], [y + d, y - d], color=INK, lw=1.0)
 
 
+def fig_poles():
+    """极点位置与脉冲响应形状。"""
+    t = np.linspace(0, 6, 800)
+    cases = [("$-1$", np.exp(-t), BLUE, "平稳衰减"),
+             ("$-4$", np.exp(-4 * t), BLUE, "离虚轴远，衰减更快"),
+             (r"$-0.5\pm 4j$", np.exp(-0.5 * t) * np.sin(4 * t), BLUE, "边振荡边衰减"),
+             (r"$\pm 4j$", np.sin(4 * t), ORANGE, "一直振荡，临界稳定"),
+             (r"$0.3\pm 4j$", np.exp(0.3 * t) * np.sin(4 * t), RED, "越振越大，不稳定"),
+             ("$0.3$", np.exp(0.3 * t), RED, "越来越大，不稳定")]
+    fig, axes = plt.subplots(2, 3, figsize=(9.6, 5.4))
+    for ax, (name, y, c, note) in zip(axes.flat, cases):
+        m = max(1.0, np.abs(y).max())
+        ax.plot(t, y / m, color=c, lw=2)
+        ax.axhline(0, color=MUTED, lw=0.8)
+        ax.set_ylim(-1.15, 1.15)
+        ax.set_xlim(0, 6)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.spines["bottom"].set_visible(False)
+        ax.set_title("极点 " + name, fontsize=14)
+        ax.text(3, -1.32, note, ha="center", va="top", fontsize=13, color=c)
+    fig.subplots_adjust(hspace=0.55, wspace=0.18)
+    save(fig, out("00-poles.svg"))
+
+
 def fig_feedback():
     fig, ax = plt.subplots(figsize=(8.2, 2.9))
     clean_axes(ax)
@@ -546,6 +571,7 @@ def fig_compensation():
 
 
 if __name__ == "__main__":
+    fig_poles()
     fig_feedback()
     fig_mason()
     fig_step()

@@ -211,6 +211,69 @@ def tag(ax, x, y, t, fs=12, color=INK):
             bbox=dict(boxstyle="circle,pad=0.12", fc="white", ec=color, lw=1.0))
 
 
+# ============================================================ 第零章
+def fig_heating():
+    """1 kg 水在 1 atm 下加热：温度–焓。"""
+    p0 = 101325
+    h20 = P("H", "T", 20 + K0, "P", p0, "Water") / 1e3
+    hf = P("H", "P", p0, "Q", 0, "Water") / 1e3
+    hg = P("H", "P", p0, "Q", 1, "Water") / 1e3
+    hs = np.linspace(hg, hg + 240, 40)
+    Ts = [P("T", "P", p0, "H", x * 1e3, "Water") - K0 for x in hs[1:]]
+    fig, ax = plt.subplots(figsize=(8.6, 4.6))
+    ax.plot([h20, hf], [20, 100], color=BLUE, lw=2.6)
+    ax.plot([hf, hg], [100, 100], color=ORANGE, lw=2.6)
+    ax.plot(hs, [100] + Ts, color=RED, lw=2.6)
+    dot(ax, hf, 100)
+    dot(ax, hg, 100)
+    ax.text(40, 122, "过冷液\n（没沸腾）", color=BLUE, fontsize=12.5, ha="left", va="center")
+    ax.text((hf + hg) / 2, 107, "湿蒸气：温度不变，液体逐渐变成蒸气", color=ORANGE, fontsize=12.5, ha="center", va="bottom")
+    ax.text(hg + 60, 172, "过热蒸气", color=RED, fontsize=12.5, ha="right", va="center")
+    ax.annotate("饱和液\n干度 0", (hf, 100), (hf + 210, 72), fontsize=12, ha="center", va="center",
+                arrowprops=dict(arrowstyle="-", color=MUTED, shrinkB=4))
+    ax.annotate("饱和蒸气\n干度 1", (hg, 100), (hg - 210, 72), fontsize=12, ha="center", va="center",
+                arrowprops=dict(arrowstyle="-", color=MUTED, shrinkB=4))
+    y = 32
+    arrow(ax, (hf, y), (hg, y), color=INK, lw=1.2, style="<|-|>")
+    ax.text((hf + hg) / 2, y + 3, f"汽化潜热 {hg - hf:.0f} kJ/kg", fontsize=12, ha="center", va="bottom")
+    for x in (hf, hg):
+        ax.plot([x, x], [10, 98], color=MUTED, lw=0.8, ls=":", zorder=0)
+    ax.set_xlim(0, 3000)
+    ax.set_ylim(10, 220)
+    ax.set_xlabel("比焓 $h$ / (kJ/kg)")
+    ax.set_ylabel("温度 $t$ / ℃")
+    save(fig, out("00-heating.svg"))
+
+
+def fig_ph_guide():
+    """压焓图三个区 + 饱和循环四个过程（R134a，0/40 ℃）。"""
+    fl = "R134a"
+    s1 = State(fl, T=0, Q=1)
+    s4 = State(fl, T=40, Q=0)
+    s2 = State(fl, P=s4.p, S=s1.s)
+    fig, ax = plt.subplots(figsize=(8.6, 5.4))
+    ph_axes(ax)
+    draw_dome_ph(ax, fl, -35)
+    hh, pp = isentrope_ph(fl, s1.s, s1.p, s4.p)
+    path(ax, hh, pp, color=INK, lw=2.4)
+    path(ax, [s2.h, s4.h], [s4.p, s4.p], color=RED, lw=2.4)
+    path(ax, [s4.h, s4.h], [s4.p, s1.p], color=INK, lw=2.4)
+    path(ax, [s4.h, s1.h], [s1.p, s1.p], color=BLUE, lw=2.4)
+    for h_, p_, t, dx in ((s1.h, s1.p, "1", 8), (s2.h, s4.p, "2", 8), (s4.h, s4.p, "4", -8), (s4.h, s1.p, "5", -8)):
+        dot(ax, h_, p_)
+        ax.text(h_ + dx, p_, t, fontsize=14, ha="center", va="center")
+    ax.text(335, s4.p * 1.1, "冷凝：放热", color=RED, fontsize=12.5, ha="center", va="bottom")
+    ax.text(328, s1.p * 0.9, "蒸发：吸热制冷", color=BLUE, fontsize=12.5, ha="center", va="top")
+    ax.text(s4.h + 6, 0.56, "节流：焓不变", fontsize=12.5, ha="left", va="center")
+    ax.text(436, 0.56, "压缩：耗功", fontsize=12.5, ha="left", va="center")
+    ax.text(182, 1.5, "过冷液", color=MUTED, fontsize=13, ha="center")
+    ax.text(365, 2.1, "气液混合区", color=MUTED, fontsize=13, ha="center")
+    ax.text(465, 1.5, "过热蒸气", color=MUTED, fontsize=13, ha="center")
+    ax.set_xlim(150, 500)
+    ax.set_ylim(0.1, 5.2)
+    save(fig, out("00-ph.svg"))
+
+
 # ============================================================ 第一章
 def fig_ts():
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.3), sharey=True)
@@ -1057,6 +1120,8 @@ def fig_cdu():
 
 
 if __name__ == "__main__":
+    fig_heating()
+    fig_ph_guide()
     fig_ts()
     fig_vortex()
     fig_phase()

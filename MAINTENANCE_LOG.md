@@ -1,5 +1,20 @@
 # Maintenance Log
 
+## 2026-12-22 — 制冷和自控讲义补零基础内容，分“第一次学”和“考前复习”两条路线
+
+Scope: 制冷原理、自动控制理论两页，imgs/00-*.svg 三张新图，scripts/figures/refrigeration.py、automatic_control.py，notes-guide.md，更新记录。
+
+Changed:
+- 两页开头各加“怎么用这份讲义”，用标签页分两条路线。考情标签、公式速查、真题索引保留不动。
+- 两页各加第零章（零基础预备）、本章自测和名词小词典。制冷讲饱和、干度、焓、熵、查表、压焓图和一道完整的 R134a 计算；自控讲复数、指数、拉氏变换、极点、反馈、分贝。
+- 正文补推导台阶和入门例子：制冷的 1.3、1.5、1.6、2.1、2.5、3.1、3.2、3.5、4.1、5.3；自控的传递函数、梅森公式、劳斯表、稳态误差、根轨迹、频率特性、伯德图、奈氏判据、裕度。
+- 制冷第一至五章、自控第二至六章末尾各加带答案的“学完检验”。
+- 修复制冷页手机上被行内长公式撑宽的问题，以前的检查脚本漏报了这一类。
+
+Why: 所有者要求讲义能让没听过课的零基础读者看完就去考试，同时保留考前复习功能。
+
+Validation: 新增例题的数值用 Python 或 CoolProp 验算。validate-mkdocs.sh 通过，页内锚点无断链，无残留标记。390 px（折叠块全展开）和 1440 px 下检查超宽公式与横向溢出。没有请零基础读者实际试读。
+
 ## 2026-12-22 — 自动部署改由 GitHub Actions 完成
 
 Scope: `.github/workflows/deploy.yml`、`scripts/sync-notes.sh`、`.claude/settings.local.json` 的 Stop 钩子、`requirements.txt`、CLAUDE.md、README.md、SKILL.md、notes-guide.md。
@@ -11,7 +26,7 @@ Changed:
 
 Why: 所有者要求修好自动部署。原钩子写死了 Mac 的 mkdocs 路径，在 Linux 环境里执行时找不到，导致只推送、不发布；而且 Mac 连 GitHub 不稳定，失败后没有提示。
 
-Validation: 见本次推送触发的 Actions 运行记录，并核对线上页面。
+Validation: 推送 2986c26 触发 Actions 运行 51072148549，1 分 8 秒成功，gh-pages 更新为 8cfd47e。Stop 钩子调用新脚本的完整流程尚未单独核对。
 
 ## 2026-12-22 — 制冷讲义补卷面答案和第九题步骤，修复漏部署
 

@@ -6,6 +6,7 @@
 
 ## 2026
 
+- `12-22` [制冷原理](major/foundation/refrigeration/index.md#how-to)和[自动控制理论](major/foundation/automatic-control/index.md#how-to)都加了第零章，没听过课也能从头看。开头分了“第一次学”和“考前复习”两条路线，每章末尾有几道带答案的小题，学完可以自己检查一下。
 - `12-22` [制冷原理](major/foundation/refrigeration/index.md)补了三道简答题的完整写法和[第九题的通用步骤](major/foundation/refrigeration/index.md#real)，[两级和双效吸收](major/foundation/refrigeration/index.md#effect)加了一张对比图。之前这一页一直没发布成功，现在能打开了。
 - `12-15` [制冷原理](major/foundation/refrigeration/index.md)的例题都补了一段“思路”，先说为什么这么算。R134a 三张工况图也换成和其他图同一风格。[自动控制理论](major/foundation/automatic-control/index.md)里的长公式拆成了几行，手机上不用左右划了。
 - `12-15` [制冷原理](major/foundation/refrigeration/index.md)每章开头先讲清楚这一章在干嘛，难懂的地方补了大白话解释。压焓图、温熵图、相图都按真实物性重画了。
