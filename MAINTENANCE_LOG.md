@@ -1,5 +1,32 @@
 # Maintenance Log
 
+## 2026-12-22 — 制冷讲义补卷面答案和第九题步骤，修复漏部署
+
+Scope: 制冷原理单页、refrigeration/imgs/04-effect.svg、scripts/figures/refrigeration.py、更新记录、gh-pages 部署。
+
+Changed:
+- 新增三道简答的完整卷面写法：25–26 第 3 题（逆卡诺与洛伦茨）、24–25 第 6 题（复叠式）、23–24 第 6 题（两级与双效）。
+- 3.5 节新增“第九题的通用步骤”八步。
+- 2.3、2.4、2.6、3.3、4.1、4.3、4.4、5.2～5.5 各节开头补直观解释。
+- 新增两级吸收与双效吸收对比图 04-effect.svg（fig_effect()）。资料说明更正 R134a 三张图的来源。
+- 部署：12-15 16:18 之后的提交都没有发布到 gh-pages，制冷页线上一直是 404。改从 Mac 上手动执行 mkdocs gh-deploy。
+
+Why: 所有者反映线上看不到制冷讲义，并要求继续改进。漏部署的原因是 Stop 钩子写死了 Mac 的 mkdocs 路径，而会话的钩子在 Linux 环境里执行，那里没有这个文件，所以只提交、推送了源文件。钩子尚未修改。
+
+Validation: validate-mkdocs.sh 通过，裸 $ 为 0，页内锚点无断链。390 px（折叠块全展开）和 1440 px 下无横向溢出、无超宽公式。
+
+## 2026-12-15 — 讲解视频制作流程整理成项目 skill
+
+Scope: `.claude/skills/explainer-video/SKILL.md`
+
+Changed:
+- 新增项目 skill `explainer-video`，把传热学讲解视频的 manimgl 管线写成步骤：写配音稿（`script.py` 格式）、建项目（`newproj.sh`/`port.sh`）、配音队列（`tts_queue.sh`）、`scenes.py` 写法和 `gl_base.py` 接口、草稿与抽帧检查（`render.sh draft`、`sheet.sh`）、4K 成片与混音（`final_queue.sh`、`finish.sh`）、成片 QC、`publish.py` 发布进讲义。
+- 记录了 Mac/Linux 分工、必须带 BGM 和音效、Fish S2 Pro 仅限非商用，以及 manimgl 的两个坑（`\!`、“结”字）。
+
+Why: 所有者要求把目前的视频制作流程总结成 skill，下次做视频直接照着走。
+
+Validation: 对照 `wip-videos/glkit/` 各脚本的用法和参数逐条核对。没有拿新视频完整跑一遍。注意 `.claude/skills/` 目前没有进 Git。
+
 ## 2026-12-15 — 制冷例题补解题思路，R134a 工况图重画，两页手机排版检查
 
 Scope: 制冷原理、自动控制理论两页，refrigeration/imgs，scripts/figures/figstyle.py、refrigeration.py，更新记录。

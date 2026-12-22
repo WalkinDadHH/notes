@@ -828,6 +828,65 @@ def fig_absorb():
     save(fig, out("04-absorb.svg"))
 
 
+def _box(ax, x, y, text, color, fc, w=2.5, h=0.95):
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h,
+                                boxstyle="round,pad=0,rounding_size=0.08",
+                                fc=fc, ec=color, lw=1.6, zorder=3))
+    ax.text(x, y, text, ha="center", va="center", fontsize=13, color=INK, zorder=4)
+
+
+def fig_effect():
+    """两级吸收（分段升压）与双效吸收（热量再用一次）。"""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 6.2))
+    for ax in (a, b):
+        clean_axes(ax)
+        ax.set_xlim(-0.6, 8.6)
+        ax.set_ylim(-1.5, 8.2)
+    # (a) 两级：横线是压力等级
+    a.text(-0.4, 7.7, "(a) 两级吸收：分两段升压", fontsize=14, ha="left")
+    for y, t in ((0, "蒸发\n压力"), (3, "中间\n压力"), (6, "冷凝\n压力")):
+        a.plot([0.7, 8.4], [y, y], color=MUTED, lw=0.9, ls=":", zorder=0)
+        a.text(0.5, y, t, ha="right", va="center", fontsize=11.5, color=MUTED)
+    _box(a, 2.6, 0, "低压吸收器", BLUE, BLUE_FILL)
+    _box(a, 2.6, 3, "低压发生器", RED, RED_FILL)
+    _box(a, 6.6, 3, "高压吸收器", BLUE, BLUE_FILL)
+    _box(a, 6.6, 6, "高压发生器", RED, RED_FILL)
+    arrow(a, (2.6, 0.5), (2.6, 2.5), lw=2, ms=16)
+    a.text(2.8, 1.5, "泵送溶液", fontsize=11.5, va="center")
+    arrow(a, (3.87, 3), (5.33, 3), color=RED, lw=2, ms=16)
+    a.text(4.6, 3.2, "蒸气", fontsize=11.5, color=RED, ha="center")
+    arrow(a, (6.6, 3.5), (6.6, 5.5), lw=2, ms=16)
+    a.text(6.8, 4.5, "泵送溶液", fontsize=11.5, va="center")
+    arrow(a, (5.33, 6), (3.6, 6), color=RED, lw=2, ms=16)
+    a.text(3.5, 6, "去冷凝器", fontsize=12, color=RED, ha="right", va="center",
+           bbox=dict(fc="white", ec="none", pad=1.5))
+    arrow(a, (5.6, 0), (3.87, 0), color=BLUE, lw=2, ms=16)
+    a.text(5.7, 0, "蒸发器来汽", fontsize=12, color=BLUE, ha="left", va="center",
+           bbox=dict(fc="white", ec="none", pad=1.5))
+    heat(a, (2.6, 4.7), (2.6, 3.55), RED)
+    a.text(2.6, 4.85, "低温热源", fontsize=12, color=RED, ha="center")
+    heat(a, (6.6, 7.55), (6.6, 6.55), RED)
+    a.text(6.95, 7.1, "低温热源", fontsize=12, color=RED, ha="left", va="center")
+    # (b) 双效：一份外热用两次
+    b.text(-0.4, 7.7, "(b) 双效吸收：一份热用两次", fontsize=14, ha="left")
+    _box(b, 2.6, 5.6, "高温发生器", RED, RED_FILL)
+    _box(b, 2.6, 2.7, "低温发生器", ORANGE, "#fff1e5")
+    _box(b, 6.8, 2.7, "冷凝器", BLUE, BLUE_FILL, w=2.0)
+    heat(b, (0.0, 5.6), (1.3, 5.6), RED)
+    b.text(0.1, 6.25, "外部热源", fontsize=12, color=RED, ha="center")
+    arrow(b, (2.6, 5.1), (2.6, 3.2), color=RED, lw=2, ms=16)
+    b.text(2.85, 4.15, "第一股蒸气，在下面\n凝结，放出的热再用一次", fontsize=11.5,
+           color=RED, va="center", ha="left")
+    arrow(b, (3.87, 2.85), (5.78, 2.85), color=ORANGE, lw=2, ms=16)
+    b.text(4.82, 3.05, "第二股蒸气", fontsize=11.5, color=ORANGE, ha="center")
+    pipe(b, [(2.6, 2.22), (2.6, 1.2), (6.8, 1.2), (6.8, 2.2)], color=INK, lw=2,
+         arrows=[(1, 0.5)])
+    b.text(4.7, 0.85, "第一股蒸气凝成的水", fontsize=11.5, ha="center", va="top")
+    b.text(4.0, -0.6, "两股制冷剂都去蒸发器制冷", fontsize=12.5, ha="center", color=BLUE)
+    fig.subplots_adjust(wspace=0.04)
+    save(fig, out("04-effect.svg"))
+
+
 # ============================================================ 第五章
 def fig_co2():
     fl = "CO2"
@@ -1012,6 +1071,7 @@ if __name__ == "__main__":
     fig_r134a()
     fig_twoph()
     fig_absorb()
+    fig_effect()
     fig_co2()
     fig_air()
     fig_cdu()
