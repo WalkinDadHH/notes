@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/book.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -30,10 +30,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -50,7 +50,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2681,8 +2681,8 @@
 <li><strong>期末考试</strong>：问答题加计算题，概念题可能以填空形式出现。开卷还是闭卷还没定。</li>
 </ul>
 </div>
-<p>这门课只回答一个问题：<strong>一个带反馈的系统，会不会乱晃、能不能跟得上、最后准不准。</strong>前三章用时间（阶跃响应、劳斯表）来回答，第四章看参数变了极点怎么走（根轨迹），第五章换成频率的角度（伯德图、奈氏图），第六章讲怎么改造一个不合格的系统。</p>
-<p>整门课的主线可以压成一句话：<strong>闭环极点决定一切，而闭环极点藏在 <span class="arithmatex">\(1+L(s)=0\)</span> 里。</strong>劳斯判据、根轨迹、奈氏判据，都是在不直接解方程的前提下，想办法看出这个方程的根在哪。</p>
+<p>这门课只回答一个问题：**一个带反馈的系统，会不会乱晃、能不能跟得上、最后准不准。**前三章用时间（阶跃响应、劳斯表）来回答，第四章看参数变了极点怎么走（根轨迹），第五章换成频率的角度（伯德图、奈氏图），第六章讲怎么改造一个不合格的系统。</p>
+<p>整门课的主线可以压成一句话：**闭环极点决定一切，而闭环极点藏在 <span class="arithmatex">\(1+L(s)=0\)</span> 里。**劳斯判据、根轨迹、奈氏判据，都是在不直接解方程的前提下，想办法看出这个方程的根在哪。</p>
 <hr>
 <h2 id="scope">期末考试范围与重点<a class="headerlink" href="#scope" title="Permanent link">¶</a></h2>
 <p><span class="exam-tag exam-tag--must">必考</span> <strong>第五章　<a href="#ch5">频域分析法</a></strong>。12 月 2 日课上老师的原话是“这些都是必考的点”：</p>
@@ -3119,7 +3119,7 @@
 <h3 id="model">控制系统的微分方程与传递函数<a class="headerlink" href="#model" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：会建模</span></div>
 
-<p><strong>为什么要传递函数？</strong>微分方程不好算，拉氏变换把“求导”变成“乘 <span class="arithmatex">\(s\)</span>”，微分方程就成了代数方程。输出和输入之比 <span class="arithmatex">\(G(s)=C(s)/R(s)\)</span> 只跟系统本身有关，这就是传递函数。</p>
+<p>**为什么要传递函数？**微分方程不好算，拉氏变换把“求导”变成“乘 <span class="arithmatex">\(s\)</span>”，微分方程就成了代数方程。输出和输入之比 <span class="arithmatex">\(G(s)=C(s)/R(s)\)</span> 只跟系统本身有关，这就是传递函数。</p>
 <p>以水箱为例。截面积 <span class="arithmatex">\(A\)</span>，液位 <span class="arithmatex">\(h\)</span>，进水 <span class="arithmatex">\(q_i\)</span>，出水 <span class="arithmatex">\(q_o\)</span>。水箱里水的增加速度 = 进水 − 出水；出水和液位近似成正比，<span class="arithmatex">\(q_o=h/R_h\)</span>（<span class="arithmatex">\(R_h\)</span> 叫液阻）：</p>
 <div class="arithmatex">\[
 \begin{gathered}
@@ -3438,7 +3438,7 @@ M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}.
 <li>这些公式只适用于<strong>标准二阶、分子是常数</strong>的情况。分子有零点时会变，见题 3-4。</li>
 </ul>
 </div>
-<p><strong>往年回忆题 · 超调能否小于 5%？</strong>闭环特征式 <span class="arithmatex">\(s^2+20s+1000\)</span>，分子是常数。</p>
+<p>**往年回忆题 · 超调能否小于 5%？**闭环特征式 <span class="arithmatex">\(s^2+20s+1000\)</span>，分子是常数。</p>
 <p>对照标准形式：<span class="arithmatex">\(\omega_n^2=1000\)</span>，<span class="arithmatex">\(2\zeta\omega_n=20\)</span>，所以 <span class="arithmatex">\(\zeta\omega_n=10\)</span>，<span class="arithmatex">\(\zeta=10/\sqrt{1000}\approx0.316\)</span>，<span class="arithmatex">\(\omega_d=\sqrt{1000-100}=30\)</span>。</p>
 <div class="arithmatex">\[
 M_p=e^{-\pi\cdot0.316/0.949}=e^{-\pi/3}\approx35.1\%.
@@ -3490,9 +3490,9 @@ s^2+(0.8+25K_1K_t)s+25K_1.
 
 <p><strong>稳定的充要条件</strong>：闭环特征方程的根全部在左半平面（实部为负）。</p>
 <p>问题是高阶方程不好解。劳斯判据的作用是：<strong>不解方程，只用系数就能数出右半平面有几个根。</strong></p>
-<p><strong>第一步：写对特征方程。</strong>单位负反馈 <span class="arithmatex">\(L=N/D\)</span> 时，特征方程是 <span class="arithmatex">\(D+N=0\)</span>（不是 <span class="arithmatex">\(D=0\)</span>）。</p>
-<p><strong>第二步：快速初筛。</strong>系数有正有负，或者缺项（某次幂系数为 0），一定不稳定。全正只是必要条件。</p>
-<p><strong>第三步：列劳斯表。</strong>前两行直接抄系数（隔一个取一个），后面每行用“交叉相乘”算：</p>
+<p>**第一步：写对特征方程。**单位负反馈 <span class="arithmatex">\(L=N/D\)</span> 时，特征方程是 <span class="arithmatex">\(D+N=0\)</span>（不是 <span class="arithmatex">\(D=0\)</span>）。</p>
+<p>**第二步：快速初筛。**系数有正有负，或者缺项（某次幂系数为 0），一定不稳定。全正只是必要条件。</p>
+<p>**第三步：列劳斯表。**前两行直接抄系数（隔一个取一个），后面每行用“交叉相乘”算：</p>
 <table>
 <thead>
 <tr>
@@ -3535,7 +3535,7 @@ s^2+(0.8+25K_1K_t)s+25K_1.
 </tr>
 </tbody>
 </table>
-<p><strong>第四步：看第一列。</strong>全正则稳定；变号几次，右半平面就有几个根。</p>
+<p>**第四步：看第一列。**全正则稳定；变号几次，右半平面就有几个根。</p>
 <div class="admonition key-point">
 <p class="admonition-title">三阶系统直接背结论</p>
 <p><span class="arithmatex">\(s^3+as^2+bs+c\)</span> 稳定 <span class="arithmatex">\(\iff\)</span> <span class="arithmatex">\(a,b,c&gt;0\)</span> 且 <span class="arithmatex">\(ab&gt;c\)</span>。</p>
@@ -3600,7 +3600,7 @@ s^3+(1+10\tau)s^2+10s+10.
 <div class="arithmatex">\[
 e_{\rm ss}=\lim_{s\to0}sE(s)=\lim_{s\to0}\frac{sR(s)}{1+L(s)}.
 \]</div>
-<p><strong>第一步永远是先判稳。</strong>系统不稳定，误差越来越大，终值定理算出来的数没有意义。</p>
+<p>**第一步永远是先判稳。**系统不稳定，误差越来越大，终值定理算出来的数没有意义。</p>
 <p><strong>系统型别</strong>：开环传递函数在原点处有几个极点（几个积分环节），就是几型。积分环节越多，系统越“执着”，能消除的误差越多。</p>
 <div class="arithmatex">\[
 \begin{gathered}
@@ -3666,7 +3666,7 @@ E=\frac{Js^2R-sN_1-Js^2N_2}{Js^2+K_ps+K}.
 <p></p><div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会作图、分析</span></div><p></p>
 <div class="admonition info">
 <p class="admonition-title">章节概览</p>
-<p>教材 p.136–165，作业 4-2 至 4-8。上一章知道了闭环极点决定性能，但每改一次增益就要重新解方程，太麻烦。根轨迹的想法是：<strong>把增益从 0 调到 ∞，闭环极点在复平面上走过的路线一次画出来。</strong>画好以后，哪段增益稳定、什么时候开始振荡，一眼就能看出来。</p>
+<p>教材 p.136–165，作业 4-2 至 4-8。上一章知道了闭环极点决定性能，但每改一次增益就要重新解方程，太麻烦。根轨迹的想法是：**把增益从 0 调到 ∞，闭环极点在复平面上走过的路线一次画出来。**画好以后，哪段增益稳定、什么时候开始振荡，一眼就能看出来。</p>
 </div>
 <h3 id="root-rules">常规根轨迹的绘制法则<a class="headerlink" href="#root-rules" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：独立作图</span></div>
@@ -3681,11 +3681,11 @@ E=\frac{Js^2R-sN_1-Js^2N_2}{Js^2+K_ps+K}.
 <p>下面六条法则都是从相角条件推出来的。画图时按顺序走一遍：</p>
 <ol>
 <li><strong>起点和终点。</strong><span class="arithmatex">\(K^*=0\)</span> 时闭环极点就是开环极点（画 ×），<span class="arithmatex">\(K^*\to\infty\)</span> 时趋向开环零点（画 ○）。<span class="arithmatex">\(n\)</span> 个极点就有 <span class="arithmatex">\(n\)</span> 条分支，其中 <span class="arithmatex">\(m\)</span> 条走到有限零点，剩下 <span class="arithmatex">\(n-m\)</span> 条跑到无穷远。轨迹关于实轴对称。</li>
-<li><strong>实轴上哪段有轨迹。</strong>在实轴上取一点，数它<strong>右边</strong>的实极点和实零点总数，<strong>奇数</strong>就有轨迹。</li>
-<li><strong>渐近线。</strong>跑到无穷远的 <span class="arithmatex">\(n-m\)</span> 条分支沿渐近线走。交点 <span class="arithmatex">\(\sigma_a=\dfrac{\sum p_i-\sum z_i}{n-m}\)</span>，角度 <span class="arithmatex">\(\theta_k=\dfrac{(2k+1)\cdot180^\circ}{n-m}\)</span>。<span class="arithmatex">\(n-m=2\)</span> 时 ±90°，<span class="arithmatex">\(=3\)</span> 时 ±60° 和 180°。</li>
-<li><strong>分离点。</strong>两条分支在实轴上相遇后分开（或汇合）的点。把 <span class="arithmatex">\(K^*\)</span> 写成 <span class="arithmatex">\(s\)</span> 的函数 <span class="arithmatex">\(K^*=-D(s)/N(s)\)</span>，解 <span class="arithmatex">\(\dfrac{\mathrm dK^*}{\mathrm ds}=0\)</span>，<strong>只保留落在实轴根轨迹段上的根</strong>。</li>
-<li><strong>出射角和入射角。</strong>复数极点出发时的方向：<span class="arithmatex">\(\theta=180^\circ+\sum(\text{各零点到它的角})-\sum(\text{其他极点到它的角})\)</span>。入射角（到达复数零点）把零点、极点的角色反过来。</li>
-<li><strong>与虚轴的交点。</strong>把 <span class="arithmatex">\(s=j\omega\)</span> 代入特征方程，实部、虚部分别为零，解出 <span class="arithmatex">\(\omega\)</span> 和 <span class="arithmatex">\(K^*\)</span>。也可以用劳斯表求临界增益。交点对应的 <span class="arithmatex">\(K^*\)</span> 就是稳定范围的边界。</li>
+<li><strong>实轴上哪段有轨迹。<strong>在实轴上取一点，数它</strong>右边</strong>的实极点和实零点总数，<strong>奇数</strong>就有轨迹。</li>
+<li>**渐近线。**跑到无穷远的 <span class="arithmatex">\(n-m\)</span> 条分支沿渐近线走。交点 <span class="arithmatex">\(\sigma_a=\dfrac{\sum p_i-\sum z_i}{n-m}\)</span>，角度 <span class="arithmatex">\(\theta_k=\dfrac{(2k+1)\cdot180^\circ}{n-m}\)</span>。<span class="arithmatex">\(n-m=2\)</span> 时 ±90°，<span class="arithmatex">\(=3\)</span> 时 ±60° 和 180°。</li>
+<li>**分离点。**两条分支在实轴上相遇后分开（或汇合）的点。把 <span class="arithmatex">\(K^*\)</span> 写成 <span class="arithmatex">\(s\)</span> 的函数 <span class="arithmatex">\(K^*=-D(s)/N(s)\)</span>，解 <span class="arithmatex">\(\dfrac{\mathrm dK^*}{\mathrm ds}=0\)</span>，<strong>只保留落在实轴根轨迹段上的根</strong>。</li>
+<li>**出射角和入射角。**复数极点出发时的方向：<span class="arithmatex">\(\theta=180^\circ+\sum(\text{各零点到它的角})-\sum(\text{其他极点到它的角})\)</span>。入射角（到达复数零点）把零点、极点的角色反过来。</li>
+<li>**与虚轴的交点。**把 <span class="arithmatex">\(s=j\omega\)</span> 代入特征方程，实部、虚部分别为零，解出 <span class="arithmatex">\(\omega\)</span> 和 <span class="arithmatex">\(K^*\)</span>。也可以用劳斯表求临界增益。交点对应的 <span class="arithmatex">\(K^*\)</span> 就是稳定范围的边界。</li>
 </ol>
 <p>最后：每条分支上画箭头（增益增大的方向）。</p>
 <h3 id="old-root">三阶系统的根轨迹与稳定范围<a class="headerlink" href="#old-root" title="Permanent link">¶</a></h3>
@@ -4055,7 +4055,7 @@ L(s)\approx\frac{10s^2}{(s^2+0.1s+1)(1+s/10)}.
 <h3 id="nyquist">奈奎斯特稳定判据与穿越计数<a class="headerlink" href="#nyquist" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会作图、判稳</span></div>
 
-<p><strong>奈氏判据想干什么？</strong>闭环特征方程是 <span class="arithmatex">\(1+L(s)=0\)</span>。我们想知道它在右半平面有没有根，但不想解方程。奈氏判据说：<strong>画出开环 <span class="arithmatex">\(L(j\omega)\)</span> 的曲线，数它绕 <span class="arithmatex">\((-1,j0)\)</span> 点转了几圈，就能算出闭环右半平面的极点数。</strong></p>
+<p>**奈氏判据想干什么？**闭环特征方程是 <span class="arithmatex">\(1+L(s)=0\)</span>。我们想知道它在右半平面有没有根，但不想解方程。奈氏判据说：<strong>画出开环 <span class="arithmatex">\(L(j\omega)\)</span> 的曲线，数它绕 <span class="arithmatex">\((-1,j0)\)</span> 点转了几圈，就能算出闭环右半平面的极点数。</strong></p>
 <p>为什么是 <span class="arithmatex">\(-1\)</span>？因为 <span class="arithmatex">\(1+L=0\)</span> 等价于 <span class="arithmatex">\(L=-1\)</span>。看 <span class="arithmatex">\(1+L\)</span> 绕原点，就是看 <span class="arithmatex">\(L\)</span> 绕 <span class="arithmatex">\(-1\)</span>。</p>
 <p><strong>画奈氏图（开环幅相曲线）的步骤：</strong></p>
 <ol>
@@ -4081,7 +4081,7 @@ Z=P-2N,\\[4pt]
 N=N_+-N_-.
 \end{gathered}
 \]</div>
-<p><span class="arithmatex">\(Z\)</span> 是闭环右半平面极点数。<strong><span class="arithmatex">\(Z=0\)</span> 才稳定。</strong>曲线正好穿过 <span class="arithmatex">\(-1\)</span> 点时是临界稳定，单独讨论。</p>
+<p><span class="arithmatex">\(Z\)</span> 是闭环右半平面极点数。**<span class="arithmatex">\(Z=0\)</span> 才稳定。**曲线正好穿过 <span class="arithmatex">\(-1\)</span> 点时是临界稳定，单独讨论。</p>
 </div>
 <details class="example">
 <summary>题 5-5｜两个积分环节的幅相曲线在哪个象限</summary>
@@ -4195,15 +4195,15 @@ N=N_+-N_-.
 
 <p><strong>题 5-12</strong>：<span class="arithmatex">\(L=\dfrac{K}{s(Ts+1)(s+1)}\)</span>，<span class="arithmatex">\(K,T&gt;0\)</span>。求闭环稳定时参数的范围。</p>
 <p>这道题是“画奈氏图 → 求交点 → 判稳”的标准流程，老师说考试难度和它相当。</p>
-<p><strong>第一步：写实部虚部。</strong>代 <span class="arithmatex">\(s=j\omega\)</span>，分子分母同乘分母的共轭，记 <span class="arithmatex">\(D_\omega=(T+1)^2\omega^4+\omega^2(1-T\omega^2)^2\)</span>：</p>
+<p>**第一步：写实部虚部。**代 <span class="arithmatex">\(s=j\omega\)</span>，分子分母同乘分母的共轭，记 <span class="arithmatex">\(D_\omega=(T+1)^2\omega^4+\omega^2(1-T\omega^2)^2\)</span>：</p>
 <div class="arithmatex">\[
 \begin{aligned}
 L(j\omega)={}&amp;\frac{-K(T+1)\omega^2}{D_\omega}\\[3pt]
 &amp;-j\,\frac{K\omega(1-T\omega^2)}{D_\omega}.
 \end{aligned}
 \]</div>
-<p><strong>第二步：定形状。</strong>I 型系统，<span class="arithmatex">\(\omega\to0^+\)</span> 时实部趋于 <span class="arithmatex">\(-K(T+1)\)</span>、虚部趋于 <span class="arithmatex">\(-\infty\)</span>，曲线从第三象限的无穷远出发（有一条竖直的渐近线）。<span class="arithmatex">\(\omega\to\infty\)</span> 时从第二象限趋向原点（<span class="arithmatex">\(n-m=3\)</span>，终止方向 <span class="arithmatex">\(-270^\circ\)</span>）。</p>
-<p><strong>第三步：求和负实轴的交点。</strong>令虚部 = 0：<span class="arithmatex">\(1-T\omega^2=0\)</span>，得</p>
+<p>**第二步：定形状。**I 型系统，<span class="arithmatex">\(\omega\to0^+\)</span> 时实部趋于 <span class="arithmatex">\(-K(T+1)\)</span>、虚部趋于 <span class="arithmatex">\(-\infty\)</span>，曲线从第三象限的无穷远出发（有一条竖直的渐近线）。<span class="arithmatex">\(\omega\to\infty\)</span> 时从第二象限趋向原点（<span class="arithmatex">\(n-m=3\)</span>，终止方向 <span class="arithmatex">\(-270^\circ\)</span>）。</p>
+<p>**第三步：求和负实轴的交点。**令虚部 = 0：<span class="arithmatex">\(1-T\omega^2=0\)</span>，得</p>
 <div class="arithmatex">\[
 \begin{gathered}
 \omega_g=\frac{1}{\sqrt T},\\[4pt]
@@ -4243,7 +4243,7 @@ L(j\omega_g)=-\frac{KT}{T+1}.
 </tr>
 </tbody>
 </table>
-<p><strong>第五步：用劳斯验算。</strong>特征方程 <span class="arithmatex">\(Ts^3+(T+1)s^2+s+K=0\)</span>，三阶条件 <span class="arithmatex">\((T+1)\cdot1&gt;TK\)</span>，一模一样 ✓。</p>
+<p>**第五步：用劳斯验算。**特征方程 <span class="arithmatex">\(Ts^3+(T+1)s^2+s+K=0\)</span>，三阶条件 <span class="arithmatex">\((T+1)\cdot1&gt;TK\)</span>，一模一样 ✓。</p>
 <h3 id="margins">相角裕度与幅值裕度<a class="headerlink" href="#margins" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
 
@@ -4277,7 +4277,7 @@ L(j\omega_g)=-\frac{KT}{T+1}.
 </tr>
 </tbody>
 </table>
-<p><strong>口诀：在 0 dB 处读相角，在 <span class="arithmatex">\(-180^\circ\)</span> 处读幅值。</strong>两个频率别弄反了。</p>
+<p>**口诀：在 0 dB 处读相角，在 <span class="arithmatex">\(-180^\circ\)</span> 处读幅值。**两个频率别弄反了。</p>
 <figure id="fig-5-5">
   <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/05-margins.svg" data-desc-position="bottom"><img alt="在伯德图上读两种裕度" src="imgs/05-margins.svg" width="92%"></a>
 <br>
@@ -4301,7 +4301,7 @@ L(j\omega_g)=-\frac{KT}{T+1}.
 \end{aligned}
 \]</div>
 <p>相角裕度只有 11°，虽然稳定，但很“悬”，阶跃响应会振荡得很厉害。工程上一般希望 <span class="arithmatex">\(\gamma\)</span> 在 <span class="arithmatex">\(30^\circ\sim60^\circ\)</span>。</p>
-<p><strong><span class="arithmatex">\(K=1.5\)</span> 时会怎样？</strong>曲线正好过 <span class="arithmatex">\(-1\)</span>，两个裕度都是 0。特征式</p>
+<p>**<span class="arithmatex">\(K=1.5\)</span> 时会怎样？**曲线正好过 <span class="arithmatex">\(-1\)</span>，两个裕度都是 0。特征式</p>
 <div class="arithmatex">\[
 2s^3+3s^2+s+1.5=(2s+3)\left(s^2+\tfrac12\right),
 \]</div>
@@ -4354,7 +4354,7 @@ L(j\omega_g)=-\frac{KT}{T+1}.
 <div class="arithmatex">\[
 \frac23\le K\le\frac34.
 \]</div>
-<p>如果误差要求改成不超过 1，就要 <span class="arithmatex">\(K\ge1\)</span>，和 <span class="arithmatex">\(K\le\frac34\)</span> 矛盾。这就是<strong>“稳”和“准”打架</strong>——光调增益两头顾不上，需要第六章的校正。</p>
+<p>如果误差要求改成不超过 1，就要 <span class="arithmatex">\(K\ge1\)</span>，和 <span class="arithmatex">\(K\le\frac34\)</span> 矛盾。这就是**“稳”和“准”打架**——光调增益两头顾不上，需要第六章的校正。</p>
 </details>
 <h3 id="second-margin">典型二阶系统的剪切频率与相角裕度<a class="headerlink" href="#second-margin" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会还原开环</span></div>
@@ -4435,7 +4435,7 @@ L(j\omega_g)=-\frac{KT}{T+1}.
 
 <div class="admonition info">
 <p class="admonition-title">章节概览</p>
-<p>教材 p.211–243。<strong>考试要求算到“校正前”为止，不考完整的校正设计。</strong>概念题重点：三频段、超前和滞后校正各起什么作用、PID 三个字母各管什么。</p>
+<p>教材 p.211–243。**考试要求算到“校正前”为止，不考完整的校正设计。**概念题重点：三频段、超前和滞后校正各起什么作用、PID 三个字母各管什么。</p>
 <p>这一章要解决上一章末尾的矛盾：光调增益，“准”和“稳”顾此失彼。办法是在回路里串一个小网络，<strong>只在需要的频段</strong>改变幅值或相角。</p>
 </div>
 <h3 id="pre-design">校正前的开环增益与稳定裕度<a class="headerlink" href="#pre-design" title="Permanent link">¶</a></h3>
@@ -4563,7 +4563,7 @@ u(t)=K_P\,e(t)+K_I\int_0^t e\,\mathrm d\tau+K_D\,\dot e(t).
 
 <div class="admonition info">
 <p class="admonition-title">章节概览</p>
-<p><strong>考不考还没说。</strong>教材 p.332 起。往年卷子里考过“状态变量”的概念填空。先把基本概念看懂。</p>
+<p>**考不考还没说。**教材 p.332 起。往年卷子里考过“状态变量”的概念填空。先把基本概念看懂。</p>
 </div>
 <h3 id="state">线性系统的状态空间描述<a class="headerlink" href="#state" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag">考试可能性：待定</span><span class="exam-tag">重要程度：待定</span><span class="exam-tag">掌握程度：预习</span></div>
@@ -4837,10 +4837,10 @@ L(s)=\frac{10(1+s/10)}{s(1+s)}.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tracking", "navigation.indexes", "navigation.top", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tracking", "navigation.indexes", "navigation.top", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       

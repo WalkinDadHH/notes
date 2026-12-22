@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/book.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -30,10 +30,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -50,7 +50,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3744,7 +3744,7 @@
 <h2 id="ch1">第一章 · 制冷与低温的热力学基础<a class="headerlink" href="#ch1" title="Permanent link">¶</a></h2>
 <div class="admonition info">
 <p class="admonition-title">章节概览</p>
-<p>这一章回答两个问题。<strong>第一，冷从哪来？</strong>让液体蒸发、让气体膨胀、让电流通过两种材料的接点……各种方法本质上都是让某样东西在低温下吸热。<strong>第二，怎样一直有冷？</strong>冰化了能降温，但想反复用，就得花代价把它冻回去，这就引出了循环和“补偿能”（通常是功）。逆卡诺循环告诉我们这个代价最少是多少，实际机器离这个最少值有多远，用热力学完善度衡量。</p>
+<p>这一章回答两个问题。**第一，冷从哪来？**让液体蒸发、让气体膨胀、让电流通过两种材料的接点……各种方法本质上都是让某样东西在低温下吸热。**第二，怎样一直有冷？**冰化了能降温，但想反复用，就得花代价把它冻回去，这就引出了循环和“补偿能”（通常是功）。逆卡诺循环告诉我们这个代价最少是多少，实际机器离这个最少值有多远，用热力学完善度衡量。</p>
 <p>计算题以作业 3（冷水机组）为主；简答以五种制冷方法、三种膨胀、涡流管为主。</p>
 </div>
 <h3 id="methods">1.1 制冷方法与相变制冷<a class="headerlink" href="#methods" title="Permanent link">¶</a></h3>
@@ -4541,9 +4541,9 @@ p_{\rm 泡}&amp;=xp_A^*+(1-x)p_B^*\\[3pt]
 <p><strong>例 2-2</strong>　某温度下 <span class="arithmatex">\(p_A^*=300\)</span> kPa、<span class="arithmatex">\(p_B^*=100\)</span> kPa。理想二元混合物中 A 的总摩尔分数为 0.50，总压 180 kPa。先判相区，再求液、气两相中 A 的摩尔分数及气相摩尔份额。</p>
 <details class="example">
 <summary>例 2-2 解答｜从一条联络线求两相组成</summary>
-<p><strong>第一步：判断在哪个相区。</strong>想象把这份 z = 0.50 的混合物从高压慢慢降压：降到泡点压力时开始冒泡，降到露点压力时最后一滴液体也蒸发了。所以只要看 180 kPa 落在这两个压力的哪一侧。</p>
+<p>**第一步：判断在哪个相区。**想象把这份 z = 0.50 的混合物从高压慢慢降压：降到泡点压力时开始冒泡，降到露点压力时最后一滴液体也蒸发了。所以只要看 180 kPa 落在这两个压力的哪一侧。</p>
 <p>把 0.50 代入泡点式（当成液相组成）得 <span class="arithmatex">\(p_{\rm 泡}=200\)</span> kPa，代入露点式（当成气相组成）得 <span class="arithmatex">\(p_{\rm 露}=150\)</span> kPa。180 kPa 介于二者之间，处于两相区。</p>
-<p><strong>第二步：求两相各自的组成。</strong>两相区里液相一定在泡点线上、气相一定在露点线上，压力都是 180 kPa。</p>
+<p>**第二步：求两相各自的组成。**两相区里液相一定在泡点线上、气相一定在露点线上，压力都是 180 kPa。</p>
 <p>泡点式 <span class="arithmatex">\(180=300x+100(1-x)\)</span> 给 <span class="arithmatex">\(x=0.40\)</span>。再由 <span class="arithmatex">\(y=xp_A^*/p=2/3\)</span>。气相富集易挥发的 A，符合 <span class="arithmatex">\(x&lt;z&lt;y\)</span>。</p>
 <div class="arithmatex">\[\beta=\frac{n_v}{n_l+n_v}=\frac{0.50-0.40}{2/3-0.40}=0.375.\]</div>
 <p><strong>在图上验算</strong>　气相摩尔份额等于联络线上 <span class="arithmatex">\(xz\)</span> 的长度除以 <span class="arithmatex">\(xy\)</span> 的长度。总组成 0.50 离液相端 0.40 更近，所以气相应少于一半。0.375 是摩尔份额。若两组分摩尔质量不同，还要再做一次换算才能得到质量干度，见<a href="#lever">下节</a>。</p>
@@ -4568,7 +4568,7 @@ p_{\rm 泡}&amp;=xp_A^*+(1-x)p_B^*\\[3pt]
 <h3 id="lever">2.6 干度与杠杆定律<a class="headerlink" href="#lever" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--mid">考试可能性：中</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导</span></div>
 
-<p>杠杆定律和跷跷板是一回事。联络线是一根杆，两端是液相和气相，支点是总组成 <span class="arithmatex">\(z\)</span>。<strong>支点离哪一端近，哪一相就多。</strong>所以算气相占多少，要用支点到<strong>液相端</strong>的距离去除以全长。这一步最容易取反，算完用“离谁近谁就多”查一遍。</p>
+<p>杠杆定律和跷跷板是一回事。联络线是一根杆，两端是液相和气相，支点是总组成 <span class="arithmatex">\(z\)</span>。<strong>支点离哪一端近，哪一相就多。<strong>所以算气相占多少，要用支点到</strong>液相端</strong>的距离去除以全长。这一步最容易取反，算完用“离谁近谁就多”查一遍。</p>
 <p>对二元两相系统，吉布斯相律 <span class="arithmatex">\(F=C-P+2=2\)</span>。给定平衡温度和压力，一般可查得两相组成，还得给总组成才能分配两相的量。</p>
 <details class="example">
 <summary>证明题｜二元混合物的干度</summary>
@@ -5234,12 +5234,12 @@ P_s&amp;=\frac{23.2}{0.92}=25.22\ \mathrm{kW}.
 </table>
 <details class="example">
 <summary>仿题解答｜有两点过热度都是 8 K，怎样排除其中一行</summary>
-<p><strong>第一步：哪个是吸气点？</strong>吸气点要同时满足两条：在<strong>低压侧</strong>（压力等于蒸发压力 0.2928 MPa），并且过热度为 8 K。用“实际温度 − 该压力下的饱和温度”算过热度：A 是 0 K，B 是 8 K，C 也是 8 K。但 C 的压力是 1.0166 MPa，在高压侧，那是排气管里的状态，不是吸气。所以吸气点是 <strong>B</strong>，用 B 点的密度和焓。排气焓为 <span class="arithmatex">\(405.74+30=435.74\)</span> kJ/kg。点 C 的温度虽然较高，但给出的焓差不支持把 C 当排气点。</p>
+<p><strong>第一步：哪个是吸气点？<strong>吸气点要同时满足两条：在</strong>低压侧</strong>（压力等于蒸发压力 0.2928 MPa），并且过热度为 8 K。用“实际温度 − 该压力下的饱和温度”算过热度：A 是 0 K，B 是 8 K，C 也是 8 K。但 C 的压力是 1.0166 MPa，在高压侧，那是排气管里的状态，不是吸气。所以吸气点是 <strong>B</strong>，用 B 点的密度和焓。排气焓为 <span class="arithmatex">\(405.74+30=435.74\)</span> kJ/kg。点 C 的温度虽然较高，但给出的焓差不支持把 C 当排气点。</p>
 <div class="arithmatex">\[\begin{aligned}
 \dot V_1&amp;=\frac{36}{3600}=0.010\ \mathrm{m^3/s}\\[3pt]
 \dot m&amp;=\rho_1\dot V_1=0.13861\ \mathrm{kg/s}.
 \end{aligned}\]</div>
-<p><strong>第二步：制冷量。</strong>题目没给蒸发器的焓差，但给了完善度。先由外部热源温度求可逆制冷系数，乘完善度得到实际制冷系数，再乘压缩功率就是制冷量：</p>
+<p>**第二步：制冷量。**题目没给蒸发器的焓差，但给了完善度。先由外部热源温度求可逆制冷系数，乘完善度得到实际制冷系数，再乘压缩功率就是制冷量：</p>
 <div class="arithmatex">\[\begin{aligned}
 P&amp;=\dot m(h_2-h_1)=4.158\ \mathrm{kW},\\[3pt]
 \varepsilon&amp;=0.35\times\frac{280.15}{310.15-280.15}\\[3pt]
@@ -5471,9 +5471,9 @@ P&amp;=\dot m(h_2-h_1)=4.158\ \mathrm{kW},\\[3pt]
 <h4 id="r22-15">25–26 回忆题的补算　15 K<a class="headerlink" href="#r22-15" title="Permanent link">¶</a></h4>
 <details class="example">
 <summary>（1）从蒸发、冷凝温度定两条压力线，求排气状态和干度</summary>
-<p><strong>第一步：定四个温度。</strong>蒸发温度要比室内低（才能从室内吸热），冷凝温度要比室外高（才能向室外放热），差值就是题给的传热温差：</p>
+<p>**第一步：定四个温度。**蒸发温度要比室内低（才能从室内吸热），冷凝温度要比室外高（才能向室外放热），差值就是题给的传热温差：</p>
 <p><span class="arithmatex">\(t_0=27-15=12\)</span> ℃，<span class="arithmatex">\(t_k=35+15=50\)</span> ℃。吸气比蒸发温度高一个过热度：<span class="arithmatex">\(t_1=12+15=27\)</span> ℃。节流前比冷凝温度低一个过冷度：<span class="arithmatex">\(t_4=50-5=45\)</span> ℃。</p>
-<p><strong>第二步：查表定点。</strong>查到 <span class="arithmatex">\(s_1=1.77410\)</span>，沿等熵线到冷凝压力，得 <span class="arithmatex">\(h_{2s}=447.467\)</span> kJ/kg。</p>
+<p>**第二步：查表定点。**查到 <span class="arithmatex">\(s_1=1.77410\)</span>，沿等熵线到冷凝压力，得 <span class="arithmatex">\(h_{2s}=447.467\)</span> kJ/kg。</p>
 <p><span class="arithmatex">\(w_0=h_{2s}-h_1=26.562\)</span> kJ/kg。等熵功率占电功率的比例为 <span class="arithmatex">\(\eta_{\rm el}=0.70\times0.80\times0.90=0.504\)</span>，工质实际得到的能量占电功率的比例为 <span class="arithmatex">\(f=0.60\)</span>。故</p>
 <div class="arithmatex">\[\begin{aligned}
 h_2&amp;=h_1+\frac{f}{\eta_{\rm el}}\,w_0\\[3pt]
@@ -6514,10 +6514,10 @@ P_{\rm 泵}&amp;=\frac{\Delta p\,\dot V}{\eta}\\[3pt]
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tracking", "navigation.indexes", "navigation.top", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tracking", "navigation.indexes", "navigation.top", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       
