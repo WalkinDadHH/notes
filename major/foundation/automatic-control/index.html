@@ -3604,7 +3604,7 @@
 <figure>
   <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/00-poles.svg" data-desc-position="bottom"><img alt="极点位置与响应形状的对应关系" src="imgs/00-poles.svg" width="100%"></a>
 <br>
-<figcaption>图 0-1　每幅小图标题是极点，曲线是系统受到短促冲击后的反应。上排极点在左半平面，都会平息；下排极点在虚轴上或右半平面，停不下来。</figcaption>
+<figcaption>图 0-1　上面标出六个（对）极点的位置，下面同号的曲线是系统受到短促冲击后的反应。1–3 在左半平面，都会平息；4 在虚轴上，一直振荡；5、6 在右半平面，越来越大。</figcaption>
 </figure>
 <div class="admonition key-point">
 <p class="admonition-title">全课最重要的一句话</p>
@@ -4149,7 +4149,7 @@ C=u+v.
 <h3 id="step">时域性能指标与一阶系统的阶跃响应<a class="headerlink" href="#step" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：会读图</span></div>
 
-<p>几个指标，对照<a href="#overshoot">图 3-1</a> 右图看：</p>
+<p>几个指标，对照<a href="#overshoot">图 3-1</a> 下图看：</p>
 <ul>
 <li><strong>上升时间 <span class="arithmatex">\(t_r\)</span></strong>：第一次到达终值（有的教材用 10%→90%，题目会说明）。</li>
 <li><strong>峰值时间 <span class="arithmatex">\(t_p\)</span></strong>：到达第一个峰。</li>
@@ -4180,7 +4180,7 @@ s_{1,2}=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}.
 <figure>
   <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/03-step.svg" data-desc-position="bottom"><img alt="二阶系统阶跃响应" src="imgs/03-step.svg" width="100%"></a>
 <br>
-<figcaption>图 3-1　左：不同阻尼比的响应（横轴用 ωₙt，跟 ωₙ 无关）。右：往年题的例子，标出了上升时间、峰值和调节时间。</figcaption>
+<figcaption>图 3-1　上：不同阻尼比的响应（横轴用 ωₙt，跟 ωₙ 无关）。下：往年题的例子，标出了上升时间、峰值和调节时间。</figcaption>
 </figure>
 <p>欠阻尼时，记 <span class="arithmatex">\(\omega_d=\omega_n\sqrt{1-\zeta^2}\)</span>（实际振荡的频率），<span class="arithmatex">\(\beta=\arccos\zeta\)</span>，响应为</p>
 <div class="arithmatex">\[
@@ -4826,7 +4826,7 @@ L(s)=\frac{200}{s^2(s+1)(10s+1)}.
 <figure>
   <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/05-bode.svg" data-desc-position="bottom"><img alt="题 5-8(2) 的伯德图" src="imgs/05-bode.svg" width="92%"></a>
 <br>
-<figcaption>图 5-1　蓝色是渐近线（题目只要求这个），灰色虚线是精确曲线，下图是相频。</figcaption>
+<figcaption>图 5-1　蓝色是渐近线（题目只要求这个），黑色虚线是精确曲线，下图是相频。</figcaption>
 </figure>
 <p><strong>第一步</strong>：已经是尾一形式。<span class="arithmatex">\(K=200\)</span>，<span class="arithmatex">\(\nu=2\)</span>（两个积分），转折频率 <span class="arithmatex">\(\frac1{10}=0.1\)</span> 和 <span class="arithmatex">\(1\)</span>。</p>
 <p><strong>第二步</strong>：低频段斜率 <span class="arithmatex">\(-40\)</span>，在 <span class="arithmatex">\(\omega=1\)</span> 处的延长线高度 <span class="arithmatex">\(20\lg200=46.02\)</span> dB。也就是 <span class="arithmatex">\(L=46.02-40\lg\omega\)</span>。</p>
