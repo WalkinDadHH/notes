@@ -19,7 +19,8 @@ pip install -r requirements.txt   # mkdocs、mkdocs-material、pymdown-extension
 mkdocs serve                       # 本地预览，地址带 /notes/ 前缀
 ./scripts/validate-mkdocs.sh       # 校验构建，输出到 .tmp_site_validation/（已 gitignore），不动 site/
 mkdocs build                       # 会刷新被 Git 跟踪的 site/，仅在确实需要时用
-mkdocs gh-deploy --force           # 发布到 gh-pages
+git push origin main               # 推送后由 GitHub Actions 自动构建并发布
+mkdocs gh-deploy --force           # 备用：Actions 出问题时在 Mac 上手动发布
 ```
 
 没有测试和 lint。"校验"指构建成功且渲染结果正确（比如在输出 HTML 里 grep 残留的裸 `$`，见下文公式规范）。
@@ -28,7 +29,7 @@ mkdocs gh-deploy --force           # 发布到 gh-pages
 
 ## 部署与工作流规则（仓库所有者要求）
 
-- `.claude/settings.local.json` 里有 **Stop 钩子**：会话结束时执行 `git add docs/ mkdocs.yml`，提交 "auto: sync notes to GitHub Pages"，推送 `main`，再跑 `mkdocs gh-deploy --force`。这是有意保留的流程，不要关闭。因此每轮结束时 `docs/`、`mkdocs.yml` 里不能留半成品；若改动只想留在本地，动手前先说明。
+- `.claude/settings.local.json` 里有 **Stop 钩子**：会话结束时执行 `git add docs/ mkdocs.yml`，提交 "auto: sync notes to GitHub Pages"，推送 `main`（逻辑在 `scripts/sync-notes.sh`）。推送后由 `.github/workflows/deploy.yml` 构建并发布到 `gh-pages`，约几分钟生效。这是有意保留的流程，不要关闭。告诉所有者“已上线”之前，先用 `gh run list` 和线上页面核对。因此每轮结束时 `docs/`、`mkdocs.yml` 里不能留半成品；若改动只想留在本地，动手前先说明。
 - 每次有可见影响的改动（内容、样式、导航、工作流、部署）都要在 `MAINTENANCE_LOG.md` 顶部插入一条带日期的记录（新的在上，格式 `## YYYY-MM-DD — 标题`，下接 Scope / Changed / Why / Validation）。拿不准就记。
 - 发布完成后，固定说一句：`主人！您的更新完成了，请登录您的站点进行查看吧！`
 - `_ode*.txt` 是 PDF 提取的临时文件，不要提交。

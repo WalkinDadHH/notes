@@ -80,8 +80,8 @@ This repository uses an owner-approved Claude local stop hook that auto-commits 
 Current behavior:
 
 - Session stop may auto-commit `docs/` and `mkdocs.yml` changes
-- Session stop may auto-push `main`
-- Session stop may auto-run `mkdocs gh-deploy --force`
+- Session stop may auto-push `main` (via `scripts/sync-notes.sh`)
+- Pushing `main` triggers `.github/workflows/deploy.yml`, which builds and publishes to `gh-pages`
 
 Because of that:
 

@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-22 — 自动部署改由 GitHub Actions 完成
+
+Scope: `.github/workflows/deploy.yml`、`scripts/sync-notes.sh`、`.claude/settings.local.json` 的 Stop 钩子、`requirements.txt`、CLAUDE.md、README.md、SKILL.md、notes-guide.md。
+
+Changed:
+- 新增 deploy 工作流：`main` 上的 docs、overrides、mkdocs.yml、requirements.txt 有变化就构建，并用 `mkdocs gh-deploy --force` 发布到 `gh-pages`，也可以手动触发。
+- Stop 钩子改为调用 `scripts/sync-notes.sh`：提交 docs/ 和 mkdocs.yml，推送失败重试 3 次，补推上次没推上去的提交，成功或失败都会提示。钩子不再运行 mkdocs。
+- `requirements.txt` 限定 mkdocs 小于 2，避免服务器装到不兼容的大版本。
+
+Why: 所有者要求修好自动部署。原钩子写死了 Mac 的 mkdocs 路径，在 Linux 环境里执行时找不到，导致只推送、不发布；而且 Mac 连 GitHub 不稳定，失败后没有提示。
+
+Validation: 见本次推送触发的 Actions 运行记录，并核对线上页面。
+
 ## 2026-12-22 — 制冷讲义补卷面答案和第九题步骤，修复漏部署
 
 Scope: 制冷原理单页、refrigeration/imgs/04-effect.svg、scripts/figures/refrigeration.py、更新记录、gh-pages 部署。

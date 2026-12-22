@@ -35,6 +35,7 @@ Before changing repository conventions, deployment behavior, structure, or conte
 ## Deployment workflow
 
 - Validate locally first when practical.
+- Pushing `main` triggers `.github/workflows/deploy.yml`, which builds and publishes to `gh-pages`. Confirm the run succeeded and the live page updated before reporting it as published.
 - If publishing is intended, follow the repository's current deployment flow and ensure the published result matches the edited source.
 
 ## Editing scope

@@ -41,9 +41,10 @@
 
 ```bash
 cd /Users/kaneki/Documents/unbili
-git add . && git commit -m "feat/fix: 描述" && git push
-mkdocs gh-deploy --force
+git add docs/ mkdocs.yml MAINTENANCE_LOG.md && git commit -m "feat/fix: 描述" && git push
 ```
+
+推送 `main` 后由 GitHub Actions（`.github/workflows/deploy.yml`）自动构建并发布，不用再手动跑 `mkdocs gh-deploy`。
 
 **这是仓库所有者明确要求保留的工作流。不要擅自关闭自动提交/自动部署机制。**
 
