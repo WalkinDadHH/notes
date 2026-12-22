@@ -11,9 +11,41 @@ comments: true
 
 传热学研究热量怎样从高温处传到低温处。方式只有三种：导热、对流、辐射。前九章分别讲这三种，第十章把它们串成传热过程，用来算换热器。
 
-这份讲义按往年真题和作业的考法整理。每节先写清楚考什么，再写公式和推导，最后是例题。作业和考研题默认折叠。
+没听过课也能从头学：[第零章](#ch0)把要用的基础讲一遍，每个难点先给一个最小的例子，每章末尾有带答案的小题。学过的同学可以直接看[老师课上划的重点](#teacher-hints)。
+
+内容按往年真题和作业的考法整理。作业和考研题默认折叠。
 
 ---
+
+## 怎么用这份讲义 { #how-to }
+
+=== "第一次学（没听过课）"
+
+    按顺序读。每一步做完“学完检验”再往下走。灰色的内容不考，全部跳过。
+
+    | 步骤 | 读什么 | 做到什么程度 |
+    |---|---|---|
+    | 1 | [第零章](#ch0)，重点是 [0.10 完整例题](#ch0-first) | 不看答案能算一遍墙的漏热 |
+    | 2 | [第一章](#ch1) | 会写三种方式的公式，会用热阻 |
+    | 3 | [第二章](#ch2)，先读[傅里叶定律](#fourier-law)、[平壁和圆筒壁](#steady-1d)，再读[肋片](#fins) | 会算多层壁，背下圆筒壁热阻 |
+    | 4 | [第三章](#ch3)的[集总参数法](#lumped) | 独立做完一道冷却时间题 |
+    | 5 | [第五章](#ch5)、[第六章](#ch6)的[管内对流](#internal-flow) | 会由 $Re$ 算到 $h$ |
+    | 6 | [第十章](#ch10) | 独立做完[逆流换热器六步](#exchanger-problems) |
+    | 7 | [第八章](#ch8)、[第九章](#ch9) | 会画三表面网络，会列节点方程 |
+    | 8 | [第四章](#ch4)、[第七章](#ch7) | 会写边界节点方程，会画沸腾曲线 |
+    | 9 | [历年真题](#past-exams)、[简答高频清单](#short-answer-list) | 整套限时做 |
+
+    第十章提前，是因为换热器大题正好把第二、六章串起来，趁热学最省力。折叠起来的考研题第一遍可以先不做。小节开头的动画是英文配音、中英字幕，用来帮助想象，不看也不影响读正文。
+
+=== "考前复习（学过了）"
+
+    1. 看[老师课上划的重点](#teacher-hints)和[考纲取舍](#exam-scope)。
+    2. 翻[公式速查](#formula-quickref)，不认识的点进对应小节。
+    3. 按[计算题清单](#calc-list)把三类大题各做一道，压轴题看[三表面完整算例](#three-surface-example)。
+    4. 过一遍[简答高频清单](#short-answer-list)。
+    5. 限时做[历年真题](#past-exams)。
+
+遇到不认识的词，查[名词小词典](#glossary)。
 
 ## 历年真题 { #past-exams }
 
@@ -39,6 +71,7 @@ comments: true
 
 | 章节 | 标题 | 一句话 | 考试可能性 | 重要程度 | 状态 |
 |------|------|--------|------|------|------|
+| [第零章](#ch0) | 零基础预备 | 单位、热阻、导数、流体、查表，和第一道完整计算 | 基础 | ★★★ | ✅ |
 | [第一章](#ch1) | 热量传递的基本方式及传热过程 | 三种方式各一个公式，热阻把它们串起来 | 高 | ★★★ | ✅ |
 | [第二章](#ch2) | 导热的理论基础及稳态导热计算 | 傅里叶定律、导热微分方程、平壁圆筒壁、肋片 | 高 | ★★★ | ✅ |
 | [第三章](#ch3) | 非稳态导热的计算 | 温度随时间变，重点是集总参数法 | 必考 | ★★★ | ✅ |
@@ -158,7 +191,7 @@ comments: true
 
 4. [两块平板置于大厂房（重辐射面或大空间）](#radiation-examples)
 5. [遮热板，或由遮热板温度反求发射率](#radiation-shield)
-6. [三表面封闭系统](#radiation-network)：**每年的压轴题**，角系数有时直接给，有时要先自己算
+6. [三表面封闭系统](#radiation-network)，带数字的[完整算例](#three-surface-example)：**每年的压轴题**，角系数有时直接给，有时要先自己算
 
 !!! tip "计算题的写法"
     1. **先写已知和所求**，单位统一成 SI，温度进辐射公式前换成 K。
@@ -266,6 +299,252 @@ comments: true
 
 ---
 
+## 第零章 · 零基础预备 { #ch0 }
+
+!!! info "章节概览"
+    后面每章都默认你懂这些：热量和功率的单位、导数是什么、流体贴着壁面怎么流、物性表怎么查。这一章从头讲一遍，最后完整算一道“冬天一面墙漏多少热”。学过的人直接做[本章自测](#ch0-test)，全对就去[第一章](#ch1)。
+
+### 0.1 这门课在问什么 { #ch0-what }
+
+一杯 90 ℃ 的茶放在桌上，最后会凉到室温。工程热力学能告诉你它一共放出多少热，但回答不了**要多久才凉**。传热学专门回答“快慢”的问题：
+
+- 每秒传走多少热？
+- 某个地方的温度是多少？
+- 怎样让它传得更快（散热器），或更慢（保温杯）？
+
+唯一的动力是**温差**。没有温差，就没有净的热量传递。
+
+### 0.2 热量、热流量、热流密度 { #ch0-units }
+
+这三个量最容易混，先分清：
+
+| 量 | 符号 | 单位 | 类比水管 |
+|---|---|---|---|
+| 热量 | $Q$ | J | 一共流了多少水 |
+| 热流量 | $\Phi$ | W，即 J/s | 每秒流多少水 |
+| 热流密度 | $q=\Phi/A$ | W/m² | 每平方米截面每秒流多少 |
+
+题目问“传热量”而单位是 W，指的就是 $\Phi$。乘上时间才是 $Q$：1 kW 持续 1 小时，是 $1000\times3600=3.6\times10^6$ J，也就是 1 度电。
+
+**温度单位**　$T(\mathrm K)=t(℃)+273.15$，考试常取 273。算温差时，两种单位结果一样。**只有辐射公式里的四次方必须用 K。**
+
+### 0.3 温度升高要多少热 { #ch0-heat }
+
+比热容 $c$：1 kg 物质升高 1 K 需要的热，单位 J/(kg·K)。水约 4180，空气约 1005，钢约 460。
+
+**一块静止的东西**　质量 $m=\rho V$，温度变化 $\Delta t$，需要的热量是
+
+$$
+Q=mc\,\Delta t=\rho Vc\,\Delta t.
+$$
+
+**一股流动的流体**　每秒流过 $q_m$ 千克，进出口温度变化 $\Delta t$，每秒带走的热量是
+
+$$
+\Phi=q_mc_p\,\Delta t.
+$$
+
+第二个式子叫**热平衡式**，管内对流和换热器的每道大题都从它开始。例如每秒 0.5 kg 的水从 20 ℃ 升到 40 ℃，吸热 $0.5\times4180\times20=41800$ W，约 41.8 kW。
+
+**潜热**　沸腾和凝结时温度不变，也要吸放大量的热。1 kg 的 100 ℃ 水变成蒸汽要 2257 kJ，相当于把它从 0 ℃ 烧到 100 ℃ 所需热量的 5 倍多。
+
+### 0.4 热量走的三条路 { #ch0-modes }
+
+拿一口正在烧水的锅来看：
+
+- **导热**：锅底外面热，热量穿过金属到达里面。物质本身不搬家，靠分子、电子的碰撞把能量传过去。
+- **对流**：锅底附近的水变热、变轻，往上走，冷水补下来。热量跟着流体一起搬走。
+- **辐射**：手放在炉子旁边，没碰到锅，中间的空气也不烫，手却觉得热。热量以电磁波的形式过来，不需要介质。
+
+每条路有一个最简单的公式，全课围着它们转：
+
+| 方式 | 公式 | 要知道什么 |
+|---|---|---|
+| 导热 | $\Phi=\lambda A\dfrac{\Delta t}{\delta}$ | 材料的导热系数 $\lambda$，厚度 $\delta$ |
+| 对流 | $\Phi=hA\,\Delta t$ | 表面传热系数 $h$，难就难在求它 |
+| 辐射 | $\Phi=\varepsilon A\sigma(T_1^4-T_2^4)$ | 发射率 $\varepsilon$，两边的热力学温度 |
+
+表里的辐射公式只适用于“小物体放在大空间里”，一般情形要用第九章的方法。
+
+### 0.5 热阻：全课最好用的工具 { #ch0-r }
+
+电路里，电流 = 电压差 / 电阻。传热完全一样：
+
+$$
+\Phi=\frac{\Delta t}{R}.
+$$
+
+把导热和对流的公式变个形，就得到各自的热阻：导热 $R=\dfrac{\delta}{\lambda A}$，对流 $R=\dfrac{1}{hA}$，单位都是 K/W。
+
+- **串联**：热量依次穿过几层，热阻相加，每层通过的热流量相同。
+- **并联**：热量有几条路可走，$\dfrac1R=\dfrac1{R_1}+\dfrac1{R_2}$，各路热流量相加。
+- 串联时，**热阻越大的那一层，温度降得越多**，和电阻分压一样。
+
+面积处处相同时，可以只算 1 m²，用 $r=RA$，单位 m²·K/W，这时算出来的是热流密度 $q$。
+
+### 0.6 看懂公式要用的数学 { #ch0-math }
+
+**导数就是斜率**　$\dfrac{\mathrm dt}{\mathrm dx}$ 表示沿 $x$ 方向每走 1 m，温度变多少度。0.1 m 厚的墙，左边 20 ℃、右边 0 ℃，温度是直线，斜率就是 $\dfrac{0-20}{0.1}=-200$ ℃/m。负号说明越往右越冷。
+
+**偏导数** $\dfrac{\partial t}{\partial x}$　温度既随位置变，又随时间变。用 $\partial$ 表示“其他量先不动，只看 $x$ 变化带来的影响”。
+
+**二阶导数** $\dfrac{\mathrm d^2t}{\mathrm dx^2}$ 是斜率的变化率。它为 0，斜率处处一样，温度是直线；大于 0，曲线向下凹（像碗）；小于 0，曲线向上凸（像拱）。
+
+**微分方程**　含有导数的方程。解出来的是一条曲线，不是一个数。解的时候会冒出几个待定常数，要靠已知条件（例如“左边温度是 20 ℃”）定下来。
+
+**指数和对数**　$y=e^{-x}$ 从 1 开始越降越慢，$x=1$ 时剩 36.8%，$x=3$ 时剩 5%。$\ln$ 是它的反函数：由 $e^{-x}=0.1$ 得 $x=-\ln0.1=2.30$。冷却、肋片、换热器的温差都按这种曲线变化。
+
+**双曲函数**　只在肋片里用到，计算器上有 sinh、cosh、tanh 键，教材写作 sh、ch、th：
+
+$$
+\begin{gathered}
+\mathrm{sh}\,x=\frac{e^x-e^{-x}}2,\quad \mathrm{ch}\,x=\frac{e^x+e^{-x}}2\\[4pt]
+\mathrm{th}\,x=\frac{\mathrm{sh}\,x}{\mathrm{ch}\,x}.
+\end{gathered}
+$$
+
+记住 $\mathrm{th}\,x$ 的样子就行：$x$ 很小时约等于 $x$，$x>3$ 后几乎等于 1，不再增加。
+
+### 0.7 流体的几个基本概念 { #ch0-fluid }
+
+**黏性和无滑移**　蜂蜜比水黏，流起来更费劲。任何真实流体，紧贴壁面的那一层都被壁面“粘住”，速度为 0。离壁面越远，速度越大，直到和主流一样。
+
+**运动黏度** $\nu$，单位 m²/s，由动力黏度除以密度得到：$\nu=\mu/\rho$（有的书把 $\mu$ 写成 $\eta$）。它表示“黏住”的影响往外传得多快。
+
+**层流和湍流**　水龙头开小，水柱透明光滑，一层一层平行流动，是**层流**；开大以后水柱翻滚浑浊，是**湍流**。湍流里流体微团上下乱窜，把热量搅开，所以传热强得多。
+
+**怎样判断**　用雷诺数 $Re=\dfrac{ul}{\nu}$，$u$ 是流速，$l$ 是特征长度（管子取内径，平板取沿流向的长度）。$Re$ 大，容易是湍流。
+
+| 场合 | 层流 | 湍流 |
+|---|---|---|
+| 管内 | $Re<2300$ | $Re>10^4$（旺盛湍流） |
+| 平板 | $Re<5\times10^5$ | $Re>5\times10^5$ |
+
+**质量流量**　$q_m=\rho uA_c$，$A_c$ 是管子的**流通截面积** $\pi d^2/4$，不是管壁的换热面积 $\pi dl$。两个面积混用是常见的丢分点。
+
+### 0.8 特征数：没有单位的数 { #ch0-numbers }
+
+$Re$ 的单位全部约掉了，是一个纯数。传热学里有一批这样的数，叫**特征数**。它们都是两种作用的**比值**，大于 1 还是小于 1，说明谁更强：
+
+| 特征数 | 比的是什么 | 在哪章 |
+|---|---|---|
+| $Re$ | 惯性力 : 黏性力 | 五、六 |
+| $Pr$ | 动量扩散 : 热扩散 | 五 |
+| $Nu$ | 对流的强弱，由它求 $h$ | 五、六 |
+| $Gr$ | 浮升力 : 黏性力 | 六 |
+| $Bi$ | 物体内部热阻 : 表面热阻 | 三 |
+| $Fo$ | 时间，但没有单位 | 三 |
+
+用它们的好处是省实验：$h$ 与流速、管径、黏度、密度、比热容、导热系数六个量都有关，写成特征数后只剩 $Nu=f(Re,Pr)$。
+
+### 0.9 查物性表 { #ch0-table }
+
+$\lambda$、$\nu$、$Pr$ 这些物性随温度变。用哪个温度去查，叫**定性温度**，题目或公式会规定。考试会附表，下面两张小表够讲义里新增的例题用。
+
+**饱和水**
+
+| $t$ / ℃ | $\rho$ / (kg/m³) | $c_p$ / [J/(kg·K)] | $\lambda$ / [W/(m·K)] | $\nu$ / (10⁻⁶ m²/s) | $Pr$ |
+|---:|---:|---:|---:|---:|---:|
+| 20 | 998.2 | 4184 | 0.598 | 1.003 | 7.01 |
+| 30 | 995.6 | 4180 | 0.614 | 0.801 | 5.42 |
+| 40 | 992.2 | 4180 | 0.628 | 0.658 | 4.34 |
+| 60 | 983.2 | 4185 | 0.651 | 0.474 | 3.00 |
+| 80 | 971.8 | 4197 | 0.667 | 0.364 | 2.23 |
+
+**干空气（1 个大气压）**
+
+| $t$ / ℃ | $\rho$ / (kg/m³) | $c_p$ / [J/(kg·K)] | $\lambda$ / [W/(m·K)] | $\nu$ / (10⁻⁶ m²/s) | $Pr$ |
+|---:|---:|---:|---:|---:|---:|
+| 20 | 1.205 | 1006 | 0.0259 | 15.1 | 0.708 |
+| 40 | 1.127 | 1007 | 0.0274 | 17.0 | 0.706 |
+| 60 | 1.060 | 1008 | 0.0288 | 19.0 | 0.703 |
+
+数值由 CoolProp 计算，和教材附录可能差 1%–2%，考试以卷后附表为准。
+
+**看表头的倍数**　表里写 1.003，表头写 10⁻⁶ m²/s，实际是 $1.003\times10^{-6}$ m²/s。漏掉它，$Re$ 会差一百万倍。
+
+**表里没有的温度用插值**　求 50 ℃ 水的 $\lambda$：在 40 ℃ 和 60 ℃ 正中间，取 $\dfrac{0.628+0.651}2=0.640$。不在正中间时，按比例取。
+
+### 0.10 第一道完整的计算：冬天一面墙漏多少热 { #ch0-first }
+
+**题目**　室内 20 ℃，室外 −5 ℃。砖墙厚 0.24 m，$\lambda=0.7$ W/(m·K)，面积 10 m²。内侧 $h_1=8$，外侧 $h_2=23$ W/(m²·K)。求漏热量和墙两面的温度。再求加一层 5 cm 保温板（$\lambda=0.04$）后，漏热减少多少。
+
+<figure markdown="span">
+  ![砖墙的温度分布与三段串联热阻](imgs/00-wall.svg){ width="96%" }
+  <figcaption>左边是墙的剖面和温度沿厚度的变化，右边的竖条把总温差按各段拆开，下面是对应的热阻串联。哪一段热阻大，哪一段温度就降得多。</figcaption>
+</figure>
+
+??? example "一步一步算"
+    **第一步：认清路线。**　热量先从室内空气到墙（对流），再穿过墙（导热），最后从墙到室外空气（对流），三段串联。
+
+    **第二步：算每平方米的热阻。**
+
+    $$
+    \begin{aligned}
+    r_1&=\frac18=0.125\\[3pt]
+    r_2&=\frac{0.24}{0.7}=0.343\\[3pt]
+    r_3&=\frac1{23}=0.043.
+    \end{aligned}
+    $$
+
+    单位都是 m²·K/W，总和 $0.511$。
+
+    **第三步：总温差除以总热阻。**
+
+    $$
+    q=\frac{20-(-5)}{0.511}=48.9\ \mathrm{W/m^2}.
+    $$
+
+    乘面积，$\Phi=48.9\times10=489$ W。
+
+    **第四步：一段一段推壁温。**　内壁面 $20-48.9\times0.125=13.9$ ℃，外壁面 $-5+48.9\times0.043=-2.9$ ℃。
+
+    **第五步：检查。**　墙内温降应为 $48.9\times0.343=16.8$ ℃，而 $13.9-(-2.9)=16.8$，对上了。
+
+    **第六步：加保温板。**　多一段热阻 $0.05/0.04=1.25$，总热阻变成 1.761，$q=25/1.761=14.2$ W/m²，**减少 71%**。5 cm 保温板的热阻，是 24 cm 砖墙的 3.6 倍。
+
+第一章、第二章和第十章的题都是这个套路。第九章的辐射网络，也只是把“温差”换成了“辐射力之差”。
+
+### 0.11 本章自测 { #ch0-test }
+
+1. 热流量和热流密度的单位各是什么？
+2. 每秒 0.2 kg 的水从 60 ℃ 降到 40 ℃，放热多少？取 $c_p=4180$ J/(kg·K)。
+3. 两层串联，热阻 0.1 和 0.4 K/W，总温差 50 ℃。热流量是多少？第二层降多少度？
+4. 40 ℃ 的水在内径 20 mm 的管里以 1 m/s 流动，是层流还是湍流？
+5. 0.2 m 厚的平壁，左侧 100 ℃，右侧 60 ℃，$\dfrac{\mathrm dt}{\mathrm dx}$ 是多少？热量往哪边流？
+
+??? example "答案"
+    1. W 和 W/m²。
+    2. $0.2\times4180\times20=16720$ W，约 16.7 kW。
+    3. $50/0.5=100$ W，第二层降 $100\times0.4=40$ ℃。
+    4. $Re=1\times0.02/(0.658\times10^{-6})=3.04\times10^4$，大于 $10^4$，湍流。
+    5. $(60-100)/0.2=-200$ ℃/m，热量往右流，和梯度方向相反。
+
+### 0.12 名词小词典 { #glossary }
+
+| 词 | 一句话解释 |
+|---|---|
+| 稳态 | 各点温度不随时间变，不等于各点温度相同 |
+| 常物性 | 计算时把 $\lambda$、$\rho$、$c$ 当成常数 |
+| 过余温度 $\theta$ | 物体温度减流体温度，用它写公式更短 |
+| 表面传热系数 $h$ | 只管流体与壁面之间这一段 |
+| 传热系数 $k$ | 管从一侧流体到另一侧流体的全过程 |
+| 内热源 $\dot\Phi$ | 每立方米材料自己每秒发多少热，如通电的导线 |
+| 绝热 | 没有热量通过，热流密度为 0 |
+| 主流 | 离壁面足够远、不受壁面影响的流体 |
+| 边界层 | 贴着壁面、速度或温度变化剧烈的薄层 |
+| 定性温度 | 用来查物性的温度 |
+| 特征长度 | 代入特征数的那个尺寸，各公式规定不同 |
+| 强制对流、自然对流 | 靠风机或泵推动、靠冷热密度差推动 |
+| 饱和温度 $t_s$ | 当前压力下的沸点 |
+| 过热度 | 壁温比饱和温度高多少 |
+| 发射率 $\varepsilon$ | 实际物体的辐射力是同温黑体的几成 |
+| 吸收比 $\alpha$ | 照过来的辐射被吸收了几成 |
+| 漫灰表面 | 辐射各方向均匀，$\varepsilon$ 也不随波长变的理想表面 |
+| 热容量 $q_mc_p$ | 一股流体每升高 1 K 每秒要吸多少热，换热器里用 |
+
+---
+
 ## 第一章 · 热量传递的基本方式及传热过程 { #ch1 }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟三个公式</span></div>
@@ -287,7 +566,10 @@ comments: true
     一维平壁的**傅里叶定律**：
 
     $$
-    \Phi=-\lambda A\frac{\mathrm{d}t}{\mathrm{d}x}\ \ (\mathrm W),\qquad q=\frac{\Phi}{A}=-\lambda\frac{\mathrm{d}t}{\mathrm{d}x}\ \ (\mathrm{W/m^2})
+    \begin{gathered}
+    \Phi=-\lambda A\frac{\mathrm{d}t}{\mathrm{d}x}\ \ (\mathrm W),\\[4pt]
+    q=\frac{\Phi}{A}=-\lambda\frac{\mathrm{d}t}{\mathrm{d}x}\ \ (\mathrm{W/m^2})
+    \end{gathered}
     $$
 
     - **热流量** $\Phi$：单位时间通过某一面积的热量，单位 W。
@@ -315,10 +597,29 @@ comments: true
     黑体的辐射力由**斯忒藩–玻尔兹曼定律**给出；实际物体乘上发射率 $\varepsilon$（$0<\varepsilon<1$）。一个表面积为 $A_1$ 的物体被很大的空腔包住时，两者间的辐射换热：
 
     $$
-    E_b=\sigma T^4,\qquad \Phi=\varepsilon_1A_1\sigma\left(T_1^4-T_2^4\right),\qquad \sigma=5.67\times10^{-8}\ \mathrm{W/(m^2\cdot K^4)}
+    \begin{gathered}
+    E_b=\sigma T^4,\\[4pt]
+    \Phi=\varepsilon_1A_1\sigma\left(T_1^4-T_2^4\right),\\[4pt]
+    \sigma=5.67\times10^{-8}\ \mathrm{W/(m^2\cdot K^4)}
+    \end{gathered}
     $$
 
     温度一定要用**热力学温度 K**。
+
+**各算一个数，感受大小**
+
+- **导热**：5 mm 厚的玻璃，$\lambda=1$ W/(m·K)，两面只差 2 ℃，$q=1\times2/0.005=400$ W/m²。薄的东西，温差很小也能传很多热。
+- **对流**：人体表面积 1.8 m²，衣服外表面 30 ℃，室温 20 ℃，$h=4$，散热 $4\times1.8\times10=72$ W。
+- **辐射**：同一个人，墙壁也是 20 ℃，$\varepsilon=0.95$，散热
+
+$$
+\begin{aligned}
+\Phi&=0.95\times1.8\times5.67\times10^{-8}\\
+&\quad\times(303^4-293^4)\approx103\ \mathrm W.
+\end{aligned}
+$$
+
+后两个数说明：**室温下，辐射和自然对流差不多大**，算人体或暖气片散热时不能把辐射丢掉。
 
 ??? example "题 1-3｜名词解释：对流传热（东南 2002 考研）"
     **题目**：名词解释：对流传热
@@ -365,6 +666,8 @@ comments: true
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
 
+第一次学的话，先看 [0.10 节那面墙](#ch0-first)，这里把它写成一般公式。
+
 **传热过程**指热量从壁面一侧的流体穿过固体壁传到另一侧流体的过程。以平壁为例，它是三段串联：热流体 → 壁面（对流），壁内（导热），壁面 → 冷流体（对流）。稳态时三段的热流量相等。
 
 !!! key-point "热阻：把传热写成“欧姆定律”"
@@ -382,7 +685,10 @@ comments: true
     串联热阻相加，于是平壁两侧流体之间：
 
     $$
-    \Phi=\frac{t_{f1}-t_{f2}}{\dfrac{1}{h_1A}+\dfrac{\delta}{\lambda A}+\dfrac{1}{h_2A}}=kA\,(t_{f1}-t_{f2}),\qquad \frac1k=\frac{1}{h_1}+\frac{\delta}{\lambda}+\frac{1}{h_2}
+    \begin{gathered}
+    \Phi=\frac{t_{f1}-t_{f2}}{\dfrac{1}{h_1A}+\dfrac{\delta}{\lambda A}+\dfrac{1}{h_2A}}=kA\,(t_{f1}-t_{f2}),\\[4pt]
+    \frac1k=\frac{1}{h_1}+\frac{\delta}{\lambda}+\frac{1}{h_2}
+    \end{gathered}
     $$
 
     **传热系数** $k$ 的单位是 $\mathrm{W/(m^2\cdot K)}$，数值上等于冷热流体温差 1 K、面积 1 $\mathrm{m^2}$ 时的热流量，表示整个传热过程的强弱。
@@ -466,6 +772,17 @@ comments: true
 
     *笔记批注*：热量路径是 空气（气温）→ 地表 → 太空；没零下但结霜。
 
+### 第一章学完检验 { #ch1-check }
+
+1. 保温杯夹层抽成真空，还剩哪种传热方式？
+2. 一块薄金属板，一侧是水（$h=2000$），一侧是空气（$h=10$）。板的温度接近水还是空气？
+3. $h$ 和 $\lambda$，哪个是物性？
+
+??? example "答案"
+    1. 辐射。导热和对流都需要介质。
+    2. 接近水。水侧热阻 1/2000 远小于空气侧 1/10，温降几乎全在空气侧。
+    3. $\lambda$ 是物性。$h$ 还取决于流速、形状等，不是物性。
+
 ---
 
 ## 第二章 · 导热的理论基础及稳态导热计算 { #ch2 }
@@ -487,8 +804,10 @@ comments: true
     在导热现象中，单位时间内通过给定截面的热量，正比于垂直于该截面方向上的温度变化率和截面面积，方向与温度升高的方向相反：
 
     $$
-    \boldsymbol q=-\lambda\,\mathrm{grad}\,t=-\lambda\frac{\partial t}{\partial n}\boldsymbol n,\qquad
+    \begin{gathered}
+    \boldsymbol q=-\lambda\,\mathrm{grad}\,t=-\lambda\frac{\partial t}{\partial n}\boldsymbol n,\\[4pt]
     \boldsymbol q=-\lambda\left(\frac{\partial t}{\partial x}\boldsymbol i+\frac{\partial t}{\partial y}\boldsymbol j+\frac{\partial t}{\partial z}\boldsymbol k\right)
+    \end{gathered}
     $$
 
     - **负号的含义**（简答原题）：温度梯度指向温度升高的方向，而热量总是从高温传向低温，两者方向相反，所以加负号。负号保证 $q$ 为正时热量顺着温度降低的方向流动，体现了热力学第二定律。
@@ -501,6 +820,8 @@ comments: true
     - 量级：纯金属最大（铜约 400），合金次之，非金属固体、液体、气体依次减小（空气约 0.026）。
     - 随温度变化：**纯金属的 $\lambda$ 一般随温度升高而减小**（晶格振动加剧，阻碍自由电子运动）；气体随温度升高而增大；大多数液体（水除外）随温度升高而减小。
     - **保温材料**：国家标准规定平均温度不高于 350℃ 时 $\lambda$ 不大于 $0.12\ \mathrm{W/(m\cdot K)}$ 的材料。它们大多是多孔材料，孔隙中的空气导热系数很小；受潮后孔隙里换成了水，$\lambda$ 会明显增大，所以保温材料要防潮。
+
+**用一个数看懂公式**　0.1 m 厚的平板，左面 100 ℃、右面 20 ℃，$\lambda=0.5$。梯度是 $(20-100)/0.1=-800$ ℃/m，$q=-0.5\times(-800)=400$ W/m²。两个负号相乘得正，表示热量往右流，也就是流向冷的一侧。
 
 ??? example "题 2-44｜导热系数的物理意义；纯金属的导热系数随温度怎么变（湖大 2006 考研）"
     **题目**：简述导热系数 $\lambda$ 的物理意义，并说明温度升高时纯金属的导热系数的大小变化趋势如何？为什么？
@@ -522,6 +843,10 @@ comments: true
   你的浏览器不支持视频播放，可以<a href="videos/conduction-equation.mp4">下载后观看</a>。
 </video>
 
+**先用一句话理解**：盯住物体里一个很小的方块，**存下的热 = 流进来的 − 流出去的 + 自己发的**。把这句话写成数学式，就是导热微分方程。
+
+第一遍只要认得一维的形式。$\dfrac{\partial t}{\partial\tau}=a\dfrac{\partial^2t}{\partial x^2}$ 是说：某点温度变化的快慢，由温度曲线在那里有多弯决定。曲线是直的，流进等于流出，温度就不再变，这就是稳态。
+
 傅里叶定律加上能量守恒，得到导热微分方程。往年简答考过“写出常物性、无内热源的一维导热微分方程，并说明热扩散率的物理意义”。
 
 !!! key-point "导热微分方程（直角坐标）"
@@ -542,8 +867,10 @@ comments: true
     取微元体 $\mathrm dx\,\mathrm dy\,\mathrm dz$。由傅里叶定律，$x$ 方向导入、导出的热流量为
 
     $$
-    \Phi_x=-\lambda\frac{\partial t}{\partial x}\mathrm dy\,\mathrm dz,\qquad
+    \begin{gathered}
+    \Phi_x=-\lambda\frac{\partial t}{\partial x}\mathrm dy\,\mathrm dz,\\[4pt]
     \Phi_{x+\mathrm dx}=\Phi_x+\frac{\partial\Phi_x}{\partial x}\mathrm dx
+    \end{gathered}
     $$
 
     所以 $x$ 方向净导入
@@ -655,6 +982,10 @@ comments: true
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：背熟</span></div>
 
+微分方程的解里有待定常数，光有方程定不出温度。就像知道一辆车的速度，还要知道它从哪出发，才能算出位置。
+
+三类边界条件对应三种日常情形：第一类是**把表面温度按住**，例如贴着正在融化的冰；第二类是**按住热流**，例如贴一片恒功率电热膜；第三类是**放在风里吹**，表面温度自己调整。
+
 解具体问题还要给**定解条件**：非稳态问题要有**初始条件**（$\tau=0$ 时的温度分布），所有问题都要有**边界条件**。
 
 !!! key-point "三类边界条件"
@@ -697,7 +1028,11 @@ comments: true
     $\dfrac{\mathrm d^2t}{\mathrm dx^2}=0$，边界 $x=0$ 处 $t=t_1$、$x=\delta$ 处 $t=t_2$，温度呈**直线**分布：
 
     $$
-    t=t_1-\frac{t_1-t_2}{\delta}x,\qquad q=\frac{\lambda(t_1-t_2)}{\delta},\qquad R=\frac{\delta}{\lambda A}
+    \begin{gathered}
+    t=t_1-\frac{t_1-t_2}{\delta}x,\\[4pt]
+    q=\frac{\lambda(t_1-t_2)}{\delta},\\[4pt]
+    R=\frac{\delta}{\lambda A}
+    \end{gathered}
     $$
 
     $n$ 层平壁（层间接触良好）热阻串联：
@@ -712,7 +1047,10 @@ comments: true
     $\dfrac{1}{r}\dfrac{\mathrm d}{\mathrm dr}\left(r\dfrac{\mathrm dt}{\mathrm dr}\right)=0$，解得 $t=c_1\ln r+c_2$，温度呈**对数曲线**分布：
 
     $$
-    \Phi=\frac{2\pi\lambda l\,(t_1-t_2)}{\ln(r_2/r_1)},\qquad R=\frac{\ln(d_2/d_1)}{2\pi\lambda l}
+    \begin{gathered}
+    \Phi=\frac{2\pi\lambda l\,(t_1-t_2)}{\ln(r_2/r_1)},\\[4pt]
+    R=\frac{\ln(d_2/d_1)}{2\pi\lambda l}
+    \end{gathered}
     $$
 
     多层圆筒壁：$\Phi=\dfrac{2\pi l\,(t_1-t_{n+1})}{\sum\limits_{i=1}^{n}\dfrac{1}{\lambda_i}\ln\dfrac{d_{i+1}}{d_i}}$。
@@ -725,8 +1063,31 @@ comments: true
     $\Phi=-\lambda\cdot4\pi r^2\dfrac{\mathrm dt}{\mathrm dr}=$ 常数，分离变量积分：
 
     $$
-    \Phi=\frac{4\pi\lambda\,(t_1-t_2)}{\dfrac{1}{r_1}-\dfrac{1}{r_2}},\qquad R=\frac{1}{4\pi\lambda}\left(\frac1{r_1}-\frac1{r_2}\right)
+    \begin{gathered}
+    \Phi=\frac{4\pi\lambda\,(t_1-t_2)}{\dfrac{1}{r_1}-\dfrac{1}{r_2}},\\[4pt]
+    R=\frac{1}{4\pi\lambda}\left(\frac1{r_1}-\frac1{r_2}\right)
+    \end{gathered}
     $$
+
+??? example "入门例｜蒸汽管包保温层，每米漏多少热"
+    钢管内径 50 mm、外径 60 mm，$\lambda=50$。外面包 40 mm 厚保温层，$\lambda=0.05$。管内壁 150 ℃，保温层外表面 40 ℃。求每米管长的漏热。
+
+    **① 三个直径**：$d_1=50$，$d_2=60$，$d_3=60+2\times40=140$ mm。保温层两边都有，厚度要加两次。
+
+    **② 每米的热阻**，两层串联：
+
+    $$
+    \begin{aligned}
+    R_1&=\frac{\ln(60/50)}{2\pi\times50}=0.00058\\[4pt]
+    R_2&=\frac{\ln(140/60)}{2\pi\times0.05}=2.697.
+    \end{aligned}
+    $$
+
+    单位是 m·K/W。
+
+    **③ 漏热**：$\Phi_l=\dfrac{150-40}{2.698}=40.8$ W/m。
+
+    **④ 看一眼结果**：钢管的热阻只有保温层的五千分之一，温降几乎全在保温层里。所以做题时金属薄壁的热阻常常可以忽略。
 
 !!! definition "接触热阻"
     两个固体表面接触时，实际只在一些凸点上真正接触，其余是充满空气的缝隙。热量穿过界面时多出来的阻力叫**接触热阻**，表现为界面两侧有一个温度突降。增大压紧力、降低表面粗糙度、在界面涂导热硅脂或垫软金属箔都能减小它。
@@ -751,7 +1112,10 @@ comments: true
     (1) 热流密度由烟气侧对流给出：$q=h(T_\infty-T_{s,i})=25\times200=5000\ \mathrm{W/m^2}$。又
 
     $$
-    q=\frac{T_{s,i}-T_{s,o}}{R}=\frac{580\ \mathrm{K}}{L_A/k_A+L_C/k_C+L_B/\lambda_B}\ \Rightarrow\ \lambda_B=1.53\ \mathrm{W/(m\cdot K)}
+    \begin{gathered}
+    q=\frac{T_{s,i}-T_{s,o}}{R}=\frac{580\ \mathrm{K}}{L_A/k_A+L_C/k_C+L_B/\lambda_B}\\[4pt]
+    \Rightarrow\ \lambda_B=1.53\ \mathrm{W/(m\cdot K)}
+    \end{gathered}
     $$
 
     (2) 热阻网络（单位面积）：烟气 $T_\infty=800$℃ —（$1/h=0.04\ \mathrm{(m^2\cdot K)/W}$）— $T_{s,i}=600$℃ —（$L_A/k_A=0.015$）— $T_{B,A}=525$℃ —（$L_B/\lambda_B=0.098$）— $T_{C,B}=35$℃ —（$L_C/k_C=0.003$）— $T_{s,o}=20$℃；$q=5000\ \mathrm{W/m^2}$。
@@ -774,8 +1138,10 @@ comments: true
     设圆筒内径 $d_1$、厚度 $\delta$、长度 $l$，外径 $d_2=d_1+2\delta$；平壁面积取圆筒内表面积 $\pi d_1l$：
 
     $$
-    R_{\text{平}}=\frac{\delta}{\lambda\pi d_1l},\qquad
+    \begin{gathered}
+    R_{\text{平}}=\frac{\delta}{\lambda\pi d_1l},\\[4pt]
     R_{\text{筒}}=\frac{\ln\left(1+\frac{2\delta}{d_1}\right)}{2\pi\lambda l}<\frac{2\delta/d_1}{2\pi\lambda l}=R_{\text{平}}
+    \end{gathered}
     $$
 
     这里用到了 $\ln(1+x)<x$。圆筒外侧的导热面积比内表面大，所以热阻更小。
@@ -825,9 +1191,10 @@ comments: true
 截面积或导热系数沿热流方向变化时，不用解微分方程，直接对傅里叶定律分离变量积分：
 
 $$
-\Phi\int_{x_1}^{x_2}\frac{\mathrm dx}{A(x)}=-\int_{t_1}^{t_2}\lambda(t)\,\mathrm dt
-\quad\Rightarrow\quad
-\Phi=\frac{\bar\lambda\,(t_1-t_2)}{\displaystyle\int_{x_1}^{x_2}\frac{\mathrm dx}{A(x)}}
+\begin{gathered}
+\Phi\int_{x_1}^{x_2}\frac{\mathrm dx}{A(x)}=-\int_{t_1}^{t_2}\lambda(t)\,\mathrm dt\\[4pt]
+\Rightarrow\  \Phi=\frac{\bar\lambda\,(t_1-t_2)}{\displaystyle\int_{x_1}^{x_2}\frac{\mathrm dx}{A(x)}}
+\end{gathered}
 $$
 
 其中 $\bar\lambda$ 是 $\lambda(t)$ 在 $t_1$–$t_2$ 间的积分平均值。代入 $A=2\pi rl$ 或 $A=4\pi r^2$，就回到上一节的圆筒壁、球壳公式。
@@ -877,13 +1244,20 @@ $$
     取对称面为 $x=0$，平壁半厚 $\delta$：
 
     $$
-    \frac{\mathrm d^2t}{\mathrm dx^2}+\frac{\dot\Phi}{\lambda}=0;\qquad x=0:\ \frac{\mathrm dt}{\mathrm dx}=0;\qquad x=\delta:\ -\lambda\frac{\mathrm dt}{\mathrm dx}=h\,(t-t_f)
+    \begin{gathered}
+    \frac{\mathrm d^2t}{\mathrm dx^2}+\frac{\dot\Phi}{\lambda}=0;\\[4pt]
+    x=0:\ \frac{\mathrm dt}{\mathrm dx}=0;\\[4pt]
+    x=\delta:\ -\lambda\frac{\mathrm dt}{\mathrm dx}=h\,(t-t_f)
+    \end{gathered}
     $$
 
     积分两次并代入边界条件：
 
     $$
-    t=\frac{\dot\Phi}{2\lambda}\left(\delta^2-x^2\right)+\frac{\dot\Phi\delta}{h}+t_f,\qquad q=\dot\Phi x
+    \begin{gathered}
+    t=\frac{\dot\Phi}{2\lambda}\left(\delta^2-x^2\right)+\frac{\dot\Phi\delta}{h}+t_f,\\[4pt]
+    q=\dot\Phi x
+    \end{gathered}
     $$
 
     - 壁面温度 $t_w=t_f+\dfrac{\dot\Phi\delta}{h}$，就是“半厚内全部发热量 $\dot\Phi\delta$ 都要靠对流散走”。
@@ -893,9 +1267,11 @@ $$
 !!! key-point "实心圆柱：外表面温度为 $t_w$"
 
     $$
-    \frac{1}{r}\frac{\mathrm d}{\mathrm dr}\left(r\frac{\mathrm dt}{\mathrm dr}\right)+\frac{\dot\Phi}{\lambda}=0
-    \ \Rightarrow\
-    t=t_w+\frac{\dot\Phi}{4\lambda}\left(r_1^2-r^2\right),\qquad t_{\max}=t_w+\frac{\dot\Phi r_1^2}{4\lambda}
+    \begin{gathered}
+    \frac{1}{r}\frac{\mathrm d}{\mathrm dr}\left(r\frac{\mathrm dt}{\mathrm dr}\right)+\frac{\dot\Phi}{\lambda}=0\\[4pt]
+    \Rightarrow\ t=t_w+\frac{\dot\Phi}{4\lambda}\left(r_1^2-r^2\right),\\[4pt]
+    t_{\max}=t_w+\frac{\dot\Phi r_1^2}{4\lambda}
+    \end{gathered}
     $$
 
     对比记忆：平壁是 $\dfrac{\dot\Phi\delta^2}{2\lambda}$，圆柱是 $\dfrac{\dot\Phi r^2}{4\lambda}$，球是 $\dfrac{\dot\Phi r^2}{6\lambda}$。分母的 2、4、6 对应一维、二维、三维散热。
@@ -967,13 +1343,19 @@ $$
     导热微分方程（球坐标，一维稳态）：
 
     $$
-    \frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\left(\lambda r^2\frac{\mathrm{d}t}{\mathrm{d}r}\right)+\dot\Phi=0\ \Rightarrow\ \frac{\mathrm{d}}{\mathrm{d}r}\left(\lambda r^2\frac{\mathrm{d}t}{\mathrm{d}r}\right)=-\dot\Phi r^2
+    \begin{gathered}
+    \frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\left(\lambda r^2\frac{\mathrm{d}t}{\mathrm{d}r}\right)+\dot\Phi=0\\[4pt]
+    \Rightarrow\ \frac{\mathrm{d}}{\mathrm{d}r}\left(\lambda r^2\frac{\mathrm{d}t}{\mathrm{d}r}\right)=-\dot\Phi r^2
+    \end{gathered}
     $$
 
     边界：$r=r_s$ 时 $-\lambda\dfrac{\mathrm{d}t}{\mathrm{d}r}=h(t-t_f)$；$r=0$ 时 $\dfrac{\mathrm{d}t}{\mathrm{d}r}=0$。积分一次得 $\lambda r^2\dfrac{\mathrm{d}t}{\mathrm{d}r}=-\dfrac13\dot\Phi r^3+C_0$，$C_0=0$，故 $\dfrac{\mathrm{d}t}{\mathrm{d}r}=-\dfrac{\dot\Phi}{3\lambda}r$，再积分 $t=-\dfrac{\dot\Phi}{6\lambda}r^2+C_1$。代入 $r=r_s$ 的边界条件：
 
     $$
-    \dot\Phi\frac{r_s}{3}=h\left(-\frac{\dot\Phi}{6\lambda}r_s^2+C_1-t_f\right)\ \Rightarrow\ C_1=\frac{\dot\Phi r_s}{3h}+\frac{\dot\Phi r_s^2}{6\lambda}+t_f
+    \begin{gathered}
+    \dot\Phi\frac{r_s}{3}=h\left(-\frac{\dot\Phi}{6\lambda}r_s^2+C_1-t_f\right)\\[4pt]
+    \Rightarrow\ C_1=\frac{\dot\Phi r_s}{3h}+\frac{\dot\Phi r_s^2}{6\lambda}+t_f
+    \end{gathered}
     $$
 
     $$
@@ -1006,6 +1388,13 @@ $$
   你的浏览器不支持视频播放，可以<a href="videos/fins.mp4">下载后观看</a>。
 </video>
 
+**为什么要肋片**　对流散热 $\Phi=hA\Delta t$。空气的 $h$ 很小，又不好提高，就把面积 $A$ 做大，电脑散热器上一排排薄片就是这样来的。但热量要从肋根一路导到肋端，越往外温度越低，散热越少。所以增加一倍面积，散热增加不到一倍，**肋效率**就是用来打这个折扣的。
+
+<figure markdown="span">
+  ![铝片和不锈钢片的温度分布与肋效率](imgs/02-fin.svg){ width="96%" }
+  <figcaption>两片肋尺寸相同：厚 1 mm、高 20 mm，h=50 W/(m²·K)。铝的导热系数取 200，不锈钢取 15。肋片的颜色表示温度，越红越热。</figcaption>
+</figure>
+
 **肋片**是贴在表面上的扩展体（散热片、翅片），用来增大传热面积。热量沿肋高方向导热，同时从侧面以对流散走。肋很薄，截面上温度可看成均匀，所以按“带负内热源的一维导热”处理。
 
 前人整理的范围里，2.4.2 只考**等截面直肋的效率和肋面总效率**。下面的推导要能自己写出来。
@@ -1022,13 +1411,20 @@ $$
     **② 代入一维导热方程** $\dfrac{\mathrm d^2t}{\mathrm dx^2}+\dfrac{\dot\Phi}{\lambda}=0$，并令过余温度 $\theta=t-t_\infty$、$m=\sqrt{\dfrac{hP}{\lambda A_c}}$：
 
     $$
-    \frac{\mathrm d^2\theta}{\mathrm dx^2}=m^2\theta;\qquad x=0:\ \theta=\theta_0;\qquad x=H:\ \frac{\mathrm d\theta}{\mathrm dx}=0
+    \begin{gathered}
+    \frac{\mathrm d^2\theta}{\mathrm dx^2}=m^2\theta;\\[4pt]
+    x=0:\ \theta=\theta_0;\\[4pt]
+    x=H:\ \frac{\mathrm d\theta}{\mathrm dx}=0
+    \end{gathered}
     $$
 
     **③ 解方程。** 通解 $\theta=c_1e^{mx}+c_2e^{-mx}$，代入边界条件：
 
     $$
-    \theta=\theta_0\frac{\mathrm{ch}\left[m(x-H)\right]}{\mathrm{ch}(mH)},\qquad \theta_H=\frac{\theta_0}{\mathrm{ch}(mH)}
+    \begin{gathered}
+    \theta=\theta_0\frac{\mathrm{ch}\left[m(x-H)\right]}{\mathrm{ch}(mH)},\\[4pt]
+    \theta_H=\frac{\theta_0}{\mathrm{ch}(mH)}
+    \end{gathered}
     $$
 
     **④ 散热量。** 稳态时肋片散掉的热量全部从肋根导入：
@@ -1053,11 +1449,29 @@ $$
     - **$h$ 增大** → $\eta_f$ 下降。
     - $H\to0$ 时 $\eta_f\to100\%$（填空原题）。
 
+??? example "入门例｜图中铝片和不锈钢片的效率"
+    薄直肋用 $m=\sqrt{\dfrac{2h}{\lambda\delta}}$，长度都化成 m。
+
+    **铝片**：
+
+    $$
+    m=\sqrt{\frac{2\times50}{200\times0.001}}=22.4\ \mathrm{m^{-1}}
+    $$
+
+    $mH=22.4\times0.02=0.447$，$\mathrm{th}(0.447)=0.420$，$\eta_f=0.420/0.447=0.94$。
+
+    **不锈钢片**：只把 $\lambda$ 换成 15，$mH=1.63$，$\eta_f=0.57$。所以散热片用铝或铜。
+
+    **铝片加高一倍**：$mH=0.894$，$\eta_f=0.80$。面积变成 2 倍，效率从 0.94 降到 0.80，散热是原来的 1.70 倍。
+
 !!! key-point "肋面总效率"
     肋片表面积 $A_f$，肋间裸露的基础面积 $A_r$，总面积 $A_0=A_f+A_r$。肋间基础面处于肋根温度，效率为 1：
 
     $$
-    \Phi=h\theta_0\left(A_r+\eta_fA_f\right)=hA_0\theta_0\,\eta_0,\qquad \eta_0=\frac{A_r+\eta_fA_f}{A_r+A_f}
+    \begin{gathered}
+    \Phi=h\theta_0\left(A_r+\eta_fA_f\right)=hA_0\theta_0\,\eta_0,\\[4pt]
+    \eta_0=\frac{A_r+\eta_fA_f}{A_r+A_f}
+    \end{gathered}
     $$
 
     $\eta_0$ 总是大于 $\eta_f$。计算加肋表面的换热量：求 $mH$ 和 $\eta_f$ → 求理想散热量 → 乘效率。
@@ -1122,8 +1536,11 @@ $$
     $\dfrac{P}{A_c}=\dfrac{2L+4\delta}{2L\delta}\ (L\to\infty)=\dfrac{1}{\delta}$。导热微分方程
 
     $$
-    \frac{\mathrm{d}^2t}{\mathrm{d}x^2}+\frac{\dot\Phi}{\lambda}=0,\qquad \dot\Phi=\frac{-\Phi_s}{A_c\,\mathrm{d}x},\ \Phi_s=P\,\mathrm{d}x\,h(t-t_f)
-    \ \Rightarrow\ \frac{\mathrm{d}^2\theta}{\mathrm{d}x^2}=\frac{h}{\lambda\delta}\theta=m^2\theta
+    \begin{gathered}
+    \frac{\mathrm{d}^2t}{\mathrm{d}x^2}+\frac{\dot\Phi}{\lambda}=0,\\[4pt]
+    \dot\Phi=\frac{-\Phi_s}{A_c\,\mathrm{d}x},\ \Phi_s=P\,\mathrm{d}x\,h(t-t_f)\\[4pt]
+    \Rightarrow\ \frac{\mathrm{d}^2\theta}{\mathrm{d}x^2}=\frac{h}{\lambda\delta}\theta=m^2\theta
+    \end{gathered}
     $$
 
     $m=\sqrt{\dfrac{h}{\lambda\delta}}$，$\theta_0=t_w-t_f=30\,^\circ\mathrm{C}$，$mH=0.1\times\sqrt{\dfrac{32}{50\times0.01}}=0.8$。温度分布 $\theta=\theta_0\dfrac{\mathrm{ch}[m(x-H)]}{\mathrm{ch}(mH)}$。板中心即肋端：
@@ -1140,7 +1557,10 @@ $$
     把表面散热视为负内热源：$\Phi_s=P\,\mathrm{d}x\,h(t-t_\infty)$，$\dot\Phi=-\dfrac{\Phi_s}{A\,\mathrm{d}x}$，于是 $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}=\dfrac{hP}{\lambda A}(t-t_\infty)$。令 $\theta=t-t_\infty$，$m=\sqrt{\dfrac{hP}{\lambda A}}$：$\dfrac{\mathrm{d}^2\theta}{\mathrm{d}x^2}=m^2\theta$，边界 $x=0,\ \theta=\theta_1=T_1-T_\infty$；$x=L,\ \theta=\theta_2=T_2-T_\infty$。通解 $\theta=c_1e^{mx}+c_2e^{-mx}$，由边界条件
 
     $$
-    c_1=\frac{\theta_2-\theta_1e^{-mL}}{e^{mL}-e^{-mL}},\qquad c_2=\frac{\theta_1e^{mL}-\theta_2}{e^{mL}-e^{-mL}}
+    \begin{gathered}
+    c_1=\frac{\theta_2-\theta_1e^{-mL}}{e^{mL}-e^{-mL}},\\[4pt]
+    c_2=\frac{\theta_1e^{mL}-\theta_2}{e^{mL}-e^{-mL}}
+    \end{gathered}
     $$
 
     温度分布为
@@ -1176,8 +1596,10 @@ $$
     **推导**：把表面散热与吸收的太阳辐射合并成源项（能量平衡：$(\Phi_x-\Phi_{x+\mathrm{d}x})+\Phi_{\text{sun}}=\Phi_{\text{对流}}$）：
 
     $$
-    \Phi_s=hP\,\mathrm{d}x\,(t-t_\infty)-q_rP\,\mathrm{d}x,\qquad
+    \begin{gathered}
+    \Phi_s=hP\,\mathrm{d}x\,(t-t_\infty)-q_rP\,\mathrm{d}x,\\[4pt]
     \dot\Phi=\frac{-\Phi_s}{A_c\,\mathrm{d}x}=\frac{-hP(t-t_\infty)+q_rP}{A_c}=-\frac{hP}{A_c}\left(t-t_\infty-\frac{q_r}{h}\right)
+    \end{gathered}
     $$
 
     肋片的导热微分方程与边界条件为 $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$；$x=0,\ t=t_0$；$x=\dfrac{s}{2},\ \dfrac{\mathrm{d}t}{\mathrm{d}x}=0$。代入得
@@ -1263,12 +1685,28 @@ $$
     **计算**：据式（2-50）有
 
     $$
-    t_H-t_f=\frac{t_0-t_f}{\mathrm{ch}(mH)},\qquad m=\sqrt{\frac{hP}{\lambda A_c}}=\sqrt{\frac{h}{\lambda\delta}}\quad(P=\pi d,\ A_c=\pi d\delta)
+    \begin{gathered}
+    t_H-t_f=\frac{t_0-t_f}{\mathrm{ch}(mH)},\\[4pt]
+    m=\sqrt{\frac{hP}{\lambda A_c}}=\sqrt{\frac{h}{\lambda\delta}}\quad(P=\pi d,\ A_c=\pi d\delta)
+    \end{gathered}
     $$
 
     $mH=\sqrt{\dfrac{h}{\lambda\delta}}H=3.13$，解得 $t_f=104.7\,^\circ\mathrm{C}$，误差 $t_f-t_H=4.7\,^\circ\mathrm{C}$。
 
     *笔记批注*：减小 $t_H-t_f$ 要 $\mathrm{ch}(mH)\uparrow$，即 $mH\uparrow$：$\lambda\downarrow$（导热系数小）、$H\uparrow$（管高增大）、$\delta\downarrow$（壁厚减小）、$h\uparrow$（对流换热增强）。**套管温度计与增加肋片是相反过程，要减少热量损失。**
+
+### 第二章学完检验 { #ch2-check }
+
+1. 两层平壁，单位面积热阻 0.1 和 0.3 m²·K/W，两侧表面 100 ℃ 和 20 ℃。热流密度和界面温度是多少？
+2. 稳态圆筒壁里，沿半径不变的是 $q$ 还是 $\Phi$？
+3. 肋片加高，肋效率和总散热量分别怎样变？
+4. 平壁半厚 0.02 m，均匀发热 $\dot\Phi=10^5$ W/m³，$\lambda=20$，两侧 $h=500$，流体 30 ℃。壁面和中心温度是多少？
+
+??? example "答案"
+    1. $q=80/0.4=200$ W/m²，界面 $100-200\times0.1=80$ ℃。
+    2. $\Phi$ 不变。面积随半径变大，$q$ 变小。
+    3. 效率下降；散热量仍增加，但越来越慢，最后几乎不增加。
+    4. 壁面 $30+10^5\times0.02/500=34$ ℃；中心 $34+\dfrac{10^5\times0.02^2}{2\times20}=35$ ℃。
 
 ---
 
@@ -1300,7 +1738,7 @@ $$
 !!! example "“冰冻三尺，非一日之寒”的传热学解释（考生回忆简答原题）"
     1. 土壤冻结是**非稳态导热**：冬天地表温度降到 0℃ 以下后，冷量通过导热一层一层往地下传。
     2. 土壤的**热扩散率很小**，温度变化传播得很慢；同时水结冰要放出大量凝固潜热，冻结锋面前进更慢。
-    3. 由 $Fo=a\tau/l^2$，要让深度 $l$ 处有明显的温度变化，需要的时间 $\tau\propto l^2/a$，与深度的平方成正比。冻到三尺深，需要长时间持续的低温，不是一天能做到的。
+    3. 由 $Fo=a\tau/l^2$，要让深度 $l$ 处有明显的温度变化，需要的时间 $\tau\propto l^2/a$，与深度的平方成正比。取土壤 $a=5\times10^{-7}$ m²/s：影响到 0.1 m 深约要 5.6 小时，到 1 m 深约要 23 天。深度变 10 倍，时间变 100 倍。冻到三尺深，需要长时间持续的低温，不是一天能做到的。
 
 ??? example "题 3-3｜非周期加热、冷却的两个阶段（华中科大 2005 考研）"
     **题目**：非周期性的加热或冷却过程可以分为哪两个阶段，它们各自有什么特征？
@@ -1371,6 +1809,8 @@ $$
   你的浏览器不支持视频播放，可以<a href="videos/lumped.mp4">下载后观看</a>。
 </video>
 
+**直觉**　刚出锅的小汤圆，里外差不多烫；一个大红薯，外面凉了里面还烫嘴。小的、导热好的东西，内部来不及形成温差，整个物体可以当成一个温度来算，微分方程就从“随位置和时间变”简化成“只随时间变”。
+
 当 $Bi$ 很小时，物体内部温差远小于表面与流体间的温差，可以把整个物体看成一个温度均匀、只随时间变化的“点”。这种忽略内部导热热阻的方法叫**集总参数法**（也叫集中参数法）。导热系数大、尺寸小、表面传热系数低的物体都可能适用，比如热电偶接点、小金属球、细铜棒。
 
 !!! key-point "集总参数法：推导"
@@ -1383,17 +1823,19 @@ $$
     令 $\theta=t-t_\infty$，初始条件 $\theta(0)=\theta_0=t_0-t_\infty$，分离变量积分：
 
     $$
-    \int_{\theta_0}^{\theta}\frac{\mathrm d\theta}{\theta}=-\frac{hA}{\rho cV}\int_0^{\tau}\mathrm d\tau
-    \quad\Rightarrow\quad
-    \frac{\theta}{\theta_0}=\frac{t-t_\infty}{t_0-t_\infty}=\exp\left(-\frac{hA}{\rho cV}\tau\right)
+    \begin{gathered}
+    \int_{\theta_0}^{\theta}\frac{\mathrm d\theta}{\theta}=-\frac{hA}{\rho cV}\int_0^{\tau}\mathrm d\tau\\[4pt]
+    \Rightarrow\  \frac{\theta}{\theta_0}=\frac{t-t_\infty}{t_0-t_\infty}=\exp\left(-\frac{hA}{\rho cV}\tau\right)
+    \end{gathered}
     $$
 
     取特征长度 $l=V/A$，指数可以拆成两个特征数的乘积：
 
     $$
-    \frac{hA}{\rho cV}\tau=\frac{h\,(V/A)}{\lambda}\cdot\frac{a\tau}{(V/A)^2}=Bi_V\cdot Fo_V
-    \quad\Rightarrow\quad
-    \frac{\theta}{\theta_0}=\exp\left(-Bi_V\,Fo_V\right)
+    \begin{gathered}
+    \frac{hA}{\rho cV}\tau=\frac{h\,(V/A)}{\lambda}\cdot\frac{a\tau}{(V/A)^2}=Bi_V\cdot Fo_V\\[4pt]
+    \Rightarrow\  \frac{\theta}{\theta_0}=\exp\left(-Bi_V\,Fo_V\right)
+    \end{gathered}
     $$
 
     过余温度随时间按**指数规律**衰减，开始降得快，越往后越慢。
@@ -1425,6 +1867,30 @@ $$
     3. 代入 $\dfrac{\theta}{\theta_0}=\exp\left(-\dfrac{\tau}{\tau_c}\right)$，求温度、时间或 $h$。
     4. 如果还要换热量，用 $Q=\rho cV\,(t_0-t)$。
     5. 有内热源时（如通电的芯片），能量方程多一项：$\rho cV\dfrac{\mathrm dt}{\mathrm d\tau}=\dot\Phi V-hA\,(t-t_\infty)$。稳态温度 $t_s=t_\infty+\dfrac{\dot\Phi V}{hA}$，令 $\theta=t-t_s$ 后又是同样的指数衰减。
+
+??? example "入门例｜小钢球在空气中冷却，多久降到 60 ℃"
+    直径 10 mm 的钢球，初温 400 ℃，放进 20 ℃ 的空气，$h=50$。$\rho=7800$，$c=460$，$\lambda=45$（SI 单位）。
+
+    **① 特征长度**：球的 $V/A=R/3=0.005/3=0.00167$ m。
+
+    **② 先校核**：$Bi_V=\dfrac{50\times0.00167}{45}=0.0019$，小于球的限值 0.033，可以用。
+
+    **③ 时间常数**：
+
+    $$
+    \tau_c=\frac{\rho c}{h}\cdot\frac VA=\frac{7800\times460\times0.00167}{50}\approx120\ \mathrm s.
+    $$
+
+    **④ 代入指数式**：过余温度从 $400-20=380$ 降到 $60-20=40$ ℃，
+
+    $$
+    \begin{gathered}
+    \frac{40}{380}=e^{-\tau/120}\\[4pt]
+    \Rightarrow\ \tau=120\ln9.5\approx270\ \mathrm s.
+    \end{gathered}
+    $$
+
+    大约 4 分半钟。常见错误是直接用 60/400，忘了先减去流体温度。
 
 ??? example "题 3-7｜集总参数物体的温度表达式（北科大 2008 考研）"
     **题目**：有一体积为 $V$、表面积为 $A_s$ 的物体。假设物体内部导热热阻很小，可以忽略，则物体在同一时刻各点的温度相同。物体与温度为 $t_f$ 的环境发生对流换热，换热系数为 $\alpha$。若物体热导率 $\lambda$、密度 $\rho$ 和比热 $c$ 均为已知常数，且物体初始温度为 $t_0$。请推导物体温度随时间的变化函数 $t=f(\tau)$。
@@ -1458,11 +1924,17 @@ $$
     球：$\dfrac{V}{A}=\dfrac{\frac43\pi R^3}{4\pi R^2}=\dfrac13R$，$R=1.5\times10^{-3}\ \mathrm{m}$。先验证集总参数条件：
 
     $$
-    Bi=\frac{hR}{\lambda}=\frac{78\times1.5\times10^{-3}}{23}<0.1\ \Rightarrow\ \text{可用集总参数法}
+    \begin{gathered}
+    Bi=\frac{hR}{\lambda}=\frac{78\times1.5\times10^{-3}}{23}<0.1\\[4pt]
+    \Rightarrow\ \text{可用集总参数法}
+    \end{gathered}
     $$
 
     $$
-    \frac{\theta}{\theta_0}=e^{-\frac{hA}{\rho cV}\tau}\ \Rightarrow\ \frac{100-20}{500-20}=\exp\left(-\frac{78}{7701\times460}\cdot\frac{3}{1.5\times10^{-3}}\tau\right)
+    \begin{gathered}
+    \frac{\theta}{\theta_0}=e^{-\frac{hA}{\rho cV}\tau}\\[4pt]
+    \Rightarrow\ \frac{100-20}{500-20}=\exp\left(-\frac{78}{7701\times460}\cdot\frac{3}{1.5\times10^{-3}}\tau\right)
+    \end{gathered}
     $$
 
     $$
@@ -1528,7 +2000,10 @@ $$
     $\dfrac{\mathrm{d}T}{\mathrm{d}\tau}=\dfrac{\dot\Phi}{\rho c}$，$\Phi_s=\sigma A\left(T^4-T_\infty^4\right)+hA(T-T_\infty)$，$\dot\Phi=\dfrac{-\Phi_s}{V}$，所以
 
     $$
-    \frac{\mathrm{d}T}{\mathrm{d}\tau}=-\frac{\sigma A\left(T^4-T_\infty^4\right)+hA(T-T_\infty)}{\rho cV},\qquad\tau=0,\ T=T_0;\ \tau\to\infty,\ T\to T_\infty
+    \begin{gathered}
+    \frac{\mathrm{d}T}{\mathrm{d}\tau}=-\frac{\sigma A\left(T^4-T_\infty^4\right)+hA(T-T_\infty)}{\rho cV},\\[4pt]
+    \tau=0,\ T=T_0;\ \tau\to\infty,\ T\to T_\infty
+    \end{gathered}
     $$
 
 ??? example "题 3-12｜下落铝滴的初始冷却速率（对流加辐射）（上交 2002 考研，题号推定）"
@@ -1585,6 +2060,11 @@ $$
     它来自集总参数法，是物体**热容量** $\rho cV$ 与**对流热阻** $1/(hA)$ 的乘积，单位 s。当 $\tau=\tau_c$ 时，$\theta/\theta_0=e^{-1}=36.8\%$，即物体完成了 63.2% 的温度变化；经过 $4\tau_c$，完成约 98.2%，工程上可认为已达到流体温度。
 
     $\tau_c$ 越小，物体对流体温度变化的响应越快。它不仅取决于物体自身（$\rho$、$c$、$V/A$），还取决于换热条件 $h$，所以同一支热电偶在不同流体中的时间常数不同。
+
+<figure markdown="span">
+  ![钢球冷却曲线与时间常数](imgs/03-lumped.svg){ width="96%" }
+  <figcaption>上面入门例里的钢球，时间常数约 120 s，小球颜色表示当时的温度。每过一个时间常数，剩下的过余温度都变成原来的 36.8%。</figcaption>
+</figure>
 
 !!! example "怎样提高热电偶的测温精度（往年简答原题）"
     测量变化的气流温度时，热电偶的读数总是滞后于真实温度，滞后程度由时间常数决定。要让 $\tau_c=\dfrac{\rho cV}{hA}$ 变小：
@@ -1644,13 +2124,23 @@ $$
     厚 $2\delta$ 的平板，初温 $t_0$，突然置于温度 $t_\infty$、表面传热系数 $h$ 的流体中。取中心面为 $x=0$，由对称性只研究一半：
 
     $$
-    \frac{\partial t}{\partial\tau}=a\frac{\partial^2t}{\partial x^2};\qquad \tau=0:\ t=t_0;\qquad x=0:\ \frac{\partial t}{\partial x}=0;\qquad x=\delta:\ -\lambda\frac{\partial t}{\partial x}=h\,(t-t_\infty)
+    \begin{gathered}
+    \frac{\partial t}{\partial\tau}=a\frac{\partial^2t}{\partial x^2};\\[4pt]
+    \tau=0:\ t=t_0;\\[4pt]
+    x=0:\ \frac{\partial t}{\partial x}=0;\\[4pt]
+    x=\delta:\ -\lambda\frac{\partial t}{\partial x}=h\,(t-t_\infty)
+    \end{gathered}
     $$
 
     令 $\Theta=\dfrac{t-t_\infty}{t_0-t_\infty}$、$X=\dfrac{x}{\delta}$、$Fo=\dfrac{a\tau}{\delta^2}$，方程和边界条件都变成无量纲形式，参数只剩 $Bi$：
 
     $$
-    \frac{\partial\Theta}{\partial Fo}=\frac{\partial^2\Theta}{\partial X^2};\qquad Fo=0:\ \Theta=1;\qquad X=0:\ \frac{\partial\Theta}{\partial X}=0;\qquad X=1:\ \frac{\partial\Theta}{\partial X}=-Bi\,\Theta
+    \begin{gathered}
+    \frac{\partial\Theta}{\partial Fo}=\frac{\partial^2\Theta}{\partial X^2};\\[4pt]
+    Fo=0:\ \Theta=1;\\[4pt]
+    X=0:\ \frac{\partial\Theta}{\partial X}=0;\\[4pt]
+    X=1:\ \frac{\partial\Theta}{\partial X}=-Bi\,\Theta
+    \end{gathered}
     $$
 
     所以 $\Theta=f(Bi,\ Fo,\ X)$。六个变量减少到三个。
@@ -1683,6 +2173,17 @@ $$
     2. 不能用时，一维问题查分析解或诺模图（本课程要求很低）。
     3. 再复杂的交给第四章的数值解法。
 
+### 第三章学完检验 { #ch3-check }
+
+1. 直径 20 mm 的铜球，$\rho=8930$，$c=386$，$\lambda=390$，$h=100$。能用集总参数法吗？过余温度降到初值的 10% 要多久？
+2. 同一支热电偶，气流加快使 $h$ 变成 2 倍，时间常数怎样变？
+3. $Bi$ 和 $Nu$ 里的 $\lambda$ 各是谁的？
+
+??? example "答案"
+    1. $V/A=0.01/3=0.00333$ m，$Bi_V=0.00085$，能用。$\tau_c=8930\times386\times0.00333/100\approx115$ s，时间 $115\times\ln10\approx265$ s。
+    2. 变成一半，响应加快。
+    3. $Bi$ 用固体的，$Nu$ 用流体的。
+
 ---
 
 ## 第四章 · 导热问题的数值解法 { #ch4 }
@@ -1712,6 +2213,13 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导</span></div>
 
+节点方程只有一个思路：**每个节点代表它周围的一小块材料，流进这一小块的热量加起来等于 0**（稳态）。难点只在边界上：那里的小块不完整。
+
+<figure markdown="span">
+  ![四种节点所代表的元体](imgs/04-nodes.svg){ width="96%" }
+  <figcaption>橙色是这个节点代表的小块，红箭头是从邻点导入的热量，黑粗线是边界，蓝箭头是流体对流传来的热量。沿边界走的那条红箭头，导热面积只有一半。</figcaption>
+</figure>
+
 写节点方程有两种方法。**泰勒展开法**只适合内部节点；**热平衡法**对任何节点都适用，物理意义清楚，考试用它。
 
 !!! note exam-skip "泰勒展开法（内部节点）"
@@ -1738,6 +2246,24 @@ $$
     - **内热源**：$\dot\Phi\times(\text{元体面积})$，面积按完整、1/2、1/4、3/4 元体取。
 
     这样写不用管热量实际往哪边流，符号不容易错。
+
+??? example "入门例｜两个节点，代数字算一遍"
+    取正方形网格 $\Delta x=\Delta y=0.1$ m，$\lambda=1$，无内热源，稳态。
+
+    **内部节点**，四个邻点 100、80、60、40 ℃。四项 $\lambda\Delta y\dfrac{t_{邻}-t}{\Delta x}$ 相加为 0，系数全部相同，约掉以后
+
+    $$
+    t=\frac{100+80+60+40}4=70\ ℃.
+    $$
+
+    **右侧对流的边界节点**，左邻点 80 ℃，上下邻点都是 60 ℃，流体 20 ℃，$h=10$。四项依次是：
+
+    - 左邻点，整条边：$1\times0.1\times\dfrac{80-t}{0.1}=80-t$
+    - 上邻点，半条边：$1\times0.05\times\dfrac{60-t}{0.1}=0.5\,(60-t)$
+    - 下邻点，同上：$0.5\,(60-t)$
+    - 对流：$10\times0.1\times(20-t)=20-t$
+
+    相加为 0：$160-3t=0$，$t=53.3$ ℃。先一项一项写，再合并，就不会漏掉那个 $\dfrac12$。
 
 !!! key-point "三种典型边界节点"
     以下均为常物性、有内热源 $\dot\Phi$、边界与温度为 $t_f$ 的流体对流（表面传热系数 $h$）的情形。
@@ -1837,9 +2363,10 @@ $$
     一维常物性、无内热源，$\dfrac{\partial t}{\partial\tau}=a\dfrac{\partial^2t}{\partial x^2}$。时间项用**向前差分**，空间项用 $i$ 时刻的**中心差分**：
 
     $$
-    \frac{t_n^{(i+1)}-t_n^{(i)}}{\Delta\tau}=a\frac{t_{n+1}^{(i)}-2t_n^{(i)}+t_{n-1}^{(i)}}{\Delta x^2}
-    \quad\Rightarrow\quad
-    t_n^{(i+1)}=Fo_\Delta\left(t_{n+1}^{(i)}+t_{n-1}^{(i)}\right)+\left(1-2Fo_\Delta\right)t_n^{(i)}
+    \begin{gathered}
+    \frac{t_n^{(i+1)}-t_n^{(i)}}{\Delta\tau}=a\frac{t_{n+1}^{(i)}-2t_n^{(i)}+t_{n-1}^{(i)}}{\Delta x^2}\\[4pt]
+    \Rightarrow\  t_n^{(i+1)}=Fo_\Delta\left(t_{n+1}^{(i)}+t_{n-1}^{(i)}\right)+\left(1-2Fo_\Delta\right)t_n^{(i)}
+    \end{gathered}
     $$
 
     其中 $Fo_\Delta=\dfrac{a\Delta\tau}{\Delta x^2}$ 是网格傅里叶数。
@@ -1861,7 +2388,10 @@ $$
     整理得
 
     $$
-    t_N^{(i+1)}=\left(1-2Fo_\Delta Bi_\Delta-2Fo_\Delta\right)t_N^{(i)}+2Fo_\Delta t_{N-1}^{(i)}+2Fo_\Delta Bi_\Delta t_f,\qquad Bi_\Delta=\frac{h\Delta x}{\lambda}
+    \begin{gathered}
+    t_N^{(i+1)}=\left(1-2Fo_\Delta Bi_\Delta-2Fo_\Delta\right)t_N^{(i)}+2Fo_\Delta t_{N-1}^{(i)}+2Fo_\Delta Bi_\Delta t_f,\\[4pt]
+    Bi_\Delta=\frac{h\Delta x}{\lambda}
+    \end{gathered}
     $$
 
     稳定性条件 $1-2Fo_\Delta Bi_\Delta-2Fo_\Delta\ge0$，即
@@ -1895,6 +2425,17 @@ $$
     Fo\le\frac{1}{2(Bi+1)}
     $$
 
+### 第四章学完检验 { #ch4-check }
+
+1. 外角点代表多大的元体？内角点呢？
+2. 绝热边界上的节点方程，对流那一项写什么？
+3. 一维显式格式，$a=10^{-5}$ m²/s，$\Delta x=0.01$ m，内部节点允许的最大时间步长是多少？
+
+??? example "答案"
+    1. 1/4，3/4。
+    2. 写 0，其余各项照常。
+    3. $\Delta\tau\le\dfrac{0.5\times0.01^2}{10^{-5}}=5$ s。
+
 ---
 
 ## 第五章 · 对流传热的理论基础 { #ch5 }
@@ -1921,6 +2462,8 @@ $$
 
     $h$ 不是物性，而是 **过程量**：它由流场、物性、几何、有无相变共同决定，研究对流传热的全部目的就是求 $h$。
 
+**这一章和下一章只干一件事：求 $h$。**　第五章讲 $h$ 从哪来、和什么有关，第六章给出各种场合的计算公式。
+
 **影响 $h$ 的因素**（笔记第 2 页）：
 
 - 流动起因：强制对流的 $h$ 一般大于自然对流；
@@ -1933,9 +2476,10 @@ $$
     壁面上流体速度为零（无滑移），所以紧贴壁面的那层流体里热量只能靠导热传递：
 
     $$
-    q=-\lambda\left.\frac{\partial t}{\partial y}\right|_{y=0}=h\,\Delta t
-    \quad\Longrightarrow\quad
-    h=-\frac{\lambda}{\Delta t}\left.\frac{\partial t}{\partial y}\right|_{w}
+    \begin{gathered}
+    q=-\lambda\left.\frac{\partial t}{\partial y}\right|_{y=0}=h\,\Delta t\\[4pt]
+    \Rightarrow\  h=-\frac{\lambda}{\Delta t}\left.\frac{\partial t}{\partial y}\right|_{w}
+    \end{gathered}
     $$
 
     $\Delta t$、$\lambda$ 一定时，**壁面处温度梯度越大，$h$ 越大**。流场通过影响温度场来影响 $h$。“强化传热就是把边界层变薄”就是从这里来的。
@@ -1965,20 +2509,25 @@ $$
     **能量方程**（热力学第一定律用于控制容积）：
 
     $$
-    \frac{\partial t}{\partial\tau}+u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}=a\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}\right),\qquad a=\frac{\lambda}{\rho c_p}
+    \begin{gathered}
+    \frac{\partial t}{\partial\tau}+u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}=a\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}\right),\\[4pt]
+    a=\frac{\lambda}{\rho c_p}
+    \end{gathered}
     $$
 
     有内热源时右边再加 $\dot\Phi/(\rho c_p)$。
+
+这三个方程**不用会解**，只要认得每一项。它们就是三笔账：质量不会凭空多出来，力等于质量乘加速度，能量守恒。
 
 能量方程的物理意义：左边是温度随时间的变化加 **对流项**（流体带着热量走），右边是 **扩散项**（导热）。没有流动（$u=v=0$）时，它就退化为第二章的导热微分方程。
 
 **边界条件**：对流换热问题一般只给第一类（壁温）或第二类（热流）边界条件，**不给第三类**，因为对流换热的目的就是要求出 $h$，第三类里 $h$ 是未知量。
 
 !!! note "题 5-17（浙大 2004）三维非稳态能量方程"
-    完整形式（笔记里 $\mu\frac{\partial t}{\partial x}$ 是印刷错误，应为 $u\frac{\partial t}{\partial x}$）：
+    完整形式（笔记里 $\mu\frac{\partial t}{\partial x}$ 是印刷错误，应为 $u\frac{\partial t}{\partial x}$；内热源项也补上了 $\rho c_p$）：
 
     $$
-    \frac{\partial t}{\partial\tau}+u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}+w\frac{\partial t}{\partial z}=\frac{\lambda}{\rho c_p}\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}+\frac{\partial^2t}{\partial z^2}\right)+\Phi
+    \frac{\partial t}{\partial\tau}+u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}+w\frac{\partial t}{\partial z}=\frac{\lambda}{\rho c_p}\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}+\frac{\partial^2t}{\partial z^2}\right)+\frac{\dot\Phi}{\rho c_p}
     $$
 
     题 5-16（浙大 2005）问 $u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}=a\frac{\partial^2t}{\partial y^2}$ 是什么方程、$a$ 是什么：二维、稳态、无内热源、不可压缩、常物性的对流传热能量守恒（边界层能量）方程，$a$ 为热扩散率。
@@ -2001,9 +2550,16 @@ $$
   你的浏览器不支持视频播放，可以<a href="videos/boundary-layer.mp4">下载后观看</a>。
 </video>
 
+风吹过一块热平板。紧贴板面的空气被粘住，速度为 0，温度等于板温；稍远一点，速度就接近来流，温度也接近来流。**所有剧烈的变化都挤在贴壁的薄薄一层里**，这层就叫边界层。热量必须穿过它，所以它就是对流的热阻所在：**边界层越薄，$h$ 越大。**
+
+<figure markdown="span">
+  ![热平板上的速度边界层和温度边界层](imgs/05-boundary-layer.svg){ width="96%" }
+  <figcaption>从上到下是速度、温度和 h。示意图，厚度方向放大了很多，速度层和温度层按同样厚画。往下游走，边界层越来越厚，h 越来越小。</figcaption>
+</figure>
+
 !!! definition "速度边界层与热边界层"
     - **速度（流动）边界层**：固体表面附近流体速度发生剧烈变化的薄层。厚度 $\delta$ 通常取 $u/u_\infty=0.99$ 处。边界层外速度梯度几乎为零，可当作理想流体。
-    - **热（温度）边界层**：固体表面附近流体温度发生剧烈变化的薄层。厚度 $\delta_t$ 取 $\dfrac{t_w-t}{t_w-t_\infty}=0.99$ 处（即温度达到来流温度 99% 的位置）。
+    - **热（温度）边界层**：固体表面附近流体温度发生剧烈变化的薄层。厚度 $\delta_t$ 取 $\dfrac{t_w-t}{t_w-t_\infty}=0.99$ 处（即过余温度变化了 99% 的位置）。
 
 **平板边界层的发展**：层流 → 过渡 → 湍流；以 $Re_x=\dfrac{u_\infty x}{\nu}$ 判别，临界 $Re_c$ 在 $2\times10^5\sim3\times10^6$ 之间，**平板通常取 $5\times10^5$**。湍流边界层贴壁处仍有一层极薄的层流底层。
 
@@ -2013,8 +2569,10 @@ $$
 边界层方程（二阶偏微分，抛物型）：
 
 $$
-u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=-\frac{1}{\rho}\frac{\mathrm dp}{\mathrm dx}+\nu\frac{\partial^2u}{\partial y^2},\qquad
+\begin{gathered}
+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=-\frac{1}{\rho}\frac{\mathrm dp}{\mathrm dx}+\nu\frac{\partial^2u}{\partial y^2},\\[4pt]
 u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}=a\frac{\partial^2t}{\partial y^2}
+\end{gathered}
 $$
 
 !!! tip "边界层动量方程各项的物理意义，方程类型（题 5-1 华中科大 2006）"
@@ -2032,16 +2590,44 @@ $$
 平板层流边界层的相似解（定性温度 $t_m=\dfrac{t_w+t_\infty}{2}$，特征长度 $x$ 或 $L$，特征速度 $u_\infty$）：
 
 $$
-\frac{\delta}{x}=\frac{5.0}{\sqrt{Re_x}},\qquad
-Nu_x=0.332\,Re_x^{1/2}Pr^{1/3},\qquad
+\begin{gathered}
+\frac{\delta}{x}=\frac{5.0}{\sqrt{Re_x}},\\[4pt]
+Nu_x=0.332\,Re_x^{1/2}Pr^{1/3},\\[4pt]
 \frac{\delta}{\delta_t}\approx Pr^{1/3}
+\end{gathered}
 $$
 
 平均值（长度 $L$ 上积分，得到局部值的 2 倍）：
 
 $$
-Nu_L=0.664\,Re_L^{1/2}Pr^{1/3}=2\,Nu_x\big|_{x=L},\qquad \bar h=2h_x\big|_{x=L}
+\begin{gathered}
+Nu_L=0.664\,Re_L^{1/2}Pr^{1/3}=2\,Nu_x\big|_{x=L},\\[4pt]
+\bar h=2h_x\big|_{x=L}
+\end{gathered}
 $$
+
+??? example "入门例｜风吹热平板，散热多少"
+    20 ℃ 的空气以 5 m/s 吹过 60 ℃ 的平板，沿流向长 0.5 m，宽 1 m，单面散热。
+
+    **① 定性温度**：$(60+20)/2=40$ ℃。查 [0.9 节的表](#ch0-table)：$\lambda=0.0274$，$\nu=17.0\times10^{-6}$，$Pr=0.706$。
+
+    **② 判流态**：
+
+    $$
+    Re=\frac{5\times0.5}{17.0\times10^{-6}}=1.47\times10^5<5\times10^5
+    $$
+
+    是层流，可以用 0.664 的公式。
+
+    **③ 求 $Nu$**：$\sqrt{Re}=383$，$Pr^{1/3}=0.890$，$Nu=0.664\times383\times0.890=227$。
+
+    **④ 求 $h$**：$h=Nu\dfrac{\lambda}{L}=227\times\dfrac{0.0274}{0.5}=12.4$ W/(m²·K)。
+
+    **⑤ 求散热量**：$\Phi=12.4\times0.5\times1\times40=248$ W。
+
+    顺便看末端边界层有多厚：$\delta=\dfrac{5\times0.5}{383}=6.5$ mm，确实很薄。
+
+    以后所有对流题都是这五步：**定性温度 → $Re$ → $Nu$ → $h$ → $\Phi$。**
 
 !!! warning "易错：局部与平均"
     - $Nu_x=0.332\cdots$ 算的是 **局部** $h_x$，$h_x\propto x^{-1/2}$，前缘处最大、向后下降；$Nu_L=0.664\cdots$ 算的是整个板长上的 **平均** $\bar h$，数值上恰好是 $x=L$ 处局部值的两倍。
@@ -2082,8 +2668,7 @@ $$
 
     （补充：常见量级——空气 0.7 左右，水常温约 5–7，油类 $10^2\sim10^4$，液态金属 $10^{-2}$ 量级。）
 
-$\nu$ 大说明粘性的影响传得远
-，速度边界层厚；$a$ 大说明热量扩散得远，热边界层厚。两者相比，就是两个边界层的厚度之比。
+$\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热量扩散得远，热边界层厚。两者相比，就是两个边界层的厚度之比。
 
 **这个关系考试不一定给，要背。** 只适用于层流外掠平板，$Pr\ge0.6$。
 
@@ -2146,13 +2731,19 @@ $\nu$ 大说明粘性的影响传得远
     动量传递和热量传递的机理相同，都是靠分子扩散和湍流脉动。对于外掠平板，当 $Pr=1$ 时，速度分布与无量纲温度分布完全一样，于是由摩擦系数可以直接算出对流传热系数：
 
     $$
-    St=\frac{Nu}{Re\,Pr}=\frac{h}{\rho c_pu_\infty}=\frac{C_f}{2}\qquad(\text{雷诺比拟})
+    \begin{gathered}
+    St=\frac{Nu}{Re\,Pr}=\frac{h}{\rho c_pu_\infty}=\frac{C_f}{2}\\[4pt]
+    (\text{雷诺比拟})
+    \end{gathered}
     $$
 
     $St$ 叫斯坦顿数。$Pr\ne1$ 时用修正形式：
 
     $$
-    St\,Pr^{2/3}=\frac{C_f}{2}\qquad(\text{契尔顿–柯尔本比拟，}0.6<Pr<60)
+    \begin{gathered}
+    St\,Pr^{2/3}=\frac{C_f}{2}\\[4pt]
+    (\text{契尔顿–柯尔本比拟，}0.6<Pr<60)
+    \end{gathered}
     $$
 
     **使用时要注意**（简答答题要点）：
@@ -2259,8 +2850,10 @@ $\nu$ 大说明粘性的影响传得远
     **换热**：$Nu=0.664Re^{1/2}Pr^{1/3}=361.2$，
 
     $$
-    h=\frac{\lambda}{l}Nu=\frac{2.67\times10^{-2}}{0.4}\times361.2=24.1\ \text{W/(m}^2\cdot\text{K)},\qquad
+    \begin{gathered}
+    h=\frac{\lambda}{l}Nu=\frac{2.67\times10^{-2}}{0.4}\times361.2=24.1\ \text{W/(m}^2\cdot\text{K)},\\[4pt]
     \Phi=hA\Delta t=24.1\times0.4\times1.2\times(35-25)=115.7\ \text{W}
+    \end{gathered}
     $$
 
     （笔记把 $\delta_t$ 比 $\delta$ 略厚归因于 $Pr<1$，与上面 $\delta/\delta_t=Pr^{1/3}$ 相符。）
@@ -2274,6 +2867,19 @@ $\nu$ 大说明粘性的影响传得远
 
 !!! note "题 5-4（华中科大 2004）什么是热边界层、速度边界层，Pr 反映两者怎样的关系"
     边界层厚度 $\delta$ 通常规定达到主流速度 99% 处；热边界层以温度达到来流温度 99% 的位置定义。$Pr>1$ 时 $\delta>\delta_t$，$Pr=1$ 时 $\delta=\delta_t$，$Pr<1$ 时 $\delta<\delta_t$。
+
+### 第五章学完检验 { #ch5-check }
+
+1. 油的 $Pr$ 远大于 1，速度边界层和温度边界层谁厚？
+2. 平板层流，来流速度变成 4 倍（仍是层流），平均 $h$ 变成几倍？
+3. 平板层流，板长变成 2 倍，平均 $h$ 变成几倍？
+4. 为什么说对流的热阻主要在边界层里？
+
+??? example "答案"
+    1. 速度边界层厚。
+    2. $h\propto u^{1/2}$，2 倍。
+    3. $h\propto L^{-1/2}$，0.71 倍。总散热量仍然增加，因为面积变成 2 倍。
+    4. 温度变化都集中在这一层，而且贴壁处流体不动，热量只能靠导热穿过去。
 
 ---
 
@@ -2348,6 +2954,46 @@ $\nu$ 大说明粘性的影响传得远
 
     对照记忆：平板层流 $0.332Re_x^{1/2}Pr^{1/3}$（局部）、$0.664Re_L^{1/2}Pr^{1/3}$（平均）；管内湍流 $0.023Re^{0.8}Pr^{n}$。
 
+??? example "入门例｜水在管里被加热，要多长的管子"
+    水以 1 m/s 流过内径 20 mm 的管，从 20 ℃ 加热到 40 ℃，管壁保持 55 ℃。求管长。
+
+    **① 定性温度**：$(20+40)/2=30$ ℃。查表：$\rho=995.6$，$c_p=4180$，$\lambda=0.614$，$\nu=0.801\times10^{-6}$，$Pr=5.42$。
+
+    **② 判流态**：$Re=\dfrac{1\times0.02}{0.801\times10^{-6}}=2.50\times10^4$，大于 $10^4$，旺盛湍流。
+
+    **③ 求 $h$**：水被加热，$n=0.4$，
+
+    $$
+    \begin{aligned}
+    Nu&=0.023\times(2.50\times10^4)^{0.8}\times5.42^{0.4}\\[3pt]
+    &=149\\[3pt]
+    h&=149\times\frac{0.614}{0.02}=4580\ \mathrm{W/(m^2\cdot K)}.
+    \end{aligned}
+    $$
+
+    **④ 热平衡求总热量**，用流通截面积：
+
+    $$
+    \begin{aligned}
+    q_m&=995.6\times1\times\frac{\pi}{4}\times0.02^2=0.313\ \mathrm{kg/s}\\[3pt]
+    \Phi&=0.313\times4180\times20=2.61\times10^4\ \mathrm W.
+    \end{aligned}
+    $$
+
+    **⑤ 平均温差**：进口差 $55-20=35$，出口差 $55-40=15$，
+
+    $$
+    \Delta t_m=\frac{35-15}{\ln(35/15)}=23.6\ ℃.
+    $$
+
+    **⑥ 求管长**，用换热面积 $\pi dl$：
+
+    $$
+    l=\frac{2.61\times10^4}{4580\times\pi\times0.02\times23.6}=3.85\ \mathrm m.
+    $$
+
+    **⑦ 检查条件**：$l/d=192>60$；壁温与水的平均温度差 25 ℃，小于 30 ℃，公式能用。
+
 !!! tip "变物性修正（温差较大时）"
     换热时管截面温度不均匀，温度影响粘度，速度分布与等温流动不同（速度分布畸变）。对温差大于上述范围的情况，在公式后乘修正因子 $c_t$（此时 $n$ 恒取 0.4）：
 
@@ -2383,17 +3029,26 @@ $\nu$ 大说明粘性的影响传得远
     **解**：
 
     $$
-    Re=\frac{ud}{\nu}=\frac{10\times0.02}{1.7\times10^{-5}}=11765>2300\ (\text{湍流}),\qquad Pr=\frac{\rho c_p\nu}{\lambda}=0.705
+    \begin{gathered}
+    Re=\frac{ud}{\nu}=\frac{10\times0.02}{1.7\times10^{-5}}=11765>2300\ (\text{湍流}),\\[4pt]
+    Pr=\frac{\rho c_p\nu}{\lambda}=0.705
+    \end{gathered}
     $$
 
     $$
-    Nu=0.023Re^{0.8}Pr^{0.4}=36.1,\qquad h=\frac{Nu\,\lambda}{d}=48.7\ \text{W/(m}^2\cdot\text{℃)}
+    \begin{gathered}
+    Nu=0.023Re^{0.8}Pr^{0.4}=36.1,\\[4pt]
+    h=\frac{Nu\,\lambda}{d}=48.7\ \text{W/(m}^2\cdot\text{℃)}
+    \end{gathered}
     $$
 
     热平衡（笔记取进出口算术平均温度作为流体平均温度）：
 
     $$
-    hA\left[t_w-\frac{t_{in}+t_{out}}{2}\right]=c_p\,(t_{out}-t_{in})\,q_m,\qquad A=\pi dL
+    \begin{gathered}
+    hA\left[t_w-\frac{t_{in}+t_{out}}{2}\right]=c_p\,(t_{out}-t_{in})\,q_m,\\[4pt]
+    A=\pi dL
+    \end{gathered}
     $$
 
     其中 $q_m=\rho\dfrac{\pi d^2}{4}u=3.52\times10^{-3}$ kg/s，解得 $t_{out}\approx47.9$℃。
@@ -2406,14 +3061,19 @@ $\nu$ 大说明粘性的影响传得远
     **解**：定性温度 $t_f=\dfrac{27+33}{2}=30$℃；
 
     $$
-    u=\frac{q_m}{\rho\frac{\pi}{4}d^2}=\frac{0.2}{995.6\times\frac{\pi}{4}\times0.012^2}=1.78\ \text{m/s},\qquad
+    \begin{gathered}
+    u=\frac{q_m}{\rho\frac{\pi}{4}d^2}=\frac{0.2}{995.6\times\frac{\pi}{4}\times0.012^2}=1.78\ \text{m/s},\\[4pt]
     Re_f=\frac{ud}{\nu}=26534>10^4
+    \end{gathered}
     $$
 
     被加热，$n=0.4$：
 
     $$
-    Nu=0.023Re^{0.8}Pr^{0.4}=156.4,\qquad h=Nu\frac{\lambda}{d}=8054.6\ \text{W/(m}^2\cdot\text{K)}
+    \begin{gathered}
+    Nu=0.023Re^{0.8}Pr^{0.4}=156.4,\\[4pt]
+    h=Nu\frac{\lambda}{d}=8054.6\ \text{W/(m}^2\cdot\text{K)}
+    \end{gathered}
     $$
 
     热平衡 $q_mc_p(t_{f2}-t_{f1})=h\pi d\,l\,(t_w-t_f)$（壁温恒定，笔记这里按局部温差 $t_w-t_f$ 取平均，没用对数平均）：
@@ -2432,7 +3092,10 @@ $\nu$ 大说明粘性的影响传得远
     **解**（笔记手写解答）：当量直径 $d_e=D-d=0.02$ m；$Re=\dfrac{u\,d_e}{\nu}=16702$（湍流，$u=\dfrac{q_m}{\rho\frac{\pi}{4}(D^2-d^2)}$）；
 
     $$
-    Nu=0.027Re^{0.8}Pr^{1/3}\left(\frac{\eta_f}{\eta_w}\right)^{0.14}=118,\qquad h=\frac{Nu\,\lambda_f}{d_e}=3747\ \text{W/(m}^2\cdot\text{K)}
+    \begin{gathered}
+    Nu=0.027Re^{0.8}Pr^{1/3}\left(\frac{\eta_f}{\eta_w}\right)^{0.14}=118,\\[4pt]
+    h=\frac{Nu\,\lambda_f}{d_e}=3747\ \text{W/(m}^2\cdot\text{K)}
+    \end{gathered}
     $$
 
     $$
@@ -2487,7 +3150,10 @@ $$
     **解**（笔记手写解答）：定性温度 $t_m=\dfrac{200+20}{2}=110$℃（物性查教材表 6-3，笔记里没有这张表，数字沿用手写稿）。电热功率全部由对流散走：
 
     $$
-    h\,\pi dL\,(t_w-t_f)=I^2R\ \Longrightarrow\ h\approx510\ \text{W/(m}^2\cdot\text{℃)}
+    \begin{gathered}
+    h\,\pi dL\,(t_w-t_f)=I^2R\\[4pt]
+    \Rightarrow\ h\approx510\ \text{W/(m}^2\cdot\text{℃)}
+    \end{gathered}
     $$
 
     再由 $Nu=\dfrac{hd}{\lambda}=0.911Re^{0.385}Pr^{1/3}$ 反解 $Re$，$u=\dfrac{Re\,\nu}{d}\approx1.4$ m/s。思路是：**功率 → $h$ → $Nu$ → $Re$ → $u$**，特征长度是铂丝直径、速度是来流速度。（题号 6-7 为推定。）
@@ -2517,6 +3183,8 @@ $$
     从传热下壁开始，高度增加，层流薄层厚度增加，因此局部表面传热系数 $h_x$ 先减小；而后转变为湍流，$h_x$ 提高，到旺盛湍流后不变。不同流动状态对传热有决定性作用。
 
 #### 控制方程与格拉晓夫数
+
+**先看懂它在比什么**　热空气比冷空气轻，会往上飘，这是**浮升力**；黏性拖着它不让动。$Gr$ 就是两者之比。自然对流没有外来的流速，算不出 $Re$，$Gr$ 就代替了 $Re$ 的位置。
 
 !!! definition "推导 $Gr$（笔记推导，需要会）"
     自然对流边界层动量方程多一个体积力项：
@@ -2566,7 +3234,11 @@ $$
     由于壁面限制，流体加热与冷却在腔内同时进行，壁面有高、低温两部分 $t_h$、$t_c$。以夹层厚度 $\delta$ 为特征长度：
 
     $$
-    Gr_\delta=\frac{g\alpha_v\Delta t\,\delta^3}{\nu^2},\qquad \Delta t=t_h-t_c,\qquad t_m=\frac{t_h+t_c}{2}
+    \begin{gathered}
+    Gr_\delta=\frac{g\alpha_v\Delta t\,\delta^3}{\nu^2},\\[4pt]
+    \Delta t=t_h-t_c,\\[4pt]
+    t_m=\frac{t_h+t_c}{2}
+    \end{gathered}
     $$
 
     - 竖直夹层：$Gr_\delta\le2860$ 时，夹层热量传递靠 **导热**（有限空间难以展开对流）；
@@ -2579,12 +3251,17 @@ $$
     **解**：表面温度 $t_w=37-2=35$℃，$t_\infty=25$℃，$\Delta t=10$℃；$t_m=\dfrac{35+25}{2}=30$℃；$\alpha_v=\dfrac{1}{273+30}=\dfrac{1}{303}$；特征长度取竖圆柱高度 $l=1.75$ m；物性在 20、40℃ 之间插值，$\nu\approx16.0\times10^{-6}$ m²/s，$\lambda\approx0.0268$ W/(m·℃)，$Pr\approx0.70$。
 
     $$
-    Gr=\frac{g\alpha_v\Delta t\,l^3}{\nu^2}=6.76\times10^9,\qquad Nu=0.0292(Gr\,Pr)^{0.39}\approx173
+    \begin{gathered}
+    Gr=\frac{g\alpha_v\Delta t\,l^3}{\nu^2}=6.76\times10^9,\\[4pt]
+    Nu=0.0292(Gr\,Pr)^{0.39}\approx173
+    \end{gathered}
     $$
 
     $$
-    h=\frac{Nu\,\lambda}{l}\approx2.65\ \text{W/(m}^2\cdot\text{℃)},\qquad
+    \begin{gathered}
+    h=\frac{Nu\,\lambda}{l}\approx2.65\ \text{W/(m}^2\cdot\text{℃)},\\[4pt]
     \Phi=hA\Delta t=h\,(\pi\times0.275\times1.75)\times10\approx40\ \text{W}
+    \end{gathered}
     $$
 
     **补算**（笔记没算到“与每天摄入热量比较”这一步）：$40\ \text{W}\times86400\ \text{s}\approx3.5\times10^3$ kJ，约占每天摄入热量 5440 kJ 的 64%；其余部分通过辐射、蒸发等途径散失。
@@ -2611,6 +3288,19 @@ $$
 
 !!! warning "提醒：这类题要答成“原理 + 三条技术 + 代价”"
     例如：“强化原则是减薄/破坏边界层、增加扰动、增大换热面积，并优先强化热阻大的一侧。技术：①管内插螺旋丝；②使用螺旋管/波纹管；③管外加肋片。代价是流动阻力增加。”
+
+### 第六章学完检验 { #ch6-check }
+
+1. 管内旺盛湍流，流速加倍，$h$ 变成几倍？
+2. 管内的热油被冷却，$Pr$ 的指数取多少？
+3. 环形夹层内管外径 20 mm、外管内径 50 mm，当量直径是多少？
+4. 管内走水、管外走空气，肋片加在哪一侧？
+
+??? example "答案"
+    1. $2^{0.8}=1.74$ 倍。
+    2. 0.3。
+    3. $50-20=30$ mm。
+    4. 管外空气侧，那里 $h$ 小、热阻大。
 
 ---
 
@@ -2690,6 +3380,8 @@ $$
 !!! definition "沸腾"
     液体吸热后在其内部产生汽泡的汽化过程。特点：汽化吸收大量潜热；汽泡形成和脱离时带走热量，使加热表面不断受到冷流体的冲刷和强烈扰动，所以 **沸腾传热强度远大于无相变的换热**。
 
+**烧水时能看到的过程**　刚开始加热，水面平静，热水悄悄上升（自然对流）。锅底冒出小气泡（核态沸腾），气泡越来越多，搅动越来越强，传热最猛。如果锅底过热得厉害，气泡连成一层蒸汽膜，把水和锅底隔开（膜态沸腾）。蒸汽导热很差，传热反而变弱，锅底温度猛升。水滴掉在烧红的铁板上会滚来滚去、半天不干，就是下面垫了这层膜。
+
 分类：大容器沸腾（池内沸腾）、强制对流沸腾（管内沸腾），每种又分过冷沸腾和饱和沸腾。产生沸腾的条件：**液体必须过热，并要有汽化核心**。
 
 !!! key-point "沸腾换热的几个特点"
@@ -2706,6 +3398,11 @@ $$
   <source src="videos/boiling-curve.mp4?v=20261210a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/boiling-curve.mp4">下载后观看</a>。
 </video>
+
+<figure markdown="span">
+  ![大容器沸腾曲线的四个区](imgs/07-boiling.svg){ width="96%" }
+  <figcaption>示意图，上排画的是各阶段壁面上的样子。用电加热时，热流一旦超过峰值，工作点会沿虚线跳到膜态沸腾，壁温骤升，可能烧毁。</figcaption>
+</figure>
 
 !!! definition "沸腾曲线"
     大容器饱和沸腾曲线是壁面热流密度 $q$ 与壁面过热度 $\Delta t=t_w-t_s$ 的关系曲线，共包括 4 个换热规律不同的阶段：**自然对流、核态沸腾、过渡沸腾、稳定膜态沸腾**。（图中 DNB 为 $q_{max}$ 点——“偏离核态沸腾”，D 点为 $q_{min}$ 最小热流密度点，即莱顿弗罗斯特点。）
@@ -2792,6 +3489,19 @@ $$
 
     因为两端都是相变换热，且蒸汽流动阻力很小，热管的等效导热能力可以比同尺寸的实心铜棒高几个数量级。往年填空考过“热管三段名称”；其工作原理的细节（吸液芯、工质选择）教材 7.7 节不要求。
 
+### 第七章学完检验 { #ch7-check }
+
+1. 膜状凝结和珠状凝结，哪个传热强？为什么？
+2. 不凝性气体对凝结和沸腾分别有什么影响？
+3. 按过热度从小到大，写出沸腾曲线的四个区。
+4. 控制热流和控制壁温，哪种加热方式会烧毁？
+
+??? example "答案"
+    1. 珠状。它没有连续液膜这层热阻。
+    2. 使凝结显著减弱，使沸腾有一定程度的增强。
+    3. 自然对流、核态沸腾、过渡沸腾、膜态沸腾。
+    4. 控制热流。超过峰值后只能跳到壁温很高的膜态沸腾。
+
 ---
 
 ## 第八章 · 热辐射基本定律和物体的辐射特性 { #ch8 }
@@ -2836,7 +3546,10 @@ $$
     外界单位时间内投射到物体表面上的全波长范围内的辐射能称为投入辐射能 $Q$，其中被吸收 $Q_\alpha$、被反射 $Q_\rho$、穿透 $Q_\tau$：$Q_\alpha+Q_\rho+Q_\tau=Q$。
 
     $$
-    \alpha=\frac{Q_\alpha}{Q},\quad\rho=\frac{Q_\rho}{Q},\quad\tau=\frac{Q_\tau}{Q},\qquad \alpha+\rho+\tau=1
+    \begin{gathered}
+    \alpha=\frac{Q_\alpha}{Q},\quad\rho=\frac{Q_\rho}{Q},\quad\tau=\frac{Q_\tau}{Q},\\[4pt]
+    \alpha+\rho+\tau=1
+    \end{gathered}
     $$
 
     同理，对波长 $\lambda$ 的辐射有光谱吸收比 $\alpha_\lambda$、光谱反射比 $\rho_\lambda$、光谱透射比 $\tau_\lambda$。
@@ -2858,6 +3571,8 @@ $$
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
 
 #### 斯忒藩–玻耳兹曼定律（四次方定律）
+
+**看清四次方的威力**　300 K 的黑体，每平方米辐射 459 W；1000 K 是 56700 W。温度变成 3.3 倍，辐射变成 123 倍。所以高温炉子里辐射是主角。
 
 先定义 **辐射力 $E$**：单位时间、单位面积的辐射表面向 **半球空间所有方向** 所发射的 **全部波长** 的总能量，单位 W/m²。
 
@@ -2882,6 +3597,13 @@ $$
     $$
 
     $c_1=3.742\times10^{-16}$ W·m²，$c_2=1.4388\times10^{-2}$ m·K。辐射力是光谱辐射力对全波长的积分：$E_b=\displaystyle\int_0^\infty E_{b\lambda}\,\mathrm d\lambda$（即光谱辐射力曲线下的面积）。
+
+<figure markdown="span">
+  ![太阳、炉子、人体三个温度的黑体光谱辐射力](imgs/08-planck.svg){ width="96%" }
+  <figcaption>两个坐标轴都是对数刻度。虚线连接各条曲线的峰值，温度越高，峰值越靠左。</figcaption>
+</figure>
+
+**怎么读这张图**　横轴是波长，也就是辐射的“颜色”；曲线高度是这种波长有多强，曲线下的面积是总辐射力。太阳的峰值落在可见光里，所以我们看得见阳光；人体的峰值在 9.3 μm，是远红外，肉眼看不见，热像仪能看见。
 
 **曲线的特点**：黑体光谱辐射力随波长 $\lambda$ 增加先增后降，有一个峰值；**温度升高，各波长上的 $E_{b\lambda}$ 都增大，峰值向短波方向移动**（温度变化，分布变化）。
 
@@ -2921,7 +3643,10 @@ $$
     **定向辐射强度 $I$**（题 8-4、8-32）：单位时间内从单位 **可见面积**（$\mathrm dA\cos\theta$，即在该方向的投影面积）所发出的、包含在单位立体角内的全波长辐射能：
 
     $$
-    I(\theta,\varphi)=\frac{\mathrm d\Phi}{\mathrm dA\,\cos\theta\,\mathrm d\Omega}\qquad[\text{W/(m}^2\cdot\text{sr)}]
+    \begin{gathered}
+    I(\theta,\varphi)=\frac{\mathrm d\Phi}{\mathrm dA\,\cos\theta\,\mathrm d\Omega}\\[4pt]
+    [\text{W/(m}^2\cdot\text{sr)}]
+    \end{gathered}
     $$
 
     （题 8-32 中科院 2009 给的是限定波长的光谱形式 $I_\lambda=\dfrac{\mathrm d\Phi}{\mathrm dA\cos\theta\,\mathrm d\Omega\,\mathrm d\lambda}$，不限波长时去掉 $\mathrm d\lambda$。）
@@ -2949,7 +3674,10 @@ $$
     实际物体的辐射力总小于同温度下黑体的辐射力，二者之比称为 **发射率（黑度）** $\varepsilon$：
 
     $$
-    \varepsilon=\frac{E}{E_b},\qquad E=\varepsilon E_b=\varepsilon\sigma T^4=\varepsilon C_0\left(\frac{T}{100}\right)^4
+    \begin{gathered}
+    \varepsilon=\frac{E}{E_b},\\[4pt]
+    E=\varepsilon E_b=\varepsilon\sigma T^4=\varepsilon C_0\left(\frac{T}{100}\right)^4
+    \end{gathered}
     $$
 
     **光谱发射率**：$\varepsilon(\lambda)=\dfrac{E_\lambda}{E_{b\lambda}}$，二者关系 $\varepsilon=\dfrac{\int_0^\infty\varepsilon(\lambda)E_{b\lambda}\,\mathrm d\lambda}{E_b}$。
@@ -3073,6 +3801,19 @@ $$
 
     微波的加热原理是：食物中的水分子等极性分子在高频交变电场中反复转向、相互摩擦，把电磁能直接变成热能，热量是在食物**内部**整体产生的。红外加热（烤箱、电暖器）则是热辐射被食物**表面**吸收，再靠导热传进内部，所以容易外焦里生。也正因为如此，微波炉里不能放金属容器：金属会反射微波，还可能打火。
 
+### 第八章学完检验 { #ch8-check }
+
+1. 黑体温度从 300 K 升到 600 K，辐射力变成几倍？峰值波长怎样变？
+2. 发射率 0.8 的表面，温度 400 K，辐射力是多少？
+3. 不透明表面吸收比 0.6，反射比是多少？
+4. 光谱发射率随波长增大而增大，温度升高时总发射率怎样变？
+
+??? example "答案"
+    1. 16 倍，峰值波长变成一半。
+    2. $0.8\times5.67\times10^{-8}\times400^4=1161$ W/m²。
+    3. 0.4。
+    4. 减小。温度升高后能量移向短波，而短波处的光谱发射率小。
+
 ---
 
 ## 第九章 · 辐射传热的计算 { #ch9 }
@@ -3096,6 +3837,10 @@ $$
   <source src="videos/view-factor.mp4?v=20261210a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/view-factor.mp4">下载后观看</a>。
 </video>
+
+**角系数就是“看得见多少”**　站在表面 1 上往四面看，视野里表面 2 占的份额就是 $X_{1,2}$。被完全包在里面的小球，往哪看都是外壳，$X_{1,2}=1$。反过来，外壳往里看，大部分看到的是它自己，只有一小部分是小球。
+
+例如半径 1 m 的球放在半径 2 m 的球壳里：$X_{1,2}=1$；由相对性 $X_{2,1}=A_1/A_2=1/4$；由完整性 $X_{2,2}=1-1/4=3/4$。三条性质里的两条，已经够用了。
 
 !!! definition "角系数 $X_{1,2}$"
     表面 1 发出的辐射能中落到表面 2 上的 **百分数** 称为表面 1 对表面 2 的角系数，记为 $X_{1,2}$（题 9-19）。它是 **几何因子**，只与两表面的相对位置有关，与表面温度和 $\varepsilon$ 无关。
@@ -3140,8 +3885,10 @@ $$
     已知各表面面积 $A_1,A_2,A_3,A_4$ 以及 $X_{1+2,3+4}$、$X_{1+2,3}$、$X_{2,3+4}$、$X_{2,3}$。利用可加性（只对第二角码可加）和相对性：
 
     $$
-    A_{1+2}\left(X_{1+2,3+4}-X_{1+2,3}\right)=A_1X_{1,4}+A_2X_{2,4},\qquad
+    \begin{gathered}
+    A_{1+2}\left(X_{1+2,3+4}-X_{1+2,3}\right)=A_1X_{1,4}+A_2X_{2,4},\\[4pt]
     A_2X_{2,4}=A_2\left(X_{2,3+4}-X_{2,3}\right)
+    \end{gathered}
     $$
 
     所以
@@ -3167,6 +3914,10 @@ $$
 
 #### 漫灰表面：有效辐射与表面热阻
 
+**为什么多出一个 $J$**　黑体只发射，不反射，算起来干净。实际表面会把照过来的辐射反射一部分出去，反射的又被对方反射回来，来来回回没完没了。办法是不去追踪每一次反射，只看**总共离开表面的有多少**，也就是有效辐射 $J$，包括自己发的和反射的。
+
+这样就能画成电路。$E_b$ 是电池电压，$J$ 是中间节点的电压；从 $E_b$ 到 $J$ 的热阻是表面不够“黑”造成的，从 $J_1$ 到 $J_2$ 的热阻是两个面没有完全正对造成的。
+
 !!! definition "有效辐射 $J$ 与投入辐射 $G$"
     - **有效辐射 $J$**：单位时间内离开单位面积表面的总辐射能，W/m²；
     - **投入辐射 $G$**：单位时间内投射到单位面积上的总辐射能。
@@ -3182,9 +3933,10 @@ $$
 表面的净辐射传热（以向外界的净放热量为 **正值**）：
 
 $$
-q=J-G=\varepsilon E_b-\alpha G=\varepsilon(E_b-G)
-\quad\Longrightarrow\quad
-\Phi=\frac{E_b-J}{\dfrac{1-\varepsilon}{\varepsilon A}}
+\begin{gathered}
+q=J-G=\varepsilon E_b-\alpha G=\varepsilon(E_b-G)\\[4pt]
+\Rightarrow\  \Phi=\frac{E_b-J}{\dfrac{1-\varepsilon}{\varepsilon A}}
+\end{gathered}
 $$
 
 !!! key-point "表面辐射热阻"
@@ -3210,8 +3962,10 @@ $$
 **① 表面 1 为平面或凸表面**（$X_{1,2}=1$，$X_{1,1}=0$）：
 
 $$
-\Phi_{1,2}=\frac{A_1(E_{b1}-E_{b2})}{\left(\dfrac1{\varepsilon_1}-1\right)+\dfrac{1}{X_{1,2}}+\dfrac{A_1}{A_2}\left(\dfrac1{\varepsilon_2}-1\right)}=\varepsilon_sA_1(E_{b1}-E_{b2}),\qquad
+\begin{gathered}
+\Phi_{1,2}=\frac{A_1(E_{b1}-E_{b2})}{\left(\dfrac1{\varepsilon_1}-1\right)+\dfrac{1}{X_{1,2}}+\dfrac{A_1}{A_2}\left(\dfrac1{\varepsilon_2}-1\right)}=\varepsilon_sA_1(E_{b1}-E_{b2}),\\[4pt]
 \varepsilon_s=\frac{1}{\dfrac1{\varepsilon_1}+\dfrac{A_1}{A_2}\left(\dfrac1{\varepsilon_2}-1\right)}
+\end{gathered}
 $$
 
 $\varepsilon_s$ 称 **系统黑度**。
@@ -3219,7 +3973,10 @@ $\varepsilon_s$ 称 **系统黑度**。
 **② 两无限大平行平板**（$A_1/A_2\to1$）：
 
 $$
-\varepsilon_s=\frac{1}{\dfrac1{\varepsilon_1}+\dfrac1{\varepsilon_2}-1},\qquad \Phi_{1,2}=\varepsilon_sA(E_{b1}-E_{b2})
+\begin{gathered}
+\varepsilon_s=\frac{1}{\dfrac1{\varepsilon_1}+\dfrac1{\varepsilon_2}-1},\\[4pt]
+\Phi_{1,2}=\varepsilon_sA(E_{b1}-E_{b2})
+\end{gathered}
 $$
 
 **③ 大空间中的小物体**（$A_2\gg A_1$，$A_1/A_2\to0$）：
@@ -3229,6 +3986,19 @@ $$
 $$
 
 （与外壳的 $\varepsilon_2$ 无关。）
+
+??? example "入门例｜两块大平板之间的辐射"
+    两块无限大平行平板，500 K 和 300 K，发射率都是 0.8。求热流密度。
+
+    **① 辐射力**：$E_{b1}=5.67\times10^{-8}\times500^4=3544$，$E_{b2}=459$ W/m²。
+
+    **② 按 1 m² 算三个热阻**：两个表面热阻都是 $\dfrac{1-0.8}{0.8}=0.25$，空间热阻是 $1$，总和 $1.5$。
+
+    **③ 热流密度**：$q=\dfrac{3544-459}{1.5}=2056$ W/m²。
+
+    **④ 中间节点**：$J_1=3544-2056\times0.25=3030$，$J_2=459+2056\times0.25=973$ W/m²。检查空间热阻：$(3030-973)/1=2057$，对上了。
+
+    **⑤ 中间插一块同样发射率的遮热板**：热阻变成两份 1.5，热流减半，1028 W/m²。
 
 !!! warning "易错点"
     - $E_b=\sigma T^4$，$T$ 用 K；$\Phi$ 的单位是 W（含面积 $A$），$q$ 的单位是 W/m²；
@@ -3245,6 +4015,11 @@ $$
   <source src="videos/radiation-network.mp4?v=20261210b" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/radiation-network.mp4">下载后观看</a>。
 </video>
+
+<figure markdown="span">
+  ![两表面与三表面的辐射网络图](imgs/09-network.svg){ width="96%" }
+  <figcaption>每个表面贡献一个表面热阻，每两个表面之间有一个空间热阻。记住这两张图，压轴题的第一步就拿到了。</figcaption>
+</figure>
 
 !!! key-point "网络法的步骤"
     多个漫灰表面封闭空腔，任意一个表面 $i$ 净损失的辐射热流量等于该表面与所有表面交换的辐射热流量的代数和：
@@ -3276,12 +4051,108 @@ $$
     四个节点 $J_1\sim J_4$，每个节点经 $\dfrac{1-\varepsilon_i}{\varepsilon_iA_i}$ 连到 $E_{bi}$，任意两节点间连 $\dfrac{1}{A_iX_{i,j}}$（共 6 条空间热阻，四边形加两条对角线）。节点方程：
 
     $$
-    \frac{E_{bi}-J_i}{\dfrac{1-\varepsilon_i}{\varepsilon_iA_i}}+\sum_{j\ne i}\frac{J_j-J_i}{\dfrac{1}{A_iX_{i,j}}}=0,\qquad i=1,2,3,4
+    \begin{gathered}
+    \frac{E_{bi}-J_i}{\dfrac{1-\varepsilon_i}{\varepsilon_iA_i}}+\sum_{j\ne i}\frac{J_j-J_i}{\dfrac{1}{A_iX_{i,j}}}=0,\\[4pt]
+    i=1,2,3,4
+    \end{gathered}
     $$
 
 ### 例题：两表面、三表面、重辐射面 { #radiation-examples }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
+
+#### 压轴题完整算例：两块平板放在大厂房里 { #three-surface-example }
+
+往年真题的数据，角系数 $X_{1,2}=0.285$ 由教材线图查得。先自己做，再对答案。
+
+**题目**　两块 1 m×2 m 的平行平板，相距 1 m，放在 27 ℃ 的大厂房里，背面不参与换热。$t_1=827$ ℃，$\varepsilon_1=0.2$；$t_2=327$ ℃，$\varepsilon_2=0.5$。求两板的净辐射热量和厂房墙壁得到的热量。
+
+??? example "一步一步算"
+    **① 认表面，画网络。**　板 1、板 2、厂房 3。厂房很大，当黑体，$J_3=E_{b3}$。网络就是[上一节图](#radiation-network)里的三角形。
+
+    **② 角系数和面积。**　$A_1=A_2=2$ m²。平板看不见自己，
+
+    $$
+    X_{1,3}=X_{2,3}=1-0.285=0.715.
+    $$
+
+    **③ 三个辐射力**，温度取 1100、600、300 K：
+
+    $$
+    E_{b1}=83014,\quad E_{b2}=7348,\quad E_{b3}=459
+    $$
+
+    单位都是 W/m²。
+
+    **④ 五个热阻**，单位 m⁻²：
+
+    | 热阻 | 算式 | 数值 |
+    |---|---|---:|
+    | 表面 1 | $0.8/(0.2\times2)$ | 2.0 |
+    | 表面 2 | $0.5/(0.5\times2)$ | 0.5 |
+    | 1–2 之间 | $1/(2\times0.285)$ | 1.754 |
+    | 1–3、2–3 之间 | $1/(2\times0.715)$ | 0.699 |
+
+    **⑤ 节点方程。**　流进节点 $J_1$ 的三股加起来为 0：
+
+    $$
+    \begin{aligned}
+    &\frac{83014-J_1}{2.0}+\frac{J_2-J_1}{1.754}\\[3pt]
+    &\quad+\frac{459-J_1}{0.699}=0.
+    \end{aligned}
+    $$
+
+    节点 $J_2$ 同理：
+
+    $$
+    \begin{aligned}
+    &\frac{7348-J_2}{0.5}+\frac{J_1-J_2}{1.754}\\[3pt]
+    &\quad+\frac{459-J_2}{0.699}=0.
+    \end{aligned}
+    $$
+
+    **⑥ 整理后解二元一次方程**：
+
+    $$
+    \begin{cases}
+    2.5J_1-0.57J_2=42164\\
+    -0.57J_1+4J_2=15353
+    \end{cases}
+    $$
+
+    得 $J_1=18336$，$J_2=6451$ W/m²。
+
+    **⑦ 求热量**：
+
+    $$
+    \begin{aligned}
+    \Phi_1&=\frac{83014-18336}{2.0}=32.3\ \mathrm{kW}\\[3pt]
+    \Phi_2&=\frac{7348-6451}{0.5}=1.79\ \mathrm{kW}.
+    \end{aligned}
+    $$
+
+    墙壁得到两者之和，34.1 kW。
+
+    **⑧ 检查和理解。**　从墙壁一侧算 $\dfrac{18336-459}{0.699}+\dfrac{6451-459}{0.699}=34.1$ kW，一致。$\Phi_2$ 是正的，说明 327 ℃ 的板也在净放热：它从板 1 得到的，比不上它散给冷厂房的。
+
+??? example "变式：厂房四面绝热（2025–2026 卷的题型）"
+    角系数、发射率给定，厂房换成绝热。取 $T_1=1000$ K，$T_2=500$ K，$X_{1,2}=0.215$，其余同上。
+
+    **区别**：绝热面净热量为 0，$J_3$ 悬空，不接任何已知温度。热量从 $J_1$ 到 $J_2$ 有两条路：直接过去，或者先到墙再到板 2。两条路**并联**。
+
+    **① 热阻**：表面热阻仍是 2.0 和 0.5。直接的路 $\dfrac1{2\times0.215}=2.326$；绕墙的路 $2\times\dfrac1{2\times0.785}=1.274$。
+
+    **② 并联**：$\dfrac{2.326\times1.274}{2.326+1.274}=0.823$。
+
+    **③ 总热量**：$E_{b1}=56700$，$E_{b2}=3544$，
+
+    $$
+    \Phi_1=\frac{56700-3544}{2.0+0.823+0.5}=16.0\ \mathrm{kW}.
+    $$
+
+    **④ 墙壁温度**：$J_1=56700-16000\times2=24700$，$J_2=3544+16000\times0.5=11540$。两段绕墙热阻相等，$J_3$ 取平均，约 18120 W/m²，$T_3=(J_3/\sigma)^{1/4}\approx752$ K。
+
+    **两题对比**：墙是冷的大空间，热量往外漏，$\Phi_1\ne-\Phi_2$；墙是绝热的，高温板放出的全部被低温板得到，$\Phi_1=-\Phi_2$。审题先看清是哪一种。
 
 ??? example "题 9-1｜两平行同轴圆盘置于大房间内，一盘绝热（华中科大 2006）"
     两个直径 0.4 m 的平行同轴圆盘相距 0.1 m，两盘置于墙壁温度 $T_3=300$ K 的大房间内。一个圆盘表面温度 $T_1=500$ K、发射率 $\varepsilon_1=0.6$，另一圆盘绝热，背面均不参与换热。求绝热盘表面的温度（要画网络图）。已知两同轴圆盘间角系数 $X_{1,2}=0.62$。
@@ -3356,7 +4227,10 @@ $$
     网络串联：$E_{b1}$ —$\dfrac{1-\varepsilon_1}{\varepsilon_1A_1}$— $J_1$ —$\dfrac{1}{A_1X_{1,3}}$— $J_3$ —$\dfrac{1}{A_2X_{2,3}}$— $J_2=E_{b2}$（黑体无表面热阻）：
 
     $$
-    \Phi_{1,2}=\frac{\sigma(T_1^4-T_2^4)}{R},\qquad R=\frac{1-\varepsilon_1}{\varepsilon_1A_1}+\frac{1}{A_1}+\frac{1}{A_2}
+    \begin{gathered}
+    \Phi_{1,2}=\frac{\sigma(T_1^4-T_2^4)}{R},\\[4pt]
+    R=\frac{1-\varepsilon_1}{\varepsilon_1A_1}+\frac{1}{A_1}+\frac{1}{A_2}
+    \end{gathered}
     $$
 
     **补算**：$\Phi_{1,2}\approx42.9$ W。
@@ -3377,8 +4251,11 @@ $$
     **两无限大平行板中间加一块遮热板**（设均为灰体、三面发射率相同 $\varepsilon$）：
 
     $$
-    q_{1,3}=\frac{E_{b1}-E_{b3}}{\dfrac2\varepsilon-1},\qquad q_{3,2}=\frac{E_{b3}-E_{b2}}{\dfrac2\varepsilon-1},\qquad
+    \begin{gathered}
+    q_{1,3}=\frac{E_{b1}-E_{b3}}{\dfrac2\varepsilon-1},\\[4pt]
+    q_{3,2}=\frac{E_{b3}-E_{b2}}{\dfrac2\varepsilon-1},\\[4pt]
     q_{1,2}=\frac12\varepsilon_s(E_{b1}-E_{b2})
+    \end{gathered}
     $$
 
     即传热量减小一半（插入 $n$ 块相同遮热板，传热量变为原来的 $\dfrac{1}{n+1}$）；采用发射率 $\varepsilon$ 低的材料作遮热板效果更好。
@@ -3391,13 +4268,19 @@ $$
     A 面朝向表面 1：
 
     $$
-    q=\frac{E_{b1}-E_{bA}}{\dfrac{1}{\varepsilon_1}+\dfrac{1}{\varepsilon_A}-1}=\frac{E_{bB}-E_{b2}}{\dfrac{1}{\varepsilon_B}+\dfrac{1}{\varepsilon_2}-1}\qquad(\text{①，}E_{bA}=E_{bB}=\sigma T_3^4,\ T_3=443\ \text{K})
+    \begin{gathered}
+    q=\frac{E_{b1}-E_{bA}}{\dfrac{1}{\varepsilon_1}+\dfrac{1}{\varepsilon_A}-1}=\frac{E_{bB}-E_{b2}}{\dfrac{1}{\varepsilon_B}+\dfrac{1}{\varepsilon_2}-1}\\[4pt]
+    (\text{①，}E_{bA}=E_{bB}=\sigma T_3^4,\ T_3=443\ \text{K})
+    \end{gathered}
     $$
 
     B 面朝向表面 1：
 
     $$
-    q'=\frac{E_{b1}-E'_{bB}}{\dfrac{1}{\varepsilon_1}+\dfrac{1}{\varepsilon_B}-1}=\frac{E'_{bA}-E_{b2}}{\dfrac{1}{\varepsilon_A}+\dfrac{1}{\varepsilon_2}-1}\qquad(\text{②，}T_3'=533\ \text{K})
+    \begin{gathered}
+    q'=\frac{E_{b1}-E'_{bB}}{\dfrac{1}{\varepsilon_1}+\dfrac{1}{\varepsilon_B}-1}=\frac{E'_{bA}-E_{b2}}{\dfrac{1}{\varepsilon_A}+\dfrac{1}{\varepsilon_2}-1}\\[4pt]
+    (\text{②，}T_3'=533\ \text{K})
+    \end{gathered}
     $$
 
     联立①②解出 $\varepsilon_A,\varepsilon_B$（笔记只列到方程）。**补算**（数值求解）：$\varepsilon_A\approx0.18$，$\varepsilon_B\approx0.64$。
@@ -3444,7 +4327,10 @@ $$
     **解**：稳态时热电偶得到的对流热量等于它向壁面的辐射散热（热电偶是大空间中的小物体）：
 
     $$
-    A\,\varepsilon\,\sigma\left(T_{tc}^4-T_w^4\right)=hA\,(t_f-t_{tc})\ \Longrightarrow\ t_f=289.5\ ℃
+    \begin{gathered}
+    A\,\varepsilon\,\sigma\left(T_{tc}^4-T_w^4\right)=hA\,(t_f-t_{tc})\\[4pt]
+    \Rightarrow\ t_f=289.5\ ℃
+    \end{gathered}
     $$
 
     **补算**第二问：$t_f=317$℃ 时解同一方程，热电偶指示值 $t_{tc}\approx300$℃（误差 17℃）。
@@ -3461,7 +4347,10 @@ $$
     **抽气遮热罩热电偶**：热电偶与遮热罩内壁（温度 $t_s$）有辐射传热，遮热罩内外表面同时与高温气流对流，稳态时
 
     $$
-    q_{r,tc}=q_{cv,tc},\qquad q_{r,rs}=2q_{cv,rs}\ \text{（遮热罩内、外两个面）}
+    \begin{gathered}
+    q_{r,tc}=q_{cv,tc},\\[4pt]
+    q_{r,rs}=2q_{cv,rs}\ \text{（遮热罩内、外两个面）}
+    \end{gathered}
     $$
 
     抽气使对流表面传热系数增加到 118 W/(m²·K) 时，$t_1=951.2$℃，测温相对误差降到 4.88%，所以测量高温气体温度一般需要套管抽气热电偶。
@@ -3487,6 +4376,19 @@ $$
 
     **解**（笔记列出了式子，数值补算）：(1) $\Phi_{1,2}=\dfrac{\sigma\left(T_1^4-T_2^4\right)}{\dfrac{1-\varepsilon_1}{\varepsilon_1A_1}+\dfrac{1}{A_1X_{1,2}}+\dfrac{1-\varepsilon_2}{\varepsilon_2A_2}}$（单位管长，$A=\pi d$），约 **0.50 W/m**；(2) 插入薄壁管后增加两个表面热阻和一个空间热阻，约 **0.25 W/m**（约减半）；(4) 令 $\Phi'_{1,3}=\dfrac{1}{10}\Phi_{1,3}$ 解出 $\varepsilon'$，约 0.0022（要求遮热管表面非常光亮，实际上很难做到，说明遮热管数量比一块更实际）。
 
+### 第九章学完检验 { #ch9-check }
+
+1. 两块无限大平行平板，发射率都是 0.5，系统黑度是多少？
+2. 哪两种表面的 $J=E_b$？它们的区别是什么？
+3. 两块大平板之间插 3 块同样发射率的遮热板，辐射传热变成原来的几分之几？
+4. 画出“两块平板加绝热房间”的网络图。
+
+??? example "答案"
+    1. $1/(2+2-1)=1/3$。
+    2. 黑体和重辐射面（绝热面）。黑体（或大空间）温度已知，可以有净热量；绝热面净热量为 0，温度由别的表面决定。
+    3. 1/4。
+    4. 三角形，三个角是 $J_1$、$J_2$、$J_3$。$J_1$、$J_2$ 各经表面热阻接 $E_{b1}$、$E_{b2}$，$J_3$ 不接任何东西。
+
 ---
 
 ## 第十章 · 传热过程分析与换热器的热计算 { #ch10 }
@@ -3505,10 +4407,15 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会写总热阻</span></div>
 
+[0.10 节](#ch0-first)那面墙就是一个传热过程，$k=1/0.511=1.96$ W/(m²·K)。加上保温板后 $k=0.57$。$k$ 就是“总热阻的倒数”。
+
 **传热过程** = 热流体对壁面的对流 + 壁内导热 + 壁面对冷流体的对流，三段串联。用一个 **传热系数 $k$** 把它们合起来：
 
 $$
-\Phi=kA\,\Delta t,\qquad \frac{1}{kA}=\sum R=\frac{1}{h_1A_1}+R_{\text{壁}}+\frac{1}{h_2A_2}
+\begin{gathered}
+\Phi=kA\,\Delta t,\\[4pt]
+\frac{1}{kA}=\sum R=\frac{1}{h_1A_1}+R_{\text{壁}}+\frac{1}{h_2A_2}
+\end{gathered}
 $$
 
 传热系数 $k$ 和第五章的表面传热系数 $h$ 不是一回事：$h$ 只描述一侧流体与壁面的对流，$k$ 描述 **从一种流体到另一种流体的全过程**，所以 $k$ 一定小于两侧 $h$ 中较小的那个。
@@ -3523,15 +4430,20 @@ $$
     **圆筒壁**（面积随半径变，必须说明 **以哪一侧面积为基准**）。以外表面为基准：
 
     $$
-    k_o=\frac{1}{\dfrac{1}{h_i}\dfrac{d_o}{d_i}+\dfrac{d_o}{2\lambda}\ln\dfrac{d_o}{d_i}+\dfrac{1}{h_o}},\qquad \Phi=k_o\,\pi d_ol\,\Delta t
+    \begin{gathered}
+    k_o=\frac{1}{\dfrac{1}{h_i}\dfrac{d_o}{d_i}+\dfrac{d_o}{2\lambda}\ln\dfrac{d_o}{d_i}+\dfrac{1}{h_o}},\\[4pt]
+    \Phi=k_o\,\pi d_ol\,\Delta t
+    \end{gathered}
     $$
 
     **肋壁**（肋侧面积 $A_o$ 含肋片，光侧面积 $A_i$）。以光侧面积为基准：
 
     $$
-    k_i=\frac{1}{\dfrac1{h_i}+\dfrac{\delta}{\lambda}+\dfrac{1}{h_o\eta_o\beta}},\qquad
-    \beta=\frac{A_o}{A_i}\ (\text{肋化系数}),\qquad
+    \begin{gathered}
+    k_i=\frac{1}{\dfrac1{h_i}+\dfrac{\delta}{\lambda}+\dfrac{1}{h_o\eta_o\beta}},\\[4pt]
+    \beta=\frac{A_o}{A_i}\ (\text{肋化系数}),\\[4pt]
     \eta_o=\frac{A_1+\eta_fA_2}{A_o}\ (\text{肋面总效率})
+    \end{gathered}
     $$
 
     $A_1$ 为肋间光壁面积，$A_2$ 为肋片面积，$\eta_f$ 为第二章的肋效率。
@@ -3587,9 +4499,10 @@ $$
 对 $d$ 求导令其为零：
 
 $$
-\frac{\mathrm dR_l}{\mathrm dd}=\frac{1}{2\pi\lambda_{\text{ins}}d}-\frac{1}{h_o\pi d^2}=0
-\quad\Longrightarrow\quad
-\boxed{d_{cr}=\frac{2\lambda_{\text{ins}}}{h_o}}
+\begin{gathered}
+\frac{\mathrm dR_l}{\mathrm dd}=\frac{1}{2\pi\lambda_{\text{ins}}d}-\frac{1}{h_o\pi d^2}=0\\[4pt]
+\Rightarrow\  \boxed{d_{cr}=\frac{2\lambda_{\text{ins}}}{h_o}}
+\end{gathered}
 $$
 
 二阶导数大于零，所以 $d=d_{cr}$ 时总热阻 **最小**、散热量 **最大**。
@@ -3627,6 +4540,30 @@ $$
   你的浏览器不支持视频播放，可以<a href="videos/lmtd.mp4">下载后观看</a>。
 </video>
 
+<figure markdown="span">
+  ![同样的进出口温度下顺流和逆流的温度分布](imgs/10-exchanger.svg){ width="96%" }
+  <figcaption>热水从 80 降到 50 ℃，冷水从 20 升到 40 ℃。箭头是各自的流动方向，黑色双箭头是两端温差。</figcaption>
+</figure>
+
+??? example "入门例｜同一组温度，逆流和顺流各要多大面积"
+    热水 0.5 kg/s，从 80 ℃ 冷却到 50 ℃；冷水从 20 ℃ 加热到 40 ℃。$k=800$ W/(m²·K)，$c_p=4180$ J/(kg·K)。
+
+    **① 热平衡**：$\Phi=0.5\times4180\times30=62700$ W。冷水流量 $\dfrac{62700}{4180\times20}=0.75$ kg/s。
+
+    **② 逆流的两端**：热进对冷出，$80-40=40$；热出对冷进，$50-20=30$。
+
+    $$
+    \Delta t_m=\frac{40-30}{\ln(40/30)}=34.8\ ℃
+    $$
+
+    **③ 逆流面积**：$A=\dfrac{62700}{800\times34.8}=2.25$ m²。
+
+    **④ 顺流的两端**：进口端 $80-20=60$，出口端 $50-40=10$，$\Delta t_m=\dfrac{50}{\ln6}=27.9$ ℃，$A=2.81$ m²，多用 25%。
+
+    最容易错的是第 ② 步。**先画图，再从左右两端各量一次温差**，不要背公式里的撇号。
+
+**为什么不用算术平均**　温差沿途按指数规律减小，前面降得快、后面降得慢，真正的平均值比“两端相加除以 2”小。顺流那组，算术平均是 35 ℃，对数平均只有 27.9 ℃。
+
 换热器里，冷热流体的温度沿传热面不断变化，局部温差 $\Delta t$ 处处不同，计算 $\Phi=kA\,\Delta t_m$ 时要用合适的平均温差 $\Delta t_m$。下标约定：$'$ 表示进口，$''$ 表示出口；下标 $h$ 热流体，$c$ 冷流体；热容量 $C=q_mc_p$（W/K）。
 
 #### 推导：对数平均温差
@@ -3635,22 +4572,29 @@ $$
     **微元传热面** $\mathrm dA$ 上：
 
     $$
-    \mathrm d\Phi=k\,\Delta t\,\mathrm dA,\qquad
+    \begin{gathered}
+    \mathrm d\Phi=k\,\Delta t\,\mathrm dA,\\[4pt]
     \mathrm d\Phi=-C_h\,\mathrm dt_h=C_c\,\mathrm dt_c
+    \end{gathered}
     $$
 
     **温差的变化**：$\Delta t=t_h-t_c$，所以
 
     $$
-    \mathrm d(\Delta t)=\mathrm dt_h-\mathrm dt_c=-\left(\frac1{C_h}+\frac1{C_c}\right)\mathrm d\Phi=-\mu\,\mathrm d\Phi,\qquad \mu=\frac1{C_h}+\frac1{C_c}
+    \begin{gathered}
+    \mathrm d(\Delta t)=\mathrm dt_h-\mathrm dt_c=-\left(\frac1{C_h}+\frac1{C_c}\right)\mathrm d\Phi=-\mu\,\mathrm d\Phi,\\[4pt]
+    \mu=\frac1{C_h}+\frac1{C_c}
+    \end{gathered}
     $$
 
     代入 $\mathrm d\Phi=k\Delta t\,\mathrm dA$，分离变量积分：
 
     $$
-    \frac{\mathrm d(\Delta t)}{\Delta t}=-\mu k\,\mathrm dA
-    \quad\Longrightarrow\quad
-    \Delta t=\Delta t'\,\mathrm e^{-\mu kA_x},\qquad \ln\frac{\Delta t''}{\Delta t'}=-\mu kA
+    \begin{gathered}
+    \frac{\mathrm d(\Delta t)}{\Delta t}=-\mu k\,\mathrm dA\\[4pt]
+    \Rightarrow\  \Delta t=\Delta t'\,\mathrm e^{-\mu kA_x},\\[4pt]
+    \ln\frac{\Delta t''}{\Delta t'}=-\mu kA
+    \end{gathered}
     $$
 
     **平均温差**：$\Delta t_m=\dfrac1A\displaystyle\int_0^A\Delta t\,\mathrm dA=\dfrac{\Delta t'}{-\mu kA}\left(\mathrm e^{-\mu kA}-1\right)=\dfrac{\Delta t''-\Delta t'}{-\mu kA}$，再把 $-\mu kA=\ln(\Delta t''/\Delta t')$ 代入：
@@ -3780,21 +4724,28 @@ $$
     $$
 
     $$
-    Nu=0.023Re^{0.8}Pr^{0.3}=61.4,\qquad h_i=\frac{61.4\times0.674}{0.02}=2070\ \text{W/(m}^2\cdot\text{K)}
+    \begin{gathered}
+    Nu=0.023Re^{0.8}Pr^{0.3}=61.4,\\[4pt]
+    h_i=\frac{61.4\times0.674}{0.02}=2070\ \text{W/(m}^2\cdot\text{K)}
+    \end{gathered}
     $$
 
     **④ 传热系数**（外表面基准）：
 
     $$
-    \frac1{k_o}=\underbrace{\frac{0.024}{2070\times0.020}}_{5.80\times10^{-4}}+\underbrace{\frac{0.024}{2\times50}\ln\frac{24}{20}}_{4.4\times10^{-5}}+\underbrace{\frac{1}{3000}}_{3.33\times10^{-4}}
-    \quad\Longrightarrow\quad k_o=1045\ \text{W/(m}^2\cdot\text{K)}
+    \begin{gathered}
+    \frac1{k_o}=\underbrace{\frac{0.024}{2070\times0.020}}_{5.80\times10^{-4}}+\underbrace{\frac{0.024}{2\times50}\ln\frac{24}{20}}_{4.4\times10^{-5}}+\underbrace{\frac{1}{3000}}_{3.33\times10^{-4}}\\[4pt]
+    \Rightarrow\  k_o=1045\ \text{W/(m}^2\cdot\text{K)}
+    \end{gathered}
     $$
 
     **⑤⑥ 面积与管长**：
 
     $$
-    A=\frac{\Phi}{k_o\Delta t_m}=\frac{200\times10^3}{1045\times44.8}=4.27\ \text{m}^2,\qquad
+    \begin{gathered}
+    A=\frac{\Phi}{k_o\Delta t_m}=\frac{200\times10^3}{1045\times44.8}=4.27\ \text{m}^2,\\[4pt]
     l=\frac{A}{n\pi d_o}=\frac{4.27}{30\times\pi\times0.024}=1.89\ \text{m}
+    \end{gathered}
     $$
 
     检验：$l/d_i=94>60$，入口段影响可忽略。三项热阻里管内侧最大（约占 60%），要强化传热应先强化管内侧（第六章“抓主要热阻”）。
@@ -3825,13 +4776,25 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--low">考试可能性：低</span><span class="exam-tag">重要程度：★☆☆</span><span class="exam-tag">掌握程度：了解，配合第六章</span></div>
 
-10.5 前人整理为不考，但回忆卷考过“强化单相对流传热的原理与三种技术”，这里的分类可以补进答案（见第六章
- [强化单相对流传热](#enhance-single-phase)）。
+10.5 前人整理为不考，但回忆卷考过“强化单相对流传热的原理与三种技术”，这里的分类可以补进答案（见第六章[强化单相对流传热](#enhance-single-phase)）。
 
 - **无源技术**（不消耗外加动力）：涂层表面、粗糙表面、扩展表面（肋片）、扰流元件、涡流发生器、螺旋管、添加物、射流冲击；
 - **有源技术**（需要外加动力）：机械搅拌、表面振动、流体振动、电磁场促进混合、喷射或抽吸流体；
 - **强化的原则**：先找出 **热阻最大的环节** 再下手；
 - **削弱传热**（保温）：保温效率 $\eta=\dfrac{\Phi_0-\Phi_x}{\Phi_0}$，$\Phi_0$ 为裸管散热量，$\Phi_x$ 为加保温层后的散热量；注意 [临界热绝缘直径](#critical-insulation)。
+
+### 第十章学完检验 { #ch10-check }
+
+1. 逆流，热流体 90→60 ℃，冷流体 20→50 ℃，平均温差是多少？
+2. $h_1=20$，$h_2=4000$ W/(m²·K)，忽略壁的热阻，$k$ 是多少？把 $h_2$ 加倍，$k$ 变成多少？把 $h_1$ 加倍呢？
+3. 保温材料 $\lambda=0.1$，外侧 $h=10$，临界直径是多少？外径 15 mm 的管子刚包上薄薄一层，散热增加还是减少？
+
+??? example "答案"
+    1. 两端都是 40 ℃，对数公式变成 0/0，直接取 40 ℃。
+    2. $k=19.9$；$h_2$ 加倍后 19.95，几乎没变；$h_1$ 加倍后 39.6，接近翻倍。要从热阻大的一侧下手。
+    3. $2\times0.1/10=0.02$ m，即 20 mm。15 mm 小于临界值，刚开始包时散热增加。
+
+三题都会了，独立做一遍[多管逆流换热器](#exchanger-problems)，那就是大题的难度。
 
 ---
 

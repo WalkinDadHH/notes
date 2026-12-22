@@ -6,6 +6,7 @@
 
 ## 2026
 
+- `12-22` [传热学](major/foundation/heat-transfer/index.md)也改成了没听过课能从头看的写法。[制冷原理](major/foundation/refrigeration/index.md)、[自动控制理论](major/foundation/automatic-control/index.md)和传热学的插图全部重画，设备画成了实物的样子，不再是一堆方框。
 - `12-22` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md#how-to)又补了一轮：没听过课的可以从[第零章](major/foundation/fluid-mechanics-2/index.md#ch0)开始看，喷管里有激波的综合题有了完整算法，还配了一组[判断题专练](major/foundation/fluid-mechanics-2/index.md#drill)，因为往年判断题占 30 分，还要写理由。
 - `12-22` 加了[工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)。按老师刚发的提纲写了第七到第十章，开头先用大白话讲[这门课到底要学什么](major/foundation/fluid-mechanics-2/index.md#big-picture)，课上说过必考的地方都[列成了一张表](major/foundation/fluid-mechanics-2/index.md#review-class)。前两年的[回忆卷](major/foundation/fluid-mechanics-2/index.md#past-exams)也逐题写了解答。
 - `12-22` [制冷原理](major/foundation/refrigeration/index.md#how-to)和[自动控制理论](major/foundation/automatic-control/index.md#how-to)都加了第零章，没听过课也能从头看。开头分了“第一次学”和“考前复习”两条路线，每章末尾有几道带答案的小题，学完可以自己检查一下。

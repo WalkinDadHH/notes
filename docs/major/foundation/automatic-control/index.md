@@ -237,7 +237,7 @@ $$
 
 <figure markdown="span">
   ![极点位置与响应形状的对应关系](imgs/00-poles.svg){ width="100%" }
-  <figcaption>图 0-1　每幅小图标题是极点，曲线是系统受到短促冲击后的反应。上排极点在左半平面，都会平息；下排极点在虚轴上或右半平面，停不下来。</figcaption>
+  <figcaption>图 0-1　上面标出六个（对）极点的位置，下面同号的曲线是系统受到短促冲击后的反应。1–3 在左半平面，都会平息；4 在虚轴上，一直振荡；5、6 在右半平面，越来越大。</figcaption>
 </figure>
 
 !!! key-point "全课最重要的一句话"
@@ -693,7 +693,7 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★☆</span><span class="exam-tag">掌握程度：会读图</span></div>
 
-几个指标，对照[图 3-1](#overshoot) 右图看：
+几个指标，对照[图 3-1](#overshoot) 下图看：
 
 - **上升时间 $t_r$**：第一次到达终值（有的教材用 10%→90%，题目会说明）。
 - **峰值时间 $t_p$**：到达第一个峰。
@@ -727,7 +727,7 @@ $$
 
 <figure markdown="span">
   ![二阶系统阶跃响应](imgs/03-step.svg){ width="100%" }
-  <figcaption>图 3-1　左：不同阻尼比的响应（横轴用 ωₙt，跟 ωₙ 无关）。右：往年题的例子，标出了上升时间、峰值和调节时间。</figcaption>
+  <figcaption>图 3-1　上：不同阻尼比的响应（横轴用 ωₙt，跟 ωₙ 无关）。下：往年题的例子，标出了上升时间、峰值和调节时间。</figcaption>
 </figure>
 
 欠阻尼时，记 $\omega_d=\omega_n\sqrt{1-\zeta^2}$（实际振荡的频率），$\beta=\arccos\zeta$，响应为
@@ -1289,7 +1289,7 @@ $$
 
 <figure markdown="span">
   ![题 5-8(2) 的伯德图](imgs/05-bode.svg){ width="92%" }
-  <figcaption>图 5-1　蓝色是渐近线（题目只要求这个），灰色虚线是精确曲线，下图是相频。</figcaption>
+  <figcaption>图 5-1　蓝色是渐近线（题目只要求这个），黑色虚线是精确曲线，下图是相频。</figcaption>
 </figure>
 
 **第一步**：已经是尾一形式。$K=200$，$\nu=2$（两个积分），转折频率 $\frac1{10}=0.1$ 和 $1$。
