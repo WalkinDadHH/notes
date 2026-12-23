@@ -759,6 +759,13 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：理解概念、会计算</span></div>
 
+动画只拧一个旋钮：把背压从 700 kPa 一路降下去，看**壅塞、管内正激波、激波到出口、斜激波、设计工况、膨胀波**依次出现。数值和后面的例题一致。英文配音，配中英字幕，约 3 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/laval-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/laval.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/laval.mp4">下载后观看</a>。
+</video>
+
 喷管形状固定，$p_0,T_0$ 不变，只把背压一点点往下降。下图是压强沿喷管的变化，建议自己能画出来。
 
 <figure markdown="span">
@@ -936,6 +943,13 @@ $$
 ### 8.2 有旋还是无旋 { #rotational }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
+
+动画把一个小十字放进流动里，看它**自己转不转**。绕圈的流动可以无旋，走直线的流动可以有旋；再用环量和斯托克斯定理解释自由涡为什么只有中心一点有旋。英文配音，配中英字幕，约 3 分钟。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/rotation-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/rotation.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/rotation.mp4">下载后观看</a>。
+</video>
 
 !!! definition "判据"
     流场中处处 $\boldsymbol\omega=0$，叫**无旋流动**，也叫有势流动；否则叫**有旋流动**。平面流动只要看
@@ -1126,6 +1140,13 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会计算</span></div>
 
+动画讲两个函数各自凭什么存在：$\varphi$ 靠**无旋**，$\psi$ 靠**不可压、二维**；再看流网为什么处处垂直，最后走一遍已知 $u,v$ 求 $\psi$ 的考题。英文配音，配中英字幕，约 2 分 50 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/potential-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/potential.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/potential.mp4">下载后观看</a>。
+</video>
+
 求流场要解 $u,v$ 两个函数。能不能只解一个？有两种办法，靠的是两个不同的条件。
 
 #### 势函数 φ：靠“无旋”
@@ -1262,6 +1283,13 @@ $$
 #### 偶极流：源和汇无限靠近 { #doublet }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导</span></div>
+
+动画从一脚香蕉球讲起：源和汇怎样靠拢成**偶极流**，偶极流加均匀流为什么正好是**绕圆柱**，再加一个环量，升力 $\rho V_\infty\Gamma$ 就出来了。后面的绕圆柱、有环量绕流两节也用得上。英文配音，配中英字幕，约 5 分 50 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/doublet-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/doublet.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/doublet.mp4">下载后观看</a>。
+</video>
 
 **问题**：强度相等的一个源和一个汇，靠到一起会不会正好抵消、什么都不剩？如果强度不变，确实抵消。但如果**一边靠近、一边增大强度**，就会留下一种新的流动。
 
@@ -1552,6 +1580,13 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟每一项</span></div>
 
+这一个不为考试，是想**谢谢写出这行方程的人**：从欧拉、纳维、圣维南、斯托克斯，讲到勒雷和拉德任斯卡娅，再到 2026 年 OpenAI 公布的解。最后一部分的进展截至 2026 年 12 月，还在核验中；制作时用到了 Anthropic 的 Claude，而片中提到的 Levent Alpöge 就在 Anthropic 工作。英文配音，配中英字幕，约 6 分 10 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/navier-stokes-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/navier-stokes.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/navier-stokes.mp4">下载后观看</a>。
+</video>
+
 $$
 \boxed{\underbrace{\frac{\partial\boldsymbol V}{\partial t}}_{\text{当地惯性力}}+\underbrace{(\boldsymbol V\cdot\nabla)\boldsymbol V}_{\text{对流惯性力}}=\underbrace{\boldsymbol f}_{\text{质量力}}-\underbrace{\frac1\rho\nabla p}_{\text{压强梯度力}}+\underbrace{\nu\nabla^2\boldsymbol V}_{\text{黏性力}}}
 $$
@@ -1722,6 +1757,13 @@ $$
 - 边界层的外边界是人为定的，**不是流线**，有流体不断穿过它进入边界层。
 
 #### 位移厚度与动量损失厚度 { #thickness }
+
+动画把三种厚度画成看得见的面积：$\delta$ 是人为划的边，$\delta^*$ 数**少掉的流量**，$\delta^{**}$ 数**少掉的动量**。再用一个控制体推出动量积分方程，并完整算一遍二次速度分布。英文配音，配中英字幕，约 4 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+
+<video controls preload="metadata" playsinline poster="imgs/thickness-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/thickness.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/thickness.mp4">下载后观看</a>。
+</video>
 
 99% 是人为规定的，很难量准，于是用两个有明确物理意义的积分量代替。
 
