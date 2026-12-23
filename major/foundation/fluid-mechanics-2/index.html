@@ -4816,6 +4816,12 @@ Q_m=2.071\times327.3\times10^{-3}=0.678\ \mathrm{kg/s}
 <h3 id="nozzle-off">7.7 拉瓦尔喷管与变工况<a class="headerlink" href="#nozzle-off" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：理解概念、会计算</span></div>
 
+<p>动画只拧一个旋钮：把背压从 700 kPa 一路降下去，看<strong>壅塞、管内正激波、激波到出口、斜激波、设计工况、膨胀波</strong>依次出现。数值和后面的例题一致。英文配音，配中英字幕，约 3 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。</p>
+<video controls="" preload="metadata" playsinline="" poster="imgs/laval-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/laval.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/laval.mp4">下载后观看</a>。
+</video>
+
 <p>喷管形状固定，<span class="arithmatex">\(p_0,T_0\)</span> 不变，只把背压一点点往下降。下图是压强沿喷管的变化，建议自己能画出来。</p>
 <figure>
 <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/07-laval.svg" data-desc-position="bottom"><img alt="拉瓦尔喷管变工况" src="imgs/07-laval.svg" width="90%"></a>
@@ -5056,6 +5062,12 @@ w_G=w+\varepsilon_z\Delta z+(\gamma_x\Delta y+\gamma_y\Delta x)+(\omega_x\Delta 
 <h3 id="rotational">8.2 有旋还是无旋<a class="headerlink" href="#rotational" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
 
+<p>动画把一个小十字放进流动里，看它<strong>自己转不转</strong>。绕圈的流动可以无旋，走直线的流动可以有旋；再用环量和斯托克斯定理解释自由涡为什么只有中心一点有旋。英文配音，配中英字幕，约 3 分钟。配音由开源模型 Fish Audio S2 Pro 生成。</p>
+<video controls="" preload="metadata" playsinline="" poster="imgs/rotation-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/rotation.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/rotation.mp4">下载后观看</a>。
+</video>
+
 <div class="admonition definition">
 <p class="admonition-title">判据</p>
 <p>流场中处处 <span class="arithmatex">\(\boldsymbol\omega=0\)</span>，叫<strong>无旋流动</strong>，也叫有势流动；否则叫<strong>有旋流动</strong>。平面流动只要看</p>
@@ -5242,6 +5254,12 @@ v_\theta=\begin{cases}2.5\,r, &amp; r&lt;20\ \mathrm m\ \text{（有旋）}\\[2p
 <h3 id="phi-psi">8.6 速度势函数与流函数<a class="headerlink" href="#phi-psi" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会计算</span></div>
 
+<p>动画讲两个函数各自凭什么存在：<span class="arithmatex">\(\varphi\)</span> 靠<strong>无旋</strong>，<span class="arithmatex">\(\psi\)</span> 靠<strong>不可压、二维</strong>；再看流网为什么处处垂直，最后走一遍已知 <span class="arithmatex">\(u,v\)</span> 求 <span class="arithmatex">\(\psi\)</span> 的考题。英文配音，配中英字幕，约 2 分 50 秒。配音由开源模型 Fish Audio S2 Pro 生成。</p>
+<video controls="" preload="metadata" playsinline="" poster="imgs/potential-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/potential.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/potential.mp4">下载后观看</a>。
+</video>
+
 <p>求流场要解 <span class="arithmatex">\(u,v\)</span> 两个函数。能不能只解一个？有两种办法，靠的是两个不同的条件。</p>
 <h4 id="_5">势函数 φ：靠“无旋”<a class="headerlink" href="#_5" title="Permanent link">¶</a></h4>
 <p>无旋时 <span class="arithmatex">\(\dfrac{\partial v}{\partial x}=\dfrac{\partial u}{\partial y}\)</span>，这正是 <span class="arithmatex">\(u\,\mathrm dx+v\,\mathrm dy\)</span> 为某个函数全微分的充要条件。这个函数就是速度势：</p>
@@ -5414,6 +5432,12 @@ p=p_\infty-\frac{\rho\Gamma^2}{8\pi^2r^2}
 <p>越靠近中心压强越低，这就是龙卷风能把东西吸起来的原因。<span class="arithmatex">\(r\to0\)</span> 时速度无穷大，中心是<strong>奇点</strong>，实际流体有黏性，中心是一个有旋的涡核。</p>
 <h4 id="doublet">偶极流：源和汇无限靠近<a class="headerlink" href="#doublet" title="Permanent link">¶</a></h4>
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导</span></div>
+
+<p>动画从一脚香蕉球讲起：源和汇怎样靠拢成<strong>偶极流</strong>，偶极流加均匀流为什么正好是<strong>绕圆柱</strong>，再加一个环量，升力 <span class="arithmatex">\(\rho V_\infty\Gamma\)</span> 就出来了。后面的绕圆柱、有环量绕流两节也用得上。英文配音，配中英字幕，约 5 分 50 秒。配音由开源模型 Fish Audio S2 Pro 生成。</p>
+<video controls="" preload="metadata" playsinline="" poster="imgs/doublet-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/doublet.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/doublet.mp4">下载后观看</a>。
+</video>
 
 <p><strong>问题</strong>：强度相等的一个源和一个汇，靠到一起会不会正好抵消、什么都不剩？如果强度不变，确实抵消。但如果<strong>一边靠近、一边增大强度</strong>，就会留下一种新的流动。</p>
 <p><strong>推导</strong>：</p>
@@ -5720,6 +5744,12 @@ b=-p-\frac23\mu\,\nabla\cdot\boldsymbol V
 <h3 id="ns">9.3 N-S 方程与定解条件<a class="headerlink" href="#ns" title="Permanent link">¶</a></h3>
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟每一项</span></div>
 
+<p>这一个不为考试，是想<strong>谢谢写出这行方程的人</strong>：从欧拉、纳维、圣维南、斯托克斯，讲到勒雷和拉德任斯卡娅，再到 2026 年 OpenAI 公布的解。最后一部分的进展截至 2026 年 12 月，还在核验中；制作时用到了 Anthropic 的 Claude，而片中提到的 Levent Alpöge 就在 Anthropic 工作。英文配音，配中英字幕，约 6 分 10 秒。配音由开源模型 Fish Audio S2 Pro 生成。</p>
+<video controls="" preload="metadata" playsinline="" poster="imgs/navier-stokes-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/navier-stokes.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/navier-stokes.mp4">下载后观看</a>。
+</video>
+
 <div class="arithmatex">\[
 \boxed{\underbrace{\frac{\partial\boldsymbol V}{\partial t}}_{\text{当地惯性力}}+\underbrace{(\boldsymbol V\cdot\nabla)\boldsymbol V}_{\text{对流惯性力}}=\underbrace{\boldsymbol f}_{\text{质量力}}-\underbrace{\frac1\rho\nabla p}_{\text{压强梯度力}}+\underbrace{\nu\nabla^2\boldsymbol V}_{\text{黏性力}}}
 \]</div>
@@ -5906,6 +5936,12 @@ Q=\frac{h^3}{12\mu}\times3000=2\times10^{-5}\ \mathrm{m^2/s},\qquad \text{平均
 <li>边界层的外边界是人为定的，<strong>不是流线</strong>，有流体不断穿过它进入边界层。</li>
 </ul>
 <h4 id="thickness">位移厚度与动量损失厚度<a class="headerlink" href="#thickness" title="Permanent link">¶</a></h4>
+<p>动画把三种厚度画成看得见的面积：<span class="arithmatex">\(\delta\)</span> 是人为划的边，<span class="arithmatex">\(\delta^*\)</span> 数<strong>少掉的流量</strong>，<span class="arithmatex">\(\delta^{**}\)</span> 数<strong>少掉的动量</strong>。再用一个控制体推出动量积分方程，并完整算一遍二次速度分布。英文配音，配中英字幕，约 4 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。</p>
+<video controls="" preload="metadata" playsinline="" poster="imgs/thickness-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
+  <source src="videos/thickness.mp4?v=20261223a" type="video/mp4">
+  你的浏览器不支持视频播放，可以<a href="videos/thickness.mp4">下载后观看</a>。
+</video>
+
 <p>99% 是人为规定的，很难量准，于是用两个有明确物理意义的积分量代替。</p>
 <div class="admonition key-point">
 <p class="admonition-title">位移厚度 δ*：流量少了多少</p>
