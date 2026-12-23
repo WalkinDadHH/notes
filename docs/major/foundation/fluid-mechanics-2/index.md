@@ -1580,7 +1580,7 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟每一项</span></div>
 
-这一个不为考试，是想**谢谢写出这行方程的人**：从欧拉、纳维、圣维南、斯托克斯，讲到勒雷和拉德任斯卡娅，再到 2026 年 OpenAI 公布的解。最后一部分的进展截至 2026 年 12 月，还在核验中；制作时用到了 Anthropic 的 Claude，而片中提到的 Levent Alpöge 就在 Anthropic 工作。英文配音，配中英字幕，约 6 分 10 秒。配音由开源模型 Fish Audio S2 Pro 生成。
+这一个不为考试，是想**谢谢写出这行方程的人**：从欧拉、纳维、圣维南、斯托克斯，讲到勒雷和拉德任斯卡娅，再到 2026 年 OpenAI 公布的解。最后一部分的进展截至 2026 年 12 月，还在核验中。英文配音，配中英字幕，约 6 分 10 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
 <video controls preload="metadata" playsinline poster="imgs/navier-stokes-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
   <source src="videos/navier-stokes.mp4?v=20261223a" type="video/mp4">
