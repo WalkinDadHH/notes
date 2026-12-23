@@ -1,5 +1,18 @@
-// 标记放不下、需要横滑的公式，样式见 extra.css
+// 放不下的块级公式先缩小，最多缩到正文的 72%，再小就看不清了
+const MIN_FORMULA_SCALE = 0.72;
+function fitDisplayFormulas() {
+  const formulas = [...document.querySelectorAll("div.arithmatex")];
+  formulas.forEach((el) => { el.style.fontSize = ""; });
+  const scales = formulas.map((el) =>
+    el.scrollWidth - el.clientWidth > 1 ? (el.clientWidth / el.scrollWidth) * 0.99 : 1);
+  formulas.forEach((el, i) => {
+    if (scales[i] < 1) el.style.fontSize = `${Math.max(MIN_FORMULA_SCALE, scales[i]) * 100}%`;
+  });
+}
+
+// 缩小后仍放不下、需要横滑的公式加上标记，样式见 extra.css
 function markScrollableFormulas() {
+  fitDisplayFormulas();
   document.querySelectorAll(".arithmatex").forEach((el) => {
     el.classList.toggle("arithmatex--scrolls", el.scrollWidth - el.clientWidth > 6);
   });
@@ -20,6 +33,8 @@ window.MathJax = {
     packages: { "[+]": ["boldsymbol"] },
   },
   loader: { load: ["[tex]/boldsymbol"] },
+  // 霞鹜文楷报出的 x 高度偏小，自动匹配会把公式缩到一半
+  chtml: { matchFontHeight: false },
   options: {
     ignoreHtmlClass: ".*|",
     processHtmlClass: "arithmatex",

@@ -25,6 +25,8 @@ comments: true
 | [第九章](#ch9) | 把黏性加回来 | 为什么第八章算出的阻力是零，真实阻力从哪来？ | 会算平板摩擦阻力 |
 | [第十章](#ch10) | 流动可以突然跳变 | 超声速气流撞上高背压会怎样？ | 会算正激波前后参数 |
 
+公式看着多，底层只有五条规则：质量守恒、牛顿第二定律、能量守恒、热力学第二定律，再加流体自己的性质。每个公式都是**从其中几条出发，加上几个简化假设**推出来的，清单在[0.8](#first-principles)。第一次学，建议一直带着这个问题往下看：这一步用的是哪条规则，又假设了什么？
+
 ### 四章是怎么连起来的
 
 四章其实是**两条线**：
@@ -52,7 +54,7 @@ comments: true
 
     | 步骤 | 读什么 | 做到什么程度 |
     |---|---|---|
-    | 1 | [这门课到底要学什么](#big-picture)、[第零章](#ch0) | 自测 6 题全对 |
+    | 1 | [这门课到底要学什么](#big-picture)、[第零章](#ch0) | [0.8](#first-principles) 的五条规则能用自己的话说出来，自测全对 |
     | 2 | 第八章 [8.1](#motion)、[8.2](#rotational)、[8.6](#phi-psi) | 给一个速度场，能判断有没有 $\varphi$ 和 $\psi$，并求出来 |
     | 3 | [8.7](#basic-flows)、[8.8](#cylinder)、[8.9](#cylinder-gamma) | 白纸推出偶极流和绕圆柱 |
     | 4 | [8.3](#circulation)、[8.4](#vortex-tube)、[8.5](#kelvin) | 会算环量，默写两个定理的条件 |
@@ -79,7 +81,7 @@ comments: true
 
 | 章节 | 标题 | 一句话 | 考试可能性 | 重要程度 | 状态 |
 |------|------|--------|------|------|------|
-| [第零章](#ch0) | 零基础预备 | 偏导数、散度旋度、极坐标、热力学量 | 基础 | ★★☆ | ✅ |
+| [第零章](#ch0) | 零基础预备 | 数学工具、五条底层规则、控制体、热力学量 | 基础 | ★★☆ | ✅ |
 | [第七章](#ch7) | 可压缩流体一维定常流动 | 声速、等熵关系、喷管计算 | 高 | ★★★ | ✅ |
 | [第八章](#ch8) | 理想不可压缩流体势流和旋涡运动 | 有旋无旋、流函数、绕圆柱 | 必考 | ★★★ | ✅ |
 | [第九章](#ch9) | 黏性不可压缩流体的运动 | N-S 方程、边界层、平板阻力 | 必考 | ★★★ | ✅ |
@@ -296,6 +298,14 @@ $\dfrac{\partial u}{\partial y}$ 的意思是：$x$ 不动，$y$ 增加一点点
 
 前两个管“体积变不变”，后两个管“转不转”。第八章几乎全部建立在这句话上。
 
+**隔一小步的值**。知道了变化率，就能算出旁边一点的值：
+
+$$
+u(x+\mathrm dx)=u(x)+\frac{\partial u}{\partial x}\,\mathrm dx
+$$
+
+就是“原来的值 + 变化率 × 走了多远”。好比车速每秒增加 2 m/s，现在 10 m/s，0.1 秒后就是 $10+2\times0.1=10.2$ m/s。后面几乎所有推导的第一步，都是用它写出小方块**对面那一侧**的速度、压强或应力。
+
 ### 0.3 散度、旋度、梯度 { #ch0-nabla }
 
 $\nabla$ 只是一个记号，三种用法对应三件事：
@@ -307,6 +317,20 @@ $\nabla$ 只是一个记号，三种用法对应三件事：
 | 梯度 $\nabla\varphi$ | $\left(\dfrac{\partial\varphi}{\partial x},\dfrac{\partial\varphi}{\partial y}\right)$ | $\varphi$ 往哪个方向涨得最快？ |
 
 例如 $u=2x,\ v=-2y$：散度 $2-2=0$，旋度 $0-0=0$，既不可压又无旋。
+
+??? note "散度为什么是“净流出”：数一个小方格"
+    取宽 $\mathrm dx$、高 $\mathrm dy$ 的小方格（垂直纸面厚度取 1），数每秒进出的体积。
+
+    - 左边流进 $u\,\mathrm dy$，右边流出 $\left(u+\dfrac{\partial u}{\partial x}\mathrm dx\right)\mathrm dy$，左右合计净流出 $\dfrac{\partial u}{\partial x}\mathrm dx\,\mathrm dy$。
+    - 上下同理，净流出 $\dfrac{\partial v}{\partial y}\mathrm dx\,\mathrm dy$。
+
+    相加再除以面积 $\mathrm dx\,\mathrm dy$，就是散度。密度不变时，方格里装不下更多流体，净流出只能是零：
+
+    $$
+    \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0
+    $$
+
+    所以这个式子就是**质量守恒**，只是写在了一个点上。旋度也能用小方格数出来，见[斯托克斯定理](#circulation)。
 
 ### 0.4 全微分：由两个偏导数找回原函数 { #ch0-total }
 
@@ -343,9 +367,85 @@ $$
 - **微分两边取对数**：$\rho uA=C$ 取对数再微分，立刻得到 $\dfrac{\mathrm d\rho}\rho+\dfrac{\mathrm du}u+\dfrac{\mathrm dA}A=0$。意思是三个量的**百分比变化加起来为零**。
 - **量级**：只估大概多大，写作 $\sim$。$u$ 在厚度 $\delta$ 内从 0 变到 $U$，就说 $\dfrac{\partial u}{\partial y}\sim\dfrac U\delta$，再求一次导 $\dfrac{\partial^2u}{\partial y^2}\sim\dfrac U{\delta^2}$。边界层方程就是这样估出来的。
 
-### 0.7 甲Ⅰ里要带过来的三样东西 { #ch0-recall }
+### 0.7 跟着一小团流体走：加速度怎么写 { #ch0-material }
 
-**① 连续性方程**　流进多少质量就流出多少，$\rho uA=$ 常数。不可压时 $uA=$ 常数，管子越细流得越快。
+牛顿第二定律管的是**一团确定的流体**，可我们记录的是**空间每个点**的速度。要用 $F=ma$，先得从速度场算出流体团的加速度。
+
+一团流体在 $\mathrm dt$ 时间里，自己向右挪了 $u\,\mathrm dt$，向上挪了 $v\,\mathrm dt$。它的速度变了，原因有两个：这个地方的速度本来就在随时间变；它**搬到了速度不同的新地方**。加起来除以 $\mathrm dt$：
+
+$$
+a_x=\frac{\mathrm du}{\mathrm dt}=\underbrace{\frac{\partial u}{\partial t}}_{\text{当地加速度}}+\underbrace{u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}}_{\text{搬家带来的加速度}}
+$$
+
+后一部分常简写成 $(\boldsymbol V\cdot\nabla)u$，叫**对流加速度**。
+
+例如 $u=2x,\ v=-2y$，不随时间变，是定常流动。可是 $a_x=u\cdot2+v\cdot0=4x$，在 $(1,1)$ 点流体正以 4 的加速度向右加速。**定常不等于没有加速度**，水流进细管会变快就是这样。
+
+### 0.8 全课的五条底层规则 { #first-principles }
+
+这门课没有别的秘密。下面五条是出发点，其余公式都能从它们推回来。
+
+| 底层规则 | 大白话 | 在流体里写成什么 |
+|---|---|---|
+| ① 质量守恒 | 流进多少，就流出多少或存下多少 | 连续性方程 |
+| ② 牛顿第二定律 | 受了力，动量才会变 | 欧拉方程、N-S 方程、动量方程；沿流线积分是伯努利方程 |
+| ③ 能量守恒 | 能量只会换个样子 | $h+\dfrac{u^2}{2}=$ 常数（绝热、无轴功） |
+| ④ 热力学第二定律 | 有损失的过程回不去 | 绝热过程熵不减，有摩擦或激波时熵增加 |
+| ⑤ 流体自己的性质 | 不是推出来的，是实验量出来的 | $p=\rho RT$；$\tau=\mu\,\dfrac{\mathrm du}{\mathrm dy}$ |
+
+还有一类是**纯数学**，和流体受什么力无关：散度、旋度、斯托克斯定理、涡管强度守恒。所以它们对有黏性的流体也成立。
+
+**考场上忘了公式，从哪里推回来**
+
+| 要的公式 | 用哪几条 | 加了什么假设 |
+|---|---|---|
+| [等熵关系](#isentropic-law) $p/\rho^\gamma=C$ | ③⑤ | 绝热、无摩擦 |
+| [声速](#sound) $c=\sqrt{\gamma RT}$ | ①②⑤ | 扰动微弱、等熵 |
+| [总温](#isentropic) $T_0/T$ | ③⑤ | 绝热 |
+| [截面积与速度](#area) | ①② | 等熵 |
+| [拉普拉斯方程](#phi-psi) $\nabla^2\varphi=0$ | ① | 不可压、无旋 |
+| [圆柱表面压强和升力](#cylinder-gamma) | ①② | 无黏、不可压、无旋 |
+| [N-S 方程](#ns) | ①②⑤ | 不可压、牛顿流体 |
+| [动量积分方程](#karman) | ①② | 边界层很薄 |
+| [正激波关系](#shock-relations) | ①②③⑤，④定方向 | 绝热、激波极薄 |
+
+**假设就是公式的使用范围。** 判断题最爱把假设悄悄换掉，比如把“绝热”换成“等熵”。背公式时连同最后一列一起背。
+
+### 0.9 画一个框来算账：控制体 { #ch0-cv }
+
+用上面几条规则，最省事的办法是在流场里画一个**固定的框**，只管进出，不管框里的细节。这个框叫**控制体**。下面只看定常流动，框里的东西不随时间变。
+
+**① 质量账**　速度 $u$ 的流体，1 秒钟走 $u$ 米，穿过面积 $A$ 的那一段体积是 $uA$，质量是
+
+$$
+Q_m=\rho uA
+$$
+
+进出相等：$\rho_1u_1A_1=\rho_2u_2A_2$。例如水以 2 m/s 流过 $0.01\ \mathrm{m^2}$ 的管子，每秒通过 $1000\times2\times0.01=20\ \mathrm{kg}$。
+
+**② 动量账**　每秒有 $Q_m$ 千克流体带着速度 $u_1$ 进来，又带着速度 $u_2$ 离开，每秒动量的变化就是 $Q_m(u_2-u_1)$。牛顿第二定律说，这必须由外力提供：
+
+$$
+\boxed{\sum F=Q_m(u_2-u_1)}
+$$
+
+即**合外力 = 每秒流出的动量 − 每秒流入的动量**。外力里别漏了压强：四周的流体总是**往框里推**，左端面推力向右，是 $+p_1A_1$；右端面推力向左，是 $-p_2A_2$。
+
+例如上面那股水（20 kg/s，2 m/s）垂直冲到墙上，向四周摊开，$x$ 方向的速度从 2 变成 0。水受的力是 $20\times(0-2)=-40\ \mathrm N$，负号表示向左；反过来墙受到 40 N 向右的力。
+
+声速、动量积分方程、激波，用的都是这一条。
+
+**③ 能量账**　1 千克流体进来，带着内能 $e_1$ 和动能 $\dfrac{u_1^2}{2}$。另外，后面的流体要把它**推进**框里，推力 $p_1A_1$ 每秒走 $u_1$，每秒做功 $p_1A_1u_1$，摊到每千克是 $\dfrac{p_1}{\rho_1}$。出口同理。不加热、不装叶轮时，进出相等：
+
+$$
+e_1+\frac{p_1}{\rho_1}+\frac{u_1^2}{2}=e_2+\frac{p_2}{\rho_2}+\frac{u_2^2}{2}
+$$
+
+$e+p/\rho$ 总是一起出现，于是给它起个名字叫**焓** $h$，式子就成了 $h+\dfrac{u^2}{2}=$ 常数。
+
+### 0.10 甲Ⅰ里要带过来的三样东西 { #ch0-recall }
+
+**① 连续性方程**　就是上一节的质量账，$\rho uA=$ 常数。不可压时 $uA=$ 常数，管子越细流得越快。
 
 **② 伯努利方程**　理想、不可压、定常，沿流线（忽略高度变化）
 
@@ -353,9 +453,22 @@ $$
 p+\frac12\rho V^2=\text{常数}
 $$
 
-**速度大的地方压强小**。第八章的压强全靠它算。例如水以 2 m/s 流动，加速到 4 m/s，压强降低 $\frac12\times1000\times(16-4)=6000\ \mathrm{Pa}$。流动**处处无旋**时，这个常数在整个流场都一样，不只限于同一条流线。
+它就是 $F=ma$。沿流线取一小段流体，长 $\mathrm ds$，截面积 $\mathrm dA$：
 
-**③ 黏性和雷诺数**　相邻两层流体速度不同，就互相拖拽，单位面积的拖力 $\tau=\mu\dfrac{\mathrm du}{\mathrm dy}$。$\mu$ 是动力黏度，$\nu=\mu/\rho$ 是运动黏度。雷诺数
+- 后面推它的力 $p\,\mathrm dA$，前面顶它的力 $(p+\mathrm dp)\,\mathrm dA$，合力是 $-\mathrm dp\,\mathrm dA$。
+- 质量 $\rho\,\mathrm ds\,\mathrm dA$，加速度按 [0.7](#ch0-material) 是 $V\dfrac{\mathrm dV}{\mathrm ds}$。
+
+令两边相等，约去 $\mathrm dA$：
+
+$$
+-\mathrm dp=\rho V\,\mathrm dV
+$$
+
+$\rho$ 是常数时，积分就得到伯努利方程。所以**速度大的地方压强小**，因果是这样的：流体要加速，后面的压强必须比前面大；它跑到前面时速度变大了，那里的压强自然低。
+
+第八章的压强全靠它算。例如水以 2 m/s 流动，加速到 4 m/s，压强降低 $\frac12\times1000\times(16-4)=6000\ \mathrm{Pa}$。流动**处处无旋**时，这个常数在整个流场都一样，不只限于同一条流线。
+
+**③ 黏性和雷诺数**　相邻两层流体速度不同，就互相拖拽，单位面积的拖力 $\tau=\mu\dfrac{\mathrm du}{\mathrm dy}$。快的一层被拖慢，慢的一层被带快。$\mu$ 是动力黏度，$\nu=\mu/\rho$ 是运动黏度。雷诺数
 
 $$
 \mathrm{Re}=\frac{UL}{\nu}\sim\frac{\text{惯性力}}{\text{黏性力}}
@@ -363,9 +476,41 @@ $$
 
 很大时黏性力看起来可以忽略。第九章讲为什么在壁面附近不能忽略。
 
+??? note "雷诺数为什么是这个样子"
+    比较 1 千克流体的两种量，只看数量级。速度变化约 $U$，发生在距离 $L$ 上：
+
+    - 惯性（加速度）$u\dfrac{\partial u}{\partial x}\sim\dfrac{U^2}{L}$
+    - 黏性力 $\nu\dfrac{\partial^2u}{\partial y^2}\sim\dfrac{\nu U}{L^2}$
+
+    相除得 $\dfrac{UL}{\nu}$。它没有单位，因为是两个同类的量在比。
+
 忘了的话回看甲Ⅰ的[连续性方程](../fluid-mechanics/index.md#proof-continuity)、[伯努利方程](../fluid-mechanics/index.md#bernoulli)和[雷诺数](../fluid-mechanics/index.md#reynolds-number)。
 
-### 0.8 气体的几个热力学量 { #ch0-thermo }
+### 0.11 沿一条线、一个面累加 { #ch0-integral }
+
+积分号上带个圈，看着吓人，意思只是“切成小段，算完加起来”。
+
+**沿线累加** $\displaystyle\int\boldsymbol V\cdot\mathrm d\boldsymbol s$：每走一小步，取速度**顺着脚步方向的分量**，乘以步长，再相加。风速处处是 3 m/s，顺风走 2 m 得 6，逆风走 2 m 得 $-6$，横着走得 0。圈 $\oint$ 表示最后回到起点。
+
+**沿面累加** $\displaystyle\iint\boldsymbol V\cdot\boldsymbol n\,\mathrm dA$：每一小块面积，取速度**垂直穿过它的分量**，乘以面积，再相加，得到每秒穿过的流量。$\boldsymbol n$ 是这块面的法线方向，和面相切的速度不算数。
+
+**一个马上会用到的例子**：流体像光盘一样整体旋转，角速度 $\omega$，半径 $r$ 处速度 $\omega r$，处处顺着圆周。沿圆周走一圈，累加得
+
+$$
+2\pi r\cdot\omega r=2\omega\cdot\pi r^2
+$$
+
+正好是**两倍角速度乘以圆的面积**。第八章的环量、涡量和斯托克斯定理，说的就是这件事。
+
+**高斯定理**：把一块体积切成许多小方块，每块都数一数净流出多少（散度）。相邻两块的公共面，从这块流出就是流进那块，全部抵消，只剩最外层表面。所以
+
+$$
+\iiint_\tau\nabla\cdot\boldsymbol V\,\mathrm d\tau=\oint_A\boldsymbol V\cdot\boldsymbol n\,\mathrm dA
+$$
+
+即**里面净流出的总和 = 穿出外表面的总量**。它对任何矢量都成立，[涡管强度守恒](#vortex-tube)就是把速度换成了涡量。
+
+### 0.12 气体的几个热力学量 { #ch0-thermo }
 
 第七、十章要用，每个量一句话：
 
@@ -375,20 +520,20 @@ $$
 | 绝对压强 $p$ | 从真空量起 | 表压加大气压 |
 | 状态方程 | 三个量知道两个就能求第三个 | $p=\rho RT$，空气 $R=287$ |
 | 内能 $e$ | 分子热运动的能量 | $c_vT$ |
-| 焓 $h$ | 流动的气体带着的能量，内能再加上推动它流动的那份 $p/\rho$ | $c_pT$，空气 $c_p=1004.5$ |
+| 焓 $h$ | 流动的气体带着的能量，内能再加上推动它流动的那份 $p/\rho$，来历见 [0.9](#ch0-cv) | $c_pT$，空气 $c_p=1004.5$ |
 | 熵 $s$ | 衡量过程有没有损失。绝热过程中，无损失则不变，有损失则增大 | 见 [7.2](#isentropic-law) |
 
 $R,c_p,c_v$ 的单位都是 $\mathrm{J/(kg\cdot K)}$。
 
 算一个：空气 27 ℃、100 kPa，$T=300\ \mathrm K$，$\rho=\dfrac{100\,000}{287\times300}=1.16\ \mathrm{kg/m^3}$。**压强要换成 Pa，温度要换成 K**，这两步错了，后面全错。
 
-### 0.9 换个坐标系看流动 { #ch0-frame }
+### 0.13 换个坐标系看流动 { #ch0-frame }
 
 无风时开车，车外的空气是静止的；坐在车里伸出手，却感到风迎面吹来。两种看法都对，只差一个车速。
 
 流体力学里专挑**看起来定常**的那个坐标系。声波、激波、飞机、香蕉球都在动，跟着它们一起走，就变成“东西不动，流体以同样的速度迎面流来”。换坐标系时，**速度要加减，压强、密度、温度不变**。
 
-### 0.10 本章自测 { #ch0-test }
+### 0.14 本章自测 { #ch0-test }
 
 1. $u=x^2y$，求 $\dfrac{\partial u}{\partial x}$ 和 $\dfrac{\partial u}{\partial y}$。
 2. $u=3x,\ v=-3y$，散度和旋度各是多少？
@@ -396,6 +541,8 @@ $R,c_p,c_v$ 的单位都是 $\mathrm{J/(kg\cdot K)}$。
 4. 空气 $p=200\ \mathrm{kPa}$，$t=47\,^\circ\mathrm C$，密度是多少？
 5. 气体密度增加 2%，管道截面不变，流速怎么变？
 6. 飞机以 200 m/s 在静止空气中飞行，站在飞机上看，机翼上方某处气流速度是 250 m/s。地面上的人看，这处空气的速度是多少？
+7. $u=3x,\ v=-3y$，定常。$(2,1)$ 点流体的加速度 $a_x$ 是多少？
+8. 水平管里水的流量是 $10\ \mathrm{kg/s}$，进口速度 5 m/s，出口速度 8 m/s，方向不变。水受到的水平合力是多少？
 
 ??? question "答案"
     1. $2xy$；$x^2$。
@@ -404,11 +551,15 @@ $R,c_p,c_v$ 的单位都是 $\mathrm{J/(kg\cdot K)}$。
     4. $T=320\ \mathrm K$，$\rho=\dfrac{200\,000}{287\times320}=2.18\ \mathrm{kg/m^3}$。
     5. 三个百分比之和为零，流速减小约 2%。
     6. $250-200=50\ \mathrm{m/s}$，方向和飞机飞行方向相反。
+    7. $a_x=u\dfrac{\partial u}{\partial x}+v\dfrac{\partial u}{\partial y}$，代入得 $3x\cdot3+0=9x=18$。
+    8. $10\times(8-5)=30\ \mathrm N$，顺着流动方向。
 
-### 0.11 名词小词典 { #glossary }
+### 0.15 名词小词典 { #glossary }
 
 | 词 | 一句话解释 | 详见 |
 |---|---|---|
+| 控制体 | 在流场里画的一个固定的框，只算进出的账 | [0.9](#ch0-cv) |
+| 对流加速度 | 流体搬到速度不同的地方而产生的加速度 | [0.7](#ch0-material) |
 | 理想流体 | 没有黏性的流体，和“理想气体”是两回事 | [第八章](#ch8) |
 | 理想气体 | 满足 $p=\rho RT$ 的气体，可以有黏性 | [7.1](#basic-eq) |
 | 滞止 | 流体减速到停住 | [7.4](#isentropic) |
@@ -434,6 +585,8 @@ $R,c_p,c_v$ 的单位都是 $\mathrm{J/(kg\cdot K)}$。
 !!! info "章节概览"
     气体高速流动时密度会明显变化。本章只看最简单的情形：**一维、定常、绝热、无摩擦**。先把声速算出来，再用马赫数把所有参数串起来，最后算喷管。
 
+    **从哪出发**：质量守恒、牛顿第二定律、能量守恒，加上 $p=\rho RT$，四条正好解四个未知量。
+
     **学完要会**：推声速公式；从能量方程推出 $T_0/T$；说清为什么超声速加速反而要扩张；给定背压，判断喷管工况并算出流量。
 
 ### 7.1 四个未知量，四个方程 { #basic-eq }
@@ -449,11 +602,19 @@ $R,c_p,c_v$ 的单位都是 $\mathrm{J/(kg\cdot K)}$。
 | 能量（绝热，无轴功） | $h+\dfrac{u^2}{2}=C$ | $\mathrm dh+u\,\mathrm du=0$ |
 | 状态 | $p=\rho RT$ | $\dfrac{\mathrm dp}{p}=\dfrac{\mathrm d\rho}{\rho}+\dfrac{\mathrm dT}{T}$ |
 
+??? note "这四个方程从哪来"
+    - **连续**：[质量账](#ch0-cv)，$\rho uA=C$。两边取对数再微分，就是右边那一列。
+    - **运动**：取管中一小段流体，和推[伯努利方程](#ch0-recall)时一样，压差推着它加速，得 $-\mathrm dp=\rho u\,\mathrm du$。区别只在下一步：现在 $\rho$ 会变，不能提到积分号外面，所以积分写成 $\displaystyle\int\frac{\mathrm dp}{\rho}$。
+    - **能量**：[能量账](#ch0-cv)，不加热、不做轴功，$h+\dfrac{u^2}{2}$ 进出相等。
+    - **状态**：实验总结出来的气体性质，不是推出来的。
+
 **比热关系**（迈耶公式，老师要求一定记下来）：
 
 $$
 c_p-c_v=R,\qquad \gamma=\frac{c_p}{c_v}\quad\Rightarrow\quad c_v=\frac{R}{\gamma-1},\quad c_p=\frac{\gamma R}{\gamma-1}
 $$
+
+$c_p$ 为什么比 $c_v$ 大：把 1 kg 气体加热 1 K，体积锁死时，热量全部变成内能，要 $c_v$；压强不变时，气体会膨胀，还得额外出力推开外界，这份功是 $p\,\Delta(1/\rho)=R\,\Delta T=R$。所以多花的正好是 $R$。
 
 能量方程用不同的量写出来，是同一件事：
 
@@ -470,7 +631,23 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟</span></div>
 
-**等熵 = 绝热 + 可逆（无摩擦、无激波）**。由热力学第一、第二定律可得
+**等熵 = 绝热 + 可逆（无摩擦、无激波）**。可逆的意思是没有损失：把气体压紧再放开，能原样弹回去。
+
+**从能量守恒直接推**。1 kg 气体不和外界换热，又没有摩擦，它的内能只有一个来源：外界压缩它做的功。体积是 $1/\rho$，所以
+
+$$
+c_v\,\mathrm dT=-p\,\mathrm d\!\left(\frac1\rho\right)=\frac{p}{\rho^2}\,\mathrm d\rho=RT\,\frac{\mathrm d\rho}{\rho}
+$$
+
+两边除以 $c_vT$，用 $R/c_v=\gamma-1$：
+
+$$
+\frac{\mathrm dT}{T}=(\gamma-1)\frac{\mathrm d\rho}{\rho}\quad\Rightarrow\quad \frac{T}{\rho^{\gamma-1}}=C
+$$
+
+再由 $T=\dfrac{p}{\rho R}$ 换掉 $T$，就得到 **$p/\rho^\gamma=C$**。
+
+用熵来说是同一件事。热力学第一、第二定律给出
 
 $$
 s=c_v\ln\frac{p}{\rho^\gamma}+C
@@ -550,6 +727,8 @@ $$
 \sin\theta=\frac{1}{\mathrm{Ma}}
 $$
 
+**为什么是 $\sin\theta=1/\mathrm{Ma}$**：飞机在 $t$ 秒前发出的声音，已经扩成半径 $ct$ 的球；飞机自己往前飞了 $ut$，跑到了球外面。从飞机向这个球作切线，切线就是马赫锥的边。直角三角形的斜边是 $ut$，对边是 $ct$，所以 $\sin\theta=\dfrac{ct}{ut}=\dfrac{1}{\mathrm{Ma}}$。
+
 ??? question "小例子：头顶飞过的超声速飞机"
     飞机在 3000 m 高空以 $\mathrm{Ma}=2$ 水平飞行。它飞过头顶后，再飞多远地面才听到声音？（声速按常数算）
 
@@ -600,9 +779,11 @@ $$
 **② 临界状态**（下标 $*$）：气流速度恰好等于当地声速。令 $\mathrm{Ma}=1$ 代入上面三式：
 
 $$
-\frac{T_*}{T_0}=\frac{2}{\gamma+1},\qquad
-\frac{p_*}{p_0}=\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma}{\gamma-1}},\qquad
+\begin{gathered}
+\frac{T_*}{T_0}=\frac{2}{\gamma+1}, \\[8pt]
+\frac{p_*}{p_0}=\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma}{\gamma-1}}, \\[8pt]
 \frac{\rho_*}{\rho_0}=\left(\frac{2}{\gamma+1}\right)^{\frac{1}{\gamma-1}}
+\end{gathered}
 $$
 
 空气（$\gamma=1.4$）依次是 **0.833、0.528、0.634**。
@@ -615,6 +796,14 @@ $$
     $$
     \lambda^2=\frac{(\gamma+1)\mathrm{Ma}^2}{2+(\gamma-1)\mathrm{Ma}^2}
     $$
+
+    **推导**：能量方程在当地截面和临界截面各写一次，
+
+    $$
+    \frac{c^2}{\gamma-1}+\frac{u^2}{2}=\frac{c_*^2}{\gamma-1}+\frac{c_*^2}{2}=\frac{\gamma+1}{2(\gamma-1)}c_*^2
+    $$
+
+    两边除以 $u^2$，左边只剩 $\mathrm{Ma}$，右边只剩 $\lambda$，整理即得。
 
     $\mathrm{Ma}<1,=1,>1$ 时，$\lambda$ 也分别 $<1,=1,>1$。但 $\mathrm{Ma}\to\infty$ 时 $\lambda$ 有上限 $\sqrt{(\gamma+1)/(\gamma-1)}$，空气约 2.45。
 
@@ -639,11 +828,17 @@ $$
     **思路**：站在飞机上看，空气以 $\mathrm{Ma}=0.8$ 迎面流来，在机头停住，正是滞止状态。
 
     $$
-    c=\sqrt{1.4\times287\times223}=299.3\ \mathrm{m/s},\qquad u=0.8c=239.5\ \mathrm{m/s}
+    \begin{gathered}
+    c=\sqrt{1.4\times287\times223}=299.3\ \mathrm{m/s}, \\[8pt]
+    u=0.8c=239.5\ \mathrm{m/s}
+    \end{gathered}
     $$
 
     $$
-    T_0=223\,(1+0.2\times0.8^2)=251.5\ \mathrm K,\qquad \frac{p_0}{p}=1.128^{3.5}=1.524
+    \begin{gathered}
+    T_0=223\,(1+0.2\times0.8^2)=251.5\ \mathrm K, \\[8pt]
+    \frac{p_0}{p}=1.128^{3.5}=1.524
+    \end{gathered}
     $$
 
 ### 7.5 截面积怎么影响速度 { #area }
@@ -652,7 +847,7 @@ $$
 
 **推导**：
 
-1. 运动方程 $u\,\mathrm du=-\dfrac{\mathrm dp}{\rho}$。把 $\mathrm dp=c^2\mathrm d\rho$ 代入，得 $\dfrac{\mathrm d\rho}{\rho}=-\mathrm{Ma}^2\dfrac{\mathrm du}{u}$。
+1. 运动方程 $u\,\mathrm du=-\dfrac{\mathrm dp}{\rho}$。等熵时 $\mathrm dp=c^2\mathrm d\rho$（就是[声速](#sound)推导里的 $c^2=\mathrm dp/\mathrm d\rho$），代入得 $\dfrac{\mathrm d\rho}{\rho}=-\mathrm{Ma}^2\dfrac{\mathrm du}{u}$。
 2. 代入连续方程 $\dfrac{\mathrm d\rho}{\rho}+\dfrac{\mathrm du}{u}+\dfrac{\mathrm dA}{A}=0$：
 
 $$
@@ -736,17 +931,27 @@ $$
     $$
 
     $$
-    T_e=\frac{320}{1.1228}=285.0\ \mathrm K,\quad u_e=0.784\sqrt{1.4\times287\times285.0}=265.2\ \mathrm{m/s}
+    \begin{gathered}
+    T_e=\frac{320}{1.1228}=285.0\ \mathrm K, \\[8pt]
+    u_e=0.784\sqrt{1.4\times287\times285.0}=265.2\ \mathrm{m/s}
+    \end{gathered}
     $$
 
     $$
-    \rho_e=\frac{200\times10^3}{287\times285.0}=2.445\ \mathrm{kg/m^3},\quad Q_m=2.445\times265.2\times10^{-3}=0.648\ \mathrm{kg/s}
+    \begin{gathered}
+    \rho_e=\frac{200\times10^3}{287\times285.0}=2.445\ \mathrm{kg/m^3}, \\[8pt]
+    Q_m=2.445\times265.2\times10^{-3}=0.648\ \mathrm{kg/s}
+    \end{gathered}
     $$
 
     **(2)** $100<158.5$，壅塞，$\mathrm{Ma}_e=1$，$p_e=158.5\ \mathrm{kPa}$（不是 100）。
 
     $$
-    T_e=0.8333\times320=266.7\ \mathrm K,\quad u_e=c_e=327.3\ \mathrm{m/s},\quad \rho_e=2.071\ \mathrm{kg/m^3}
+    \begin{gathered}
+    T_e=0.8333\times320=266.7\ \mathrm K, \\[8pt]
+    u_e=c_e=327.3\ \mathrm{m/s}, \\[8pt]
+    \rho_e=2.071\ \mathrm{kg/m^3}
+    \end{gathered}
     $$
 
     $$
@@ -783,6 +988,8 @@ $$
 | ④ 设计工况 | 全程等熵，出口压强正好等于背压 | 超声速，$p_e=p_b$ | 最大 |
 | 背压低于设计值 | 喷管内不变，出口外继续膨胀，产生膨胀波（欠膨胀） | 超声速，$p_e>p_b$ | 最大 |
 
+**激波为什么会自己找位置**：激波后面是亚声速，出口压强必须等于背压。激波越靠下游，波前马赫数越大，激波越强，总压损失越多，出口压强就越低。所以每一个背压，都恰好对应一个激波位置；背压降低，激波就往出口移。
+
 !!! tip "问答写法：背压逐渐降低时，拉瓦尔喷管的流动怎么变化"
     按四句话写：① 起初全程亚声速，流量随背压降低而增大；② 喉部达到声速后流量最大，发生壅塞；③ 背压继续降低，扩张段先超声速，随后出现正激波，激波随背压降低向出口移动；④ 激波移出出口后，喷管内全程等熵超声速，背压只影响出口外的波系。再配一张压强分布图。
 
@@ -794,7 +1001,11 @@ $$
     **最大流量**（喉部声速）：
 
     $$
-    Q_m=0.0404\,\frac{p_0A_*}{\sqrt{T_0}}=0.0404\times\frac{700\times10^3\times5\times10^{-4}}{\sqrt{300}}=0.817\ \mathrm{kg/s}
+    \begin{aligned}
+    Q_m&=0.0404\,\frac{p_0A_*}{\sqrt{T_0}} \\[8pt]
+    &=0.0404\times\frac{700\times10^3\times5\times10^{-4}}{\sqrt{300}} \\[8pt]
+    &=0.817\ \mathrm{kg/s}
+    \end{aligned}
     $$
 
     **两个等熵解**：
@@ -822,7 +1033,11 @@ $$
     **① 波前**：喉部声速，$A_*=A_t=5$，$A/A_*=1.5$，$\mathrm{Ma}_1=1.854$。
 
     $$
-    1+0.2\,\mathrm{Ma}_1^2=1.6875,\qquad p_1=\frac{700}{1.6875^{3.5}}=112.1\ \mathrm{kPa},\qquad T_1=\frac{300}{1.6875}=177.8\ \mathrm K
+    \begin{gathered}
+    1+0.2\,\mathrm{Ma}_1^2=1.6875, \\[8pt]
+    p_1=\frac{700}{1.6875^{3.5}}=112.1\ \mathrm{kPa}, \\[8pt]
+    T_1=\frac{300}{1.6875}=177.8\ \mathrm K
+    \end{gathered}
     $$
 
     **② 过激波**：
@@ -882,6 +1097,8 @@ $$
 !!! info "章节概览"
     本章没有黏性、密度不变，目标是**算出整个平面上每一点的速度和压强**。前半章（8.1–8.5）讲“旋”：什么叫有旋、怎么度量、什么时候不会产生。后半章（8.6–8.9）讲“势”：无旋流动能用一个函数表示，简单流动可以叠加出绕圆柱。
 
+    **从哪出发**：质量守恒给出 $\nabla\cdot\boldsymbol V=0$，无旋给出势函数，两条就能把速度全部定下来；压强最后用伯努利方程（牛顿第二定律）补算。
+
     **学完要会**：由速度场判断有旋无旋；算环量；由 $\varphi$ 求 $\psi$；从源和汇推出偶极流；推出绕圆柱的速度、压强和升力。
 
 ### 8.1 流体微团的四种运动 { #motion }
@@ -900,9 +1117,11 @@ $$
 另外两个方向按 $x\to y\to z\to x$ 轮换：
 
 $$
-\omega_x=\frac12\left(\frac{\partial w}{\partial y}-\frac{\partial v}{\partial z}\right),\quad
-\omega_y=\frac12\left(\frac{\partial u}{\partial z}-\frac{\partial w}{\partial x}\right),\qquad
+\begin{gathered}
+\omega_x=\frac12\left(\frac{\partial w}{\partial y}-\frac{\partial v}{\partial z}\right), \\[8pt]
+\omega_y=\frac12\left(\frac{\partial u}{\partial z}-\frac{\partial w}{\partial x}\right), \\[8pt]
 \boldsymbol\omega=\frac12\nabla\times\boldsymbol V
+\end{gathered}
 $$
 
 $\gamma_x,\gamma_y$ 只要把中间的减号换成加号。
@@ -937,6 +1156,8 @@ $$
     $$
     \varepsilon=\varepsilon_x+\varepsilon_y+\varepsilon_z=\nabla\cdot\boldsymbol V
     $$
+
+    因为经过 $\Delta t$，三条边分别变成原来的 $1+\varepsilon_x\Delta t$、$1+\varepsilon_y\Delta t$、$1+\varepsilon_z\Delta t$ 倍，乘起来扔掉[二阶小量](#ch0-small)，体积变成 $1+(\varepsilon_x+\varepsilon_y+\varepsilon_z)\Delta t$ 倍。
 
     不可压缩流体的体积不会变，**要满足质量守恒，任意微团的体积变形率必须为零**，即 $\nabla\cdot\boldsymbol V=0$。注意单个方向的 $\varepsilon_x$ 可以不为零，一边拉长，另一边就缩短。
 
@@ -989,9 +1210,11 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会计算</span></div>
 
+沿一圈累加、沿一个面累加是什么意思，忘了先看 [0.11](#ch0-integral)。
+
 $\boldsymbol\omega$ 是一个点上的性质。要说清**一片区域**转得多厉害，有两种办法：绕着边界走一圈，或者把里面加起来。
 
-- **速度环量**（走一圈）：$\Gamma=\displaystyle\oint_L\boldsymbol V\cdot\mathrm d\boldsymbol s=\oint_L u\,\mathrm dx+v\,\mathrm dy+w\,\mathrm dz$。规定**逆时针为正**，即前进时区域总在左手边。
+- **速度环量**（走一圈）：$\Gamma=\displaystyle\oint_L\boldsymbol V\cdot\mathrm d\boldsymbol s$，展开是 $\displaystyle\oint_L u\,\mathrm dx+v\,\mathrm dy+w\,\mathrm dz$。规定**逆时针为正**，即前进时区域总在左手边。
 - **涡量** $\boldsymbol\Omega=\nabla\times\boldsymbol V=2\boldsymbol\omega$；**旋涡强度**（加起来）：$I=\displaystyle\iint_A\boldsymbol\Omega\cdot\boldsymbol n\,\mathrm dA$，也叫涡通量。
 
 !!! key-point "斯托克斯定理"
@@ -1053,6 +1276,20 @@ $\boldsymbol\omega$ 是一个点上的性质。要说清**一片区域**转得�
 
     再把一大片区域切成许多小方格。相邻两格的公共边走了两遍、方向相反，全部抵消，只剩最外圈。所以外圈的环量等于里面涡量之和。
 
+??? note "极坐标的涡量公式：换成扇形小格再数一遍"
+    取 $r$ 到 $r+\mathrm dr$、$\theta$ 到 $\theta+\mathrm d\theta$ 的扇形小格，逆时针走一圈。
+
+    - 外弧和内弧的长度不一样，分别是 $(r+\mathrm dr)\,\mathrm d\theta$ 和 $r\,\mathrm d\theta$，两段合计 $\dfrac{\partial(rv_\theta)}{\partial r}\,\mathrm dr\,\mathrm d\theta$。
+    - 两条径向边合计 $-\dfrac{\partial v_r}{\partial\theta}\,\mathrm dr\,\mathrm d\theta$。
+
+    除以面积 $r\,\mathrm dr\,\mathrm d\theta$：
+
+    $$
+    \Omega_z=\frac1r\frac{\partial(rv_\theta)}{\partial r}-\frac1r\frac{\partial v_r}{\partial\theta}
+    $$
+
+    把第一项展开，再除以 2，就是[判据](#rotational)里的 $\omega_z$。点涡 $rv_\theta$ 是常数，第一项为零，所以无旋。
+
 ### 8.4 涡线、涡管与涡管强度守恒 { #vortex-tube }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--must">考试可能性：必考</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导</span></div>
@@ -1073,8 +1310,8 @@ $$
 **证明**：
 
 1. 在涡管上任取两个截面 $A_1,A_2$，和它们之间的侧壁 $A_0$ 围成封闭体积 $\tau$。
-2. 涡量是速度的旋度，旋度的散度恒为零：$\nabla\cdot(\nabla\times\boldsymbol V)=0$。
-3. 由高斯定理，对封闭面（$\boldsymbol n$ 取外法线）
+2. 涡量是速度的旋度，旋度的散度恒为零：$\nabla\cdot(\nabla\times\boldsymbol V)=0$。展开后每个混合偏导数都出现两次，一正一负，比如 $\dfrac{\partial^2w}{\partial x\partial y}$ 和 $-\dfrac{\partial^2w}{\partial y\partial x}$，全部消掉。
+3. 由[高斯定理](#ch0-integral)，对封闭面（$\boldsymbol n$ 取外法线）
 
     $$
     \oint_{A}\boldsymbol\Omega\cdot\boldsymbol n\,\mathrm dA=\iiint_\tau\nabla\cdot\boldsymbol\Omega\,\mathrm d\tau=0
@@ -1105,6 +1342,14 @@ $$
     \frac{\mathrm d\Gamma}{\mathrm dt}=0
     $$
 
+**先想通为什么**：要让一小团流体转起来，得有**力矩**。
+
+- 没有黏性，周围流体只能垂直地压它，没有切向的力去搓它。
+- 密度只随压强变，压强的合力就正好通过这团流体的重心，推得动它，扭不动它。冷热不均时重心偏了，压强就能把它扭转，季风就是这样来的。
+- 重力这类有势的力同样作用在重心上，也没有力矩。
+
+三条路都堵死，本来不转的就一直不转，本来在转的也停不下来。
+
 ??? note "证明"
     曲线随流体质点一起动，求导时速度和线元都在变：
 
@@ -1112,7 +1357,7 @@ $$
     \frac{\mathrm d\Gamma}{\mathrm dt}=\oint\frac{\mathrm d\boldsymbol V}{\mathrm dt}\cdot\mathrm d\boldsymbol s+\oint\boldsymbol V\cdot\mathrm d\boldsymbol V
     $$
 
-    第二项是 $\oint\mathrm d(V^2/2)=0$。第一项代入欧拉方程 $\dfrac{\mathrm d\boldsymbol V}{\mathrm dt}=\boldsymbol f-\dfrac1\rho\nabla p$（用了条件①）。质量力有势，$\boldsymbol f=-\nabla\pi$，重力场中 $\pi=gz$（条件③）；正压，$\dfrac1\rho\nabla p=\nabla P_F$（条件②）。所以
+    第二项的来历：线元两端的流体速度差是 $\mathrm d\boldsymbol V$，线元就以这个速度伸长、转向。而 $\boldsymbol V\cdot\mathrm d\boldsymbol V=\mathrm d(V^2/2)$，绕一圈积分为零。第一项代入欧拉方程 $\dfrac{\mathrm d\boldsymbol V}{\mathrm dt}=\boldsymbol f-\dfrac1\rho\nabla p$（用了条件①）。质量力有势，$\boldsymbol f=-\nabla\pi$，重力场中 $\pi=gz$（条件③）；正压，$\dfrac1\rho\nabla p=\nabla P_F$（条件②）。所以
 
     $$
     \frac{\mathrm d\Gamma}{\mathrm dt}=-\oint\mathrm d(\pi+P_F)=0
@@ -1160,6 +1405,7 @@ $$
 - **有势 ⟺ 无旋**，不管可压不可压、定常非定常。
 - $\varphi$ 沿任意方向的导数，等于速度在该方向的分量。
 - 不可压时代入 $\nabla\cdot\boldsymbol V=0$，得**拉普拉斯方程** $\nabla^2\varphi=0$。它是**线性**的，所以解可以相加。
+- **速度能叠加，压强不能叠加。** 压强里有 $V^2$，$(a+b)^2\ne a^2+b^2$。所以做题顺序固定：先把 $\varphi$ 或 $\psi$ 加起来，求出总速度，最后才用伯努利方程算压强。
 - 极坐标：$v_r=\dfrac{\partial\varphi}{\partial r}$，$v_\theta=\dfrac1r\dfrac{\partial\varphi}{\partial\theta}$。
 
 #### 流函数 ψ：靠“不可压” { #psi }
@@ -1298,7 +1544,11 @@ $$
 1. 点源放在 $(-a,0)$，点汇放在 $(a,0)$，强度都是 $Q$。叠加后
 
     $$
-    \psi=\frac{Q}{2\pi}(\theta_1-\theta_2),\qquad \tan\theta_1=\frac{y}{x+a},\quad \tan\theta_2=\frac{y}{x-a}
+    \begin{gathered}
+    \psi=\frac{Q}{2\pi}(\theta_1-\theta_2), \\[8pt]
+    \tan\theta_1=\frac{y}{x+a}, \\[8pt]
+    \tan\theta_2=\frac{y}{x-a}
+    \end{gathered}
     $$
 
 2. 用正切差角公式：
@@ -1316,9 +1566,30 @@ $$
 4. 令 $a\to0$，$Q\to\infty$，**保持 $M=2aQ$ 为常数**：
 
     $$
-    \boxed{\psi=-\frac{M}{2\pi}\frac{y}{x^2+y^2}=-\frac{M}{2\pi}\frac{\sin\theta}{r}},\qquad
+    \begin{gathered}
+    \boxed{\psi=-\frac{M}{2\pi}\frac{y}{x^2+y^2}=-\frac{M}{2\pi}\frac{\sin\theta}{r}}, \\[8pt]
     \boxed{\varphi=\frac{M}{2\pi}\frac{x}{x^2+y^2}=\frac{M}{2\pi}\frac{\cos\theta}{r}}
+    \end{gathered}
     $$
+
+??? note "φ 是怎么来的"
+    源到点 $P$ 的距离是 $r_1$，汇到 $P$ 的距离是 $r_2$，叠加后
+
+    $$
+    \begin{gathered}
+    \varphi=\frac{Q}{2\pi}(\ln r_1-\ln r_2)=\frac{Q}{4\pi}\ln\frac{r_1^2}{r_2^2}, \\[8pt]
+    r_1^2=(x+a)^2+y^2, \\[8pt]
+    r_2^2=(x-a)^2+y^2
+    \end{gathered}
+    $$
+
+    $a$ 很小时，$r_1^2\approx r^2+2ax$，$r_2^2\approx r^2-2ax$。再用 $\ln(1+\epsilon)\approx\epsilon$：
+
+    $$
+    \ln\frac{r_1^2}{r_2^2}\approx\frac{2ax}{r^2}-\left(-\frac{2ax}{r^2}\right)=\frac{4ax}{r^2}
+    $$
+
+    代回去，$\varphi=\dfrac{Q}{4\pi}\cdot\dfrac{4ax}{r^2}=\dfrac{2aQ}{2\pi}\dfrac{x}{r^2}=\dfrac{M}{2\pi}\dfrac{x}{r^2}$。
 
 **图形**：令 $\psi=C$，整理成 $x^2+\left(y+\dfrac{M}{4\pi C}\right)^2=\left(\dfrac{M}{4\pi C}\right)^2$。流线是圆心在 $y$ 轴上、都和 $x$ 轴相切于原点的圆。等势线是圆心在 $x$ 轴上、都和 $y$ 轴相切的圆。
 
@@ -1411,8 +1682,10 @@ $$
 再叠加一个**顺时针**的点涡。点涡的流线是同心圆，叠上去之后圆柱表面仍是流线。顺时针涡的强度按 $-\Gamma$ 代入，下面的 $\Gamma$ 都是正数：
 
 $$
-\varphi=V_\infty\left(r+\frac{R^2}{r}\right)\cos\theta-\frac{\Gamma}{2\pi}\theta,\qquad
+\begin{gathered}
+\varphi=V_\infty\left(r+\frac{R^2}{r}\right)\cos\theta-\frac{\Gamma}{2\pi}\theta, \\[8pt]
 \psi=V_\infty\left(r-\frac{R^2}{r}\right)\sin\theta+\frac{\Gamma}{2\pi}\ln r
+\end{gathered}
 $$
 
 表面速度
@@ -1445,6 +1718,15 @@ $$
 r_s=\frac{\Gamma}{4\pi V_\infty}+\frac12\sqrt{\left(\frac{\Gamma}{2\pi V_\infty}\right)^2-4R^2}
 $$
 
+??? note "推导：离开圆柱的滞止点"
+    滞止点在圆柱正下方，$\theta=-90^\circ$，$\sin\theta=-1$，径向速度自动为零。令周向速度为零：
+
+    $$
+    V_\infty\left(1+\frac{R^2}{r^2}\right)-\frac{\Gamma}{2\pi r}=0\quad\Rightarrow\quad r^2-\frac{\Gamma}{2\pi V_\infty}r+R^2=0
+    $$
+
+    两个根的乘积是 $R^2$，一个在圆柱里面，一个在外面，取大的那个。
+
 **升力推导**（单位长度圆柱）：
 
 1. 由伯努利方程，表面压强
@@ -1453,11 +1735,19 @@ $$
     p=p_\infty+\frac12\rho V_\infty^2-\frac12\rho\left(2V_\infty\sin\theta+\frac{\Gamma}{2\pi R}\right)^2
     $$
 
-2. 压强垂直指向壁面，$y$ 方向合力 $F_y=-\displaystyle\int_0^{2\pi}p\sin\theta\,R\,\mathrm d\theta$。
+2. 压强垂直**压向**壁面，在 $\theta$ 处指向圆心，向上的分量是 $-p\sin\theta$。每一小段弧长 $R\,\mathrm d\theta$，绕一圈加起来：
+
+    $$
+    F_y=-\int_0^{2\pi}p\sin\theta\,R\,\mathrm d\theta
+    $$
+
 3. 把平方展开。常数项乘 $\sin\theta$ 积分为零，$\sin^3\theta$ 积分也为零，只剩交叉项：
 
     $$
-    F_y=\int_0^{2\pi}\frac12\rho\cdot\frac{2V_\infty\Gamma\sin\theta}{\pi R}\sin\theta\,R\,\mathrm d\theta=\frac{\rho V_\infty\Gamma}{\pi}\int_0^{2\pi}\sin^2\theta\,\mathrm d\theta
+    \begin{aligned}
+    F_y&=\int_0^{2\pi}\frac12\rho\cdot\frac{2V_\infty\Gamma\sin\theta}{\pi R}\sin\theta\,R\,\mathrm d\theta \\[8pt]
+    &=\frac{\rho V_\infty\Gamma}{\pi}\int_0^{2\pi}\sin^2\theta\,\mathrm d\theta
+    \end{aligned}
     $$
 
 4. 积分等于 $\pi$，得
@@ -1482,7 +1772,10 @@ $$
     半径 $R=0.5\ \mathrm m$ 的长圆柱以 $120\ \mathrm{r/min}$ 顺时针旋转，空气来流 $V_\infty=10\ \mathrm{m/s}$，$\rho=1.2\ \mathrm{kg/m^3}$。设环量由表面转速决定，求单位长度升力和滞止点位置。
 
     $$
-    \omega=\frac{2\pi\times120}{60}=12.57\ \mathrm{rad/s},\qquad \Gamma=2\pi R\cdot\omega R=19.74\ \mathrm{m^2/s}
+    \begin{gathered}
+    \omega=\frac{2\pi\times120}{60}=12.57\ \mathrm{rad/s}, \\[8pt]
+    \Gamma=2\pi R\cdot\omega R=19.74\ \mathrm{m^2/s}
+    \end{gathered}
     $$
 
     $$
@@ -1490,7 +1783,10 @@ $$
     $$
 
     $$
-    \sin\theta_s=-\frac{19.74}{4\pi\times0.5\times10}=-0.314\ \Rightarrow\ \theta_s=-18.3^\circ\ \text{和}\ 198.3^\circ
+    \begin{gathered}
+    \sin\theta_s=-\frac{19.74}{4\pi\times0.5\times10}=-0.314 \\[8pt]
+    \Rightarrow\ \theta_s=-18.3^\circ\ \text{和}\ 198.3^\circ
+    \end{gathered}
     $$
 
     两个滞止点都在水平线以下 18.3°。这是理想值，实际流体有黏性和分离，升力会小一些。
@@ -1520,6 +1816,8 @@ $$
 !!! info "章节概览"
     第八章算出的阻力是零，这一章把黏性加回来找原因。先写出含黏性的运动方程（N-S 方程），解几个最简单的例子；然后讲**边界层**：雷诺数很大时，黏性只在壁面附近薄薄一层里重要，方程因此大为简化，平板阻力就能算了。
 
+    **从哪出发**：还是牛顿第二定律，只是力里多了一项黏性力，它的大小由 $\tau=\mu\,\mathrm du/\mathrm dy$ 这条实验规律决定。
+
     **学完要会**：说清 N-S 方程每一项；解两平板和斜面液膜；写出三种厚度的定义；用动量积分方程算平板边界层；算混合边界层的阻力。
 
     老师说这一章“最重要、最难”。
@@ -1540,6 +1838,11 @@ $$
 - 正应力以沿外法线向外（拉）为正，所以静止流体 $\sigma_{xx}=-p$。
 - **切应力互等**：$\tau_{xy}=\tau_{yx}$，$\tau_{yz}=\tau_{zy}$，$\tau_{zx}=\tau_{xz}$。张量对称，**独立的只有 6 个**。
 
+??? note "切应力为什么一定成对相等"
+    取边长为 $a$ 的小方块。右、左两面上的 $\tau_{xy}$ 把它往逆时针扭，力矩是 $\tau_{xy}a^2\cdot a$；上、下两面上的 $\tau_{yx}$ 往顺时针扭，力矩是 $\tau_{yx}a^2\cdot a$。净力矩 $(\tau_{xy}-\tau_{yx})a^3$。
+
+    而小方块的转动惯量正比于 $a^5$（质量 $\rho a^3$ 乘以尺寸 $a^2$）。两者若不相等，角加速度就正比于 $1/a^2$，方块越小转得越疯，趋于无穷大。这不可能，所以必须相等。
+
 ### 9.2 广义牛顿内摩擦定律 { #constitutive }
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：背熟、会推导</span></div>
@@ -1553,7 +1856,7 @@ $$
 
 **推导**：
 
-1. 由条件①②，设 $\sigma_{xx}=a\varepsilon_x+b$（$y,z$ 同理），$\tau_{xy}=a\gamma_z=\dfrac a2\left(\dfrac{\partial v}{\partial x}+\dfrac{\partial u}{\partial y}\right)$。
+1. 由条件①②，设 $\sigma_{xx}=a\varepsilon_x+b$（$y,z$ 同理）。各向同性，换个方向看比例系数不能变，所以切应力用同一个 $a$：$\tau_{xy}=a\gamma_z=\dfrac a2\left(\dfrac{\partial v}{\partial x}+\dfrac{\partial u}{\partial y}\right)$。
 2. 在平行直线流动中 $\partial v/\partial x=0$，应当退回 $\tau_{xy}=\mu\,\partial u/\partial y$，比较得 $a=2\mu$。
 3. 三个正应力相加：$\sigma_{xx}+\sigma_{yy}+\sigma_{zz}=2\mu\,\nabla\cdot\boldsymbol V+3b$。规定三个正应力的平均值等于 $-p$，得
 
@@ -1564,8 +1867,10 @@ $$
 4. 代回去，得到**本构方程**：
 
 $$
-\sigma_{xx}=-p+2\mu\frac{\partial u}{\partial x}-\frac23\mu\,\nabla\cdot\boldsymbol V,\qquad
+\begin{gathered}
+\sigma_{xx}=-p+2\mu\frac{\partial u}{\partial x}-\frac23\mu\,\nabla\cdot\boldsymbol V, \\[8pt]
 \tau_{xy}=\tau_{yx}=\mu\left(\frac{\partial v}{\partial x}+\frac{\partial u}{\partial y}\right)
+\end{gathered}
 $$
 
 其余分量轮换下标。**不可压时 $\nabla\cdot\boldsymbol V=0$，简化成**
@@ -1594,8 +1899,10 @@ $$
 各项都是**单位质量流体**受的力。$x$ 方向展开：
 
 $$
-\frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}+w\frac{\partial u}{\partial z}
-=f_x-\frac1\rho\frac{\partial p}{\partial x}+\nu\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}\right)
+\begin{aligned}
+&\frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}+w\frac{\partial u}{\partial z}  \\[8pt]
+&\quad =f_x-\frac1\rho\frac{\partial p}{\partial x}+\nu\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}\right)
+\end{aligned}
 $$
 
 $y,z$ 方向把 $u$ 换成 $v,w$，$x$ 换成 $y,z$。去掉黏性项就是欧拉方程。
@@ -1625,6 +1932,17 @@ $y,z$ 方向把 $u$ 换成 $v,w$，$x$ 换成 $y,z$。去掉黏性项就是欧�
         $$
 
         最后一项因不可压等于零，即得。
+
+!!! key-point "黏性项为什么是二阶导数"
+    切出厚 $\mathrm dy$ 的一薄层流体。上面更快的一层拖着它向前，拖力 $\tau(y+\mathrm dy)$；下面更慢的一层拽住它，拖力 $\tau(y)$。真正推动它的是**两者之差**：
+
+    $$
+    \tau(y+\mathrm dy)-\tau(y)=\frac{\mathrm d\tau}{\mathrm dy}\,\mathrm dy=\mu\frac{\mathrm d^2u}{\mathrm dy^2}\,\mathrm dy
+    $$
+
+    所以黏性力看的不是速度分布陡不陡，而是**弯不弯**。速度沿 $y$ 直线变化时，每层都在受切应力，但上下拖力相等，合力为零。某处比上下邻居的平均值慢，就被拉快；比平均值快，就被拖慢。**黏性的作用是把速度差抹平。**
+
+左边的 $u\dfrac{\partial u}{\partial x}+v\dfrac{\partial u}{\partial y}+w\dfrac{\partial u}{\partial z}$ 就是[流体搬家带来的加速度](#ch0-material)。
 
 **封不封闭**：未知量 $u,v,w,p$ 共 4 个，N-S 方程 3 个加连续性方程 1 个，正好封闭。**难解在哪**：对流项 $(\boldsymbol V\cdot\nabla)\boldsymbol V$ 是**非线性**的。
 
@@ -1683,6 +2001,14 @@ $$
 
     代回去就是上面的式子。流量是 $\displaystyle\int_0^hu\,\mathrm dy=\frac{Uh}{2}-\frac{h^3}{12\mu}G$。
 
+??? note "忘了 N-S 方程也能推：直接给一薄层流体列受力"
+    取厚 $\mathrm dy$、长 $\mathrm dx$ 的一薄层。流动不加速，合力为零：
+
+    - 压强：左边推 $p\,\mathrm dy$，右边顶 $(p+\mathrm dp)\,\mathrm dy$，合力 $-\mathrm dp\,\mathrm dy$。
+    - 切应力：上面拖 $(\tau+\mathrm d\tau)\,\mathrm dx$，下面拽 $\tau\,\mathrm dx$，合力 $\mathrm d\tau\,\mathrm dx$。
+
+    相加为零，得 $\dfrac{\mathrm d\tau}{\mathrm dy}=\dfrac{\mathrm dp}{\mathrm dx}$，再代入 $\tau=\mu\dfrac{\mathrm du}{\mathrm dy}$，就是上面那个方程。
+
 泊肃叶流动的最大速度在中线，$u_{\max}=-\dfrac{h^2}{8\mu}\dfrac{\mathrm dp}{\mathrm dx}$，**平均速度是最大速度的 2/3**（圆管是 1/2，别混）。流动沿压强降低的方向，$\mathrm dp/\mathrm dx<0$，所以前面有负号，结果是正的。
 
 <figure markdown="span">
@@ -1695,14 +2021,17 @@ $$
 ??? question "例题 9-1　两固定平板间的油"
     两平行平板间距 $h=2\ \mathrm{mm}$，油 $\mu=0.1\ \mathrm{Pa\cdot s}$，沿流动方向每米压强下降 3000 Pa。求最大速度、单位宽度流量和壁面切应力。
 
-    $\mathrm dp/\mathrm dx=-3000\ \mathrm{Pa/m}$。
+    $\mathrm dp/\mathrm dx$ 为 $-3000\ \mathrm{Pa/m}$。
 
     $$
     u_{\max}=\frac{h^2}{8\mu}\times3000=\frac{(0.002)^2\times3000}{0.8}=0.015\ \mathrm{m/s}
     $$
 
     $$
-    Q=\frac{h^3}{12\mu}\times3000=2\times10^{-5}\ \mathrm{m^2/s},\qquad \text{平均速度}=\frac Qh=0.01\ \mathrm{m/s}=\frac23u_{\max}
+    \begin{gathered}
+    Q=\frac{h^3}{12\mu}\times3000=2\times10^{-5}\ \mathrm{m^2/s}, \\[8pt]
+    \text{平均速度}=\frac Qh=0.01\ \mathrm{m/s}=\frac23u_{\max}
+    \end{gathered}
     $$
 
     壁面切应力 $\tau_w=\dfrac h2\times3000=3\ \mathrm{Pa}$。用受力核对：每米长流体，压差推力 $3000h=6\ \mathrm N$，两块板各拖 3 N，平衡。
@@ -1729,6 +2058,15 @@ $$
 
 **压强**：$p=p_a+\rho g(h-y)\cos\theta$，沿 $y$ 方向和静止液体一样分布。
 
+??? note "用受力平衡再推一遍，正好核对"
+    看高度 $y$ 以上的那层液体，厚 $h-y$。它不加速，所以沿斜面向下的重力分量，全靠下面的切应力托住（液面上没有切应力）。单位面积上
+
+    $$
+    \mu\frac{\mathrm du}{\mathrm dy}=\rho g(h-y)\sin\theta
+    $$
+
+    从 $y=0,\ u=0$ 积分一次，$u=\dfrac{g\sin\theta}{\nu}\left(hy-\dfrac{y^2}{2}\right)$，和上面一样。越靠近壁面，托住的液体越多，切应力越大，壁面处是 $\rho gh\sin\theta$。
+
 ??? question "课上留的思考题：液面换成一块平板"
     **上面盖一块以 $U$ 沿 $x$ 运动的平板**（两板都倾斜，沿 $x$ 无压强梯度）。方程不变，只换边界条件：$y=h$，$u=U$。
 
@@ -1751,6 +2089,14 @@ $$
 
 !!! definition "边界层厚度 δ"
     从壁面到速度等于外流速度 **99%** 处的距离，$u|_{y=\delta}=0.99U$。
+
+**它为什么会越来越厚**：壁面让贴着它的流体停住，黏性再把“慢”一层层往外传。黏性传播的距离按时间的平方根增长，经过时间 $t$ 大约传出 $\sqrt{\nu t}$。流体从前缘走到 $x$ 处，用时 $t\approx x/U$，所以
+
+$$
+\delta\sim\sqrt{\nu t}\sim\sqrt{\frac{\nu x}{U}}
+$$
+
+往下游走得越久，传得越远，边界层越厚；来流越快，还没来得及传就被带走了，边界层越薄。空气以 10 m/s 流过，在 0.6 m 处 $\sqrt{\nu x/U}\approx0.95\ \mathrm{mm}$，准确值是它的 5 倍，约 4.7 mm，仍然很薄。
 
 - $\delta$ 从平板前缘的零开始，沿流动方向增厚：**层流 $\delta\propto x^{1/2}$，湍流 $\delta\propto x^{4/5}$**，湍流长得快。
 - 边界层很薄，$\delta\ll x$。
@@ -1780,7 +2126,10 @@ $$
     边界层里实际流过的质量是 $\int_0^\delta\rho u\,\mathrm dy$。这些质量本该以 $U$ 运动，实际速度是 $u$。把损失的动量折合成一层速度为 $U$ 的流体：
 
     $$
-    \rho U^2\delta^{**}=\int_0^\delta\rho u(U-u)\,\mathrm dy\quad\Rightarrow\quad \boxed{\delta^{**}=\int_0^\delta\frac uU\left(1-\frac uU\right)\mathrm dy}
+    \begin{gathered}
+    \rho U^2\delta^{**}=\int_0^\delta\rho u(U-u)\,\mathrm dy \\[8pt]
+    \Rightarrow\quad \boxed{\delta^{**}=\int_0^\delta\frac uU\left(1-\frac uU\right)\mathrm dy}
+    \end{gathered}
     $$
 
     **形象理解**：动量丢了，是因为壁面摩擦在拖它，所以 $\delta^{**}$ 直接和阻力挂钩。很多书把它写成 $\theta$。
@@ -1843,12 +2192,15 @@ $$
 3. **边界层内黏性力与惯性力同量级**：$\dfrac{U^2}{L}\sim\nu\dfrac{U}{\delta^2}$，得到最重要的估计
 
     $$
-    \boxed{\frac{\delta}{L}\sim\frac{1}{\sqrt{\mathrm{Re}_L}}}\qquad\text{对任意 }x\text{ 处：}\quad\frac\delta x\sim\sqrt{\frac{\nu}{Ux}}=\frac{1}{\sqrt{\mathrm{Re}_x}}
+    \begin{gathered}
+    \boxed{\frac{\delta}{L}\sim\frac{1}{\sqrt{\mathrm{Re}_L}}} \\[8pt]
+    \text{对任意 }x\text{ 处：}\quad\frac\delta x\sim\sqrt{\frac{\nu}{Ux}}=\frac{1}{\sqrt{\mathrm{Re}_x}}
+    \end{gathered}
     $$
 
     老师要求这个“必须背下来”。$\mathrm{Re}_x=Ux/\nu$ 叫**局部雷诺数**。
 
-4. **$y$ 方向的方程**各项都是小量，只剩 $\dfrac{\partial p}{\partial y}=0$：**压强沿边界层厚度不变**，壁面压强等于外缘的压强，可以用势流算。
+4. **$y$ 方向的方程**里，惯性项 $u\dfrac{\partial v}{\partial x}\sim\dfrac{U^2\delta}{L^2}$，黏性项同样大。穿过整个厚度，压强最多变化 $\rho U^2\left(\dfrac\delta L\right)^2$，$\delta/L=0.01$ 时只有 $\rho U^2$ 的万分之一，可以当作 $\dfrac{\partial p}{\partial y}=0$：**压强沿边界层厚度不变**，壁面压强等于外缘的压强，可以用势流算。
 5. 外缘用伯努利方程 $p+\dfrac12\rho U^2=C$，得 $-\dfrac1\rho\dfrac{\mathrm dp}{\mathrm dx}=U\dfrac{\mathrm dU}{\mathrm dx}$。
 
 最后得到**普朗特边界层方程**：
@@ -1890,7 +2242,11 @@ $$
     $$
 
     $$
-    \frac{\partial u}{\partial x}=-\frac{U\eta}{2x}f'',\qquad \frac{\partial u}{\partial y}=U\sqrt{\frac{U}{2\nu x}}f'',\qquad \frac{\partial^2u}{\partial y^2}=\frac{U^2}{2\nu x}f'''
+    \begin{gathered}
+    \frac{\partial u}{\partial x}=-\frac{U\eta}{2x}f'', \\[8pt]
+    \frac{\partial u}{\partial y}=U\sqrt{\frac{U}{2\nu x}}f'', \\[8pt]
+    \frac{\partial^2u}{\partial y^2}=\frac{U^2}{2\nu x}f'''
+    \end{gathered}
     $$
 
     代入 $u\dfrac{\partial u}{\partial x}+v\dfrac{\partial u}{\partial y}=\nu\dfrac{\partial^2u}{\partial y^2}$：
@@ -1931,7 +2287,11 @@ $C_f$ 是**某一点**的，$C_D$ 是**整块板**的，别用混。$F_D$ 是单
     **先判断流态**：$\mathrm{Re}_L=\dfrac{10\times0.6}{1.5\times10^{-5}}=4\times10^5<5\times10^5$，全板层流。$\sqrt{\mathrm{Re}_L}=632.5$。
 
     $$
-    \delta=\frac{5.0\times0.6}{632.5}=4.74\ \mathrm{mm},\quad \delta^*=1.63\ \mathrm{mm},\quad \delta^{**}=0.63\ \mathrm{mm}
+    \begin{gathered}
+    \delta=\frac{5.0\times0.6}{632.5}=4.74\ \mathrm{mm}, \\[8pt]
+    \delta^*=1.63\ \mathrm{mm}, \\[8pt]
+    \delta^{**}=0.63\ \mathrm{mm}
+    \end{gathered}
     $$
 
     $$
@@ -1939,7 +2299,10 @@ $C_f$ 是**某一点**的，$C_D$ 是**整块板**的，别用混。$F_D$ 是单
     $$
 
     $$
-    C_D=\frac{1.328}{632.5}=0.0021,\qquad F_D=0.0021\times\frac12\times1.2\times100\times0.6\times1=0.0756\ \mathrm N
+    \begin{gathered}
+    C_D=\frac{1.328}{632.5}=0.0021, \\[8pt]
+    F_D=0.0021\times\frac12\times1.2\times100\times0.6\times1=0.0756\ \mathrm N
+    \end{gathered}
     $$
 
 ### 9.8 冯·卡门动量积分方程 { #karman }
@@ -1976,13 +2339,19 @@ $$
     3. 第一式减第二式：
 
         $$
-        \frac{\partial}{\partial x}[u(U-u)]+\frac{\partial}{\partial y}[v(U-u)]+(U-u)\frac{\mathrm dU}{\mathrm dx}=-\nu\frac{\partial^2u}{\partial y^2}
+        \begin{aligned}
+        &\frac{\partial}{\partial x}[u(U-u)]+\frac{\partial}{\partial y}[v(U-u)] \\[8pt]
+        &\quad +(U-u)\frac{\mathrm dU}{\mathrm dx}=-\nu\frac{\partial^2u}{\partial y^2}
+        \end{aligned}
         $$
 
-    4. 对 $y$ 从 $0$ 到 $\delta$ 积分。$y=0$ 处 $v=0$，$y=\delta$ 处 $u=U$，第二项为零；外缘 $\partial u/\partial y=0$，右边只剩 $\nu\left.\dfrac{\partial u}{\partial y}\right|_0=\dfrac{\tau_w}{\rho}$；第一项用莱布尼茨法则把导数提到积分号外，边界项因 $u=U$ 为零：
+    4. 对 $y$ 从 $0$ 到 $\delta$ 积分。$y=0$ 处 $v=0$，$y=\delta$ 处 $u=U$，第二项为零；外缘 $\partial u/\partial y=0$，右边只剩 $\nu\left.\dfrac{\partial u}{\partial y}\right|_0=\dfrac{\tau_w}{\rho}$；第一项要把对 $x$ 的导数提到积分号外。上限 $\delta$ 也随 $x$ 变，本来会多出一项“上限处的函数值 $\times\ \mathrm d\delta/\mathrm dx$”（莱布尼茨法则），但上限处 $u=U$，$u(U-u)=0$，这一项没有了：
 
         $$
-        \frac{\mathrm d}{\mathrm dx}\int_0^\delta u(U-u)\,\mathrm dy+\frac{\mathrm dU}{\mathrm dx}\int_0^\delta(U-u)\,\mathrm dy=\frac{\tau_w}{\rho}
+        \begin{aligned}
+        &\frac{\mathrm d}{\mathrm dx}\int_0^\delta u(U-u)\,\mathrm dy \\[8pt]
+        &\quad +\frac{\mathrm dU}{\mathrm dx}\int_0^\delta(U-u)\,\mathrm dy=\frac{\tau_w}{\rho}
+        \end{aligned}
         $$
 
     5. 两个积分正好是 $U^2\delta^{**}$ 和 $U\delta^*$：
@@ -2091,7 +2460,12 @@ $$
 两边同乘 $\dfrac{90}{7}$ 再开 $\dfrac45$ 次方，$\left(\dfrac{90}{7}\times0.0225\right)^{4/5}=0.37$。求出 $\delta$ 后，切应力用 $\tau_w=\rho U^2\dfrac{7}{72}\dfrac{\mathrm d\delta}{\mathrm dx}$ 最快，$\dfrac{7}{72}\times0.37\times\dfrac45=0.0288$；总阻力 $F_D=\rho U^2\delta^{**}(L)$，$\dfrac{7}{72}\times0.37=0.036$。
 
 $$
-\boxed{\delta=\frac{0.37\,x}{\mathrm{Re}_x^{1/5}}},\qquad \tau_w=0.0288\frac{\rho U^2}{\mathrm{Re}_x^{1/5}},\qquad F_D=0.036\frac{\rho U^2L}{\mathrm{Re}_L^{1/5}},\qquad C_D=\frac{0.072}{\mathrm{Re}_L^{1/5}}
+\begin{gathered}
+\boxed{\delta=\frac{0.37\,x}{\mathrm{Re}_x^{1/5}}}, \\[8pt]
+\tau_w=0.0288\frac{\rho U^2}{\mathrm{Re}_x^{1/5}}, \\[8pt]
+F_D=0.036\frac{\rho U^2L}{\mathrm{Re}_L^{1/5}}, \\[8pt]
+C_D=\frac{0.072}{\mathrm{Re}_L^{1/5}}
+\end{gathered}
 $$
 
 适用范围 $5\times10^5<\mathrm{Re}_L<2.5\times10^7$。有的书按实验把 0.072 修正成 0.074，考试用老师讲义上的 0.072。
@@ -2119,7 +2493,10 @@ $$
     薄平板宽 $B=0.6\ \mathrm m$，长 $L=20\ \mathrm m$，在石油中以 $U=10\ \mathrm{m/s}$ 等速滑动。$\mu=0.0128\ \mathrm{Pa\cdot s}$，$\rho=850\ \mathrm{kg/m^3}$，$\mathrm{Re}_{x_c}=5\times10^5$。求层流段长度和平板单面的摩擦阻力。
 
     $$
-    \mathrm{Re}_L=\frac{850\times10\times20}{0.0128}=1.33\times10^7>5\times10^5,\quad\text{混合边界层}
+    \begin{gathered}
+    \mathrm{Re}_L=\frac{850\times10\times20}{0.0128}=1.33\times10^7>5\times10^5, \\[8pt]
+    \text{混合边界层}
+    \end{gathered}
     $$
 
     **① 层流段长度**：
@@ -2146,7 +2523,10 @@ $$
     空气 $\rho=1.2\ \mathrm{kg/m^3}$，$\nu=1.5\times10^{-5}\ \mathrm{m^2/s}$，以 $20\ \mathrm{m/s}$ 流过长 1.5 m、宽 1 m 的平板，$\mathrm{Re}_{x_c}=5\times10^5$。求单面摩擦阻力，并和“全层流”“全湍流”比较。
 
     $$
-    \mathrm{Re}_L=\frac{20\times1.5}{1.5\times10^{-5}}=2\times10^6>5\times10^5,\qquad x_c=\frac{5\times10^5\times1.5\times10^{-5}}{20}=0.375\ \mathrm m
+    \begin{gathered}
+    \mathrm{Re}_L=\frac{20\times1.5}{1.5\times10^{-5}}=2\times10^6>5\times10^5, \\[8pt]
+    x_c=\frac{5\times10^5\times1.5\times10^{-5}}{20}=0.375\ \mathrm m
+    \end{gathered}
     $$
 
     动压 $\frac12\rho U^2=240\ \mathrm{Pa}$。
@@ -2160,7 +2540,10 @@ $$
     湍流段：
 
     $$
-    F_2=0.072\times240\left[\frac{1.5}{(2\times10^6)^{0.2}}-\frac{0.375}{(5\times10^5)^{0.2}}\right]=0.954\ \mathrm N
+    \begin{aligned}
+    F_2&=0.072\times240\left[\frac{1.5}{(2\times10^6)^{0.2}}-\frac{0.375}{(5\times10^5)^{0.2}}\right] \\[8pt]
+    &=0.954\ \mathrm N
+    \end{aligned}
     $$
 
     合计 **1.12 N**。全按层流算只有 0.338 N，全按湍流算是 1.42 N，混合的结果应当在两者之间，可以用来检查。
@@ -2181,7 +2564,7 @@ $$
     4. 设 $u/U=y/\delta$（直线），用动量积分方程求 $\delta$。
     5. 为什么湍流边界层比层流边界层更不容易分离？
 
-    **答案**：1. 错，层流湍流都适用。2. 错，有流体穿过它。3. $\delta\propto U^{-1/2}$，变为 1/2；$F_D\propto U^{3/2}$，变为 8 倍。4. $\delta^{**}=\delta/6$，$\tau_w=\mu U/\delta$，$\dfrac16\dfrac{\mathrm d\delta}{\mathrm dx}=\dfrac{\nu}{U\delta}$，$\delta=\sqrt{12}\,x/\sqrt{\mathrm{Re}_x}=3.46\,x/\sqrt{\mathrm{Re}_x}$。5. 湍流掺混把外层的动量带到壁面附近，近壁流体动能更大，更能抵抗逆压。
+    **答案**：1. 错，层流湍流都适用。2. 错，有流体穿过它。3. $\delta\propto U^{-1/2}$，变为 1/2；$F_D\propto U^{3/2}$，变为 8 倍。4. $\delta^{**}=\delta/6$，$\tau_w=\mu U/\delta$，$\dfrac16\dfrac{\mathrm d\delta}{\mathrm dx}=\dfrac{\nu}{U\delta}$，$\delta=\sqrt{12}\,x/\sqrt{\mathrm{Re}_x}$，$\sqrt{12}=3.46$。5. 湍流掺混把外层的动量带到壁面附近，近壁流体动能更大，更能抵抗逆压。
 
 ---
 
@@ -2189,6 +2572,8 @@ $$
 
 !!! info "章节概览"
     气流参数突然跳变的那个面叫激波。它非常薄，不用管里面，只要在前后两侧写连续、动量、能量三个方程，就能从波前算到波后。考试以**正激波**为主，**斜激波老师说不要求**。
+
+    **从哪出发**：画一个框包住激波，列质量、动量、能量[三本账](#ch0-cv)；能不能发生，由热力学第二定律说了算。
 
     **学完要会**：讲清激波怎么形成、为什么没有膨胀激波；推出普朗特方程；已知波前算波后全部参数。
 
@@ -2227,10 +2612,14 @@ $$
 
 <div class="exam-tags"><span class="exam-tag exam-tag--high">考试可能性：高</span><span class="exam-tag">重要程度：★★★</span><span class="exam-tag">掌握程度：会推导、会用公式</span></div>
 
-取一个很薄的控制体包住激波，截面积不变：
+取一个很薄的[控制体](#ch0-cv)包住激波，列三本账。框极薄，两侧截面积相等，管壁的摩擦和散热都来不及起作用，所以力只有两端的压强，能量没有损失到外面：
 
 $$
-\rho_1V_1=\rho_2V_2,\qquad p_2-p_1=\rho_1V_1^2-\rho_2V_2^2,\qquad c_pT_1+\frac{V_1^2}{2}=c_pT_2+\frac{V_2^2}{2}=c_pT_0
+\begin{gathered}
+\rho_1V_1=\rho_2V_2, \\[8pt]
+p_2-p_1=\rho_1V_1^2-\rho_2V_2^2, \\[8pt]
+c_pT_1+\frac{V_1^2}{2}=c_pT_2+\frac{V_2^2}{2}=c_pT_0
+\end{gathered}
 $$
 
 !!! warning "激波前后不能用等熵关系"
@@ -2282,7 +2671,7 @@ $$
 
 $\mathrm{Ma}_1\to\infty$ 时趋于 $\dfrac{\gamma+1}{\gamma-1}$，空气是 **6**。
 
-**④ 压强比**：由动量方程 $\dfrac{p_2}{p_1}=1+\dfrac{\rho_1V_1^2}{p_1}\left(1-\dfrac{V_2}{V_1}\right)$，其中 $\dfrac{\rho_1V_1^2}{p_1}=\gamma\mathrm{Ma}_1^2$，得
+**④ 压强比**：由动量方程 $\dfrac{p_2}{p_1}=1+\dfrac{\rho_1V_1^2}{p_1}\left(1-\dfrac{V_2}{V_1}\right)$，其中 $\dfrac{\rho_1V_1^2}{p_1}=\dfrac{V_1^2}{RT_1}=\dfrac{\gamma V_1^2}{c_1^2}=\gamma\mathrm{Ma}_1^2$，得
 
 $$
 \frac{p_2}{p_1}=\frac{2\gamma}{\gamma+1}\mathrm{Ma}_1^2-\frac{\gamma-1}{\gamma+1}
@@ -2330,9 +2719,11 @@ $\mathrm{Ma}_1$ 接近 1 的**弱激波**，熵增很小，可以近似当成等
     $\gamma=1.4$ 代进去，分子分母同除以 0.4，三个公式变得很短：
 
     $$
-    \frac{\rho_2}{\rho_1}=\frac{6\,\mathrm{Ma}_1^2}{5+\mathrm{Ma}_1^2},\qquad
-    \frac{p_2}{p_1}=\frac{7\,\mathrm{Ma}_1^2-1}{6},\qquad
+    \begin{gathered}
+    \frac{\rho_2}{\rho_1}=\frac{6\,\mathrm{Ma}_1^2}{5+\mathrm{Ma}_1^2}, \\[8pt]
+    \frac{p_2}{p_1}=\frac{7\,\mathrm{Ma}_1^2-1}{6}, \\[8pt]
     \mathrm{Ma}_2^2=\frac{5+\mathrm{Ma}_1^2}{7\,\mathrm{Ma}_1^2-1}
+    \end{gathered}
     $$
 
     令 $\mathrm{Ma}_1=1$，三个都等于 1，说明没有记错。
@@ -2345,7 +2736,11 @@ $\mathrm{Ma}_1$ 接近 1 的**弱激波**，熵增很小，可以近似当成等
     **三个比值**：
 
     $$
-    \frac{\rho_2}{\rho_1}=\frac{2.4\times4}{2+0.4\times4}=2.667,\quad \frac{p_2}{p_1}=\frac{2.8\times4-0.4}{2.4}=4.5,\quad \frac{T_2}{T_1}=\frac{4.5}{2.667}=1.6875
+    \begin{gathered}
+    \frac{\rho_2}{\rho_1}=\frac{2.4\times4}{2+0.4\times4}=2.667, \\[8pt]
+    \frac{p_2}{p_1}=\frac{2.8\times4-0.4}{2.4}=4.5, \\[8pt]
+    \frac{T_2}{T_1}=\frac{4.5}{2.667}=1.6875
+    \end{gathered}
     $$
 
     **波后**：$p_2=225\ \mathrm{kPa}$，$T_2=421.9\ \mathrm K$，$V_2=\dfrac{633.9}{2.667}=237.7\ \mathrm{m/s}$，
@@ -2499,13 +2894,20 @@ $\mathrm{Ma}_1$ 接近 1 的**弱激波**，熵增很小，可以近似当成等
     **方法一，直接积分**：$x=R\cos\theta$，$y=R\sin\theta$，$\mathrm dx=-R\sin\theta\,\mathrm d\theta$，$\mathrm dy=R\cos\theta\,\mathrm d\theta$：
 
     $$
-    \Gamma=\oint u\,\mathrm dx+v\,\mathrm dy=\int_0^{2\pi}\left(2aR^2\sin^2\theta+aR^2\cos^2\theta\right)\mathrm d\theta=2\pi aR^2+\pi aR^2=3\pi aR^2
+    \begin{aligned}
+    \Gamma&=\oint u\,\mathrm dx+v\,\mathrm dy \\[8pt]
+    &=\int_0^{2\pi}\left(2aR^2\sin^2\theta+aR^2\cos^2\theta\right)\mathrm d\theta \\[8pt]
+    &=2\pi aR^2+\pi aR^2=3\pi aR^2
+    \end{aligned}
     $$
 
     **方法二，斯托克斯定理**：圆面的法线是 $\boldsymbol k$，只需要涡量的 $z$ 分量
 
     $$
-    \Omega_z=\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}=a-(-2a)=3a,\qquad \Gamma=3a\cdot\pi R^2=3\pi aR^2\qquad\blacksquare
+    \begin{gathered}
+    \Omega_z=\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}=a-(-2a)=3a, \\[8pt]
+    \Gamma=3a\cdot\pi R^2=3\pi aR^2\qquad\blacksquare
+    \end{gathered}
     $$
 
     **2024–2025 的版本**答案是 $2\pi aR^2$，对应 $u=-ay$，$v=ax$，涡量 $\Omega_z=2a$，做法一样。
@@ -2520,7 +2922,11 @@ $\mathrm{Ma}_1$ 接近 1 的**弱激波**，熵增很小，可以近似当成等
     **① 动量损失厚度**：
 
     $$
-    \delta^{**}=\delta\int_0^1(2\eta-\eta^2)(1-2\eta+\eta^2)\,\mathrm d\eta=\delta\int_0^1(2\eta-5\eta^2+4\eta^3-\eta^4)\,\mathrm d\eta=\frac{2}{15}\delta
+    \begin{aligned}
+    \delta^{**}&=\delta\int_0^1(2\eta-\eta^2)(1-2\eta+\eta^2)\,\mathrm d\eta \\[8pt]
+    &=\delta\int_0^1(2\eta-5\eta^2+4\eta^3-\eta^4)\,\mathrm d\eta \\[8pt]
+    &=\frac{2}{15}\delta
+    \end{aligned}
     $$
 
     **② 用 $\delta$ 表示的壁面切应力**：
@@ -2550,7 +2956,10 @@ $\mathrm{Ma}_1$ 接近 1 的**弱激波**，熵增很小，可以近似当成等
     **⑤ 阻力系数**：
 
     $$
-    F_D=\int_0^L\tau_w\,\mathrm dx=0.730\frac{\rho U^2L}{\sqrt{\mathrm{Re}_L}},\qquad \boxed{C_D=\frac{F_D}{\frac12\rho U^2L}=\frac{1.46}{\sqrt{\mathrm{Re}_L}}}
+    \begin{gathered}
+    F_D=\int_0^L\tau_w\,\mathrm dx=0.730\frac{\rho U^2L}{\sqrt{\mathrm{Re}_L}}, \\[8pt]
+    \boxed{C_D=\frac{F_D}{\frac12\rho U^2L}=\frac{1.46}{\sqrt{\mathrm{Re}_L}}}
+    \end{gathered}
     $$
 
     如果问的是局部系数，$C_f=\dfrac{\tau_w}{\frac12\rho U^2}=\dfrac{0.730}{\sqrt{\mathrm{Re}_x}}$。两个都写上最保险。
@@ -2567,7 +2976,11 @@ $\mathrm{Ma}_1$ 接近 1 的**弱激波**，熵增很小，可以近似当成等
     先算出两个数：$\delta^{**}=\alpha\,\delta$，$\tau_w=\beta\,\dfrac{\mu U}{\delta}$。那么一定有
 
     $$
-    \delta=\sqrt{\frac{2\beta}{\alpha}}\,\frac{x}{\sqrt{\mathrm{Re}_x}},\qquad \tau_w=\sqrt{\frac{\alpha\beta}{2}}\,\frac{\rho U^2}{\sqrt{\mathrm{Re}_x}},\qquad C_D=\frac{2\sqrt{2\alpha\beta}}{\sqrt{\mathrm{Re}_L}}
+    \begin{gathered}
+    \delta=\sqrt{\frac{2\beta}{\alpha}}\,\frac{x}{\sqrt{\mathrm{Re}_x}}, \\[8pt]
+    \tau_w=\sqrt{\frac{\alpha\beta}{2}}\,\frac{\rho U^2}{\sqrt{\mathrm{Re}_x}}, \\[8pt]
+    C_D=\frac{2\sqrt{2\alpha\beta}}{\sqrt{\mathrm{Re}_L}}
+    \end{gathered}
     $$
 
     | 速度分布 | $\alpha$ | $\beta$ | $\delta$ 系数 | $\tau_w$ 系数 | $C_D$ 系数 |
@@ -2587,7 +3000,10 @@ $\mathrm{Ma}_1$ 接近 1 的**弱激波**，熵增很小，可以近似当成等
     $$
 
     $$
-    \frac{\rho_2}{\rho_1}=\frac{2.4\times2.5^2}{2+0.4\times2.5^2}=3.333,\qquad T_2=300\times\frac{7.125}{3.333}=641\ \mathrm K
+    \begin{gathered}
+    \frac{\rho_2}{\rho_1}=\frac{2.4\times2.5^2}{2+0.4\times2.5^2}=3.333, \\[8pt]
+    T_2=300\times\frac{7.125}{3.333}=641\ \mathrm K
+    \end{gathered}
     $$
 
     $$
@@ -2606,7 +3022,11 @@ $\mathrm{Ma}_1$ 接近 1 的**弱激波**，熵增很小，可以近似当成等
     **比值**：
 
     $$
-    \frac{\rho_2}{\rho_1}=\frac{2.4\times1.445^2}{2+0.4\times1.445^2}=1.767,\quad \frac{p_2}{p_1}=\frac{2.8\times1.445^2-0.4}{2.4}=2.269,\quad \frac{T_2}{T_1}=\frac{2.269}{1.767}=1.284
+    \begin{gathered}
+    \frac{\rho_2}{\rho_1}=\frac{2.4\times1.445^2}{2+0.4\times1.445^2}=1.767, \\[8pt]
+    \frac{p_2}{p_1}=\frac{2.8\times1.445^2-0.4}{2.4}=2.269, \\[8pt]
+    \frac{T_2}{T_1}=\frac{2.269}{1.767}=1.284
+    \end{gathered}
     $$
 
     **波后**：$T_2=298\times1.284=382.6\ \mathrm K$，$c_2=392.1\ \mathrm{m/s}$。
