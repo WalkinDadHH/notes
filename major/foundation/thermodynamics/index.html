@@ -5400,7 +5400,12 @@
 <li>与外界交换热量 <span class="arithmatex">\(\delta Q\)</span>，输出轴功 <span class="arithmatex">\(\delta W_i\)</span>（内部功，不含流动功）</li>
 </ul>
 <p>开口系能量方程（通用形式）：</p>
-<div class="arithmatex">\[\delta Q = \mathrm{d}E_{\text{cv}} + \left(h_2 + \frac{c_2^2}{2} + gz_2\right)\delta m_2 - \left(h_1 + \frac{c_1^2}{2} + gz_1\right)\delta m_1 + \delta W_i\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+\delta Q &amp;= \mathrm{d}E_{\text{cv}} + \left(h_2 + \frac{c_2^2}{2} + gz_2\right)\delta m_2 \\[8pt]
+&amp;\quad - \left(h_1 + \frac{c_1^2}{2} + gz_1\right)\delta m_1 + \delta W_i
+\end{aligned}
+\]</div>
 <p>其中 <span class="arithmatex">\(E_{\text{cv}}\)</span> 为控制体内的总储存能（内能 + 动能 + 势能）。</p>
 <figure>
   <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="imgs/02-open-system-energy.png" data-desc-position="bottom"><img alt="开口系能量方程" src="imgs/02-open-system-energy.png" width="90%"></a>
@@ -5626,10 +5631,12 @@
 <h4 id="_40">闭口系㶲与稳流㶲<a class="headerlink" href="#_40" title="Permanent link">¶</a></h4>
 <p>工质相对环境所具有的做功能力：</p>
 <div class="arithmatex">\[
-\begin{aligned}
-\text{闭口系（无流动）：}\quad &amp; E_x = (U - U_0) - T_0(S - S_0) + p_0(V - V_0) \\[4pt]
-\text{稳定流动（焓㶲）：}\quad &amp; E_x = (H - H_0) - T_0(S - S_0)
-\end{aligned}
+\begin{gathered}
+\text{闭口系（无流动）：} \\[8pt]
+E_x = (U - U_0) - T_0(S - S_0) + p_0(V - V_0) \\[8pt]
+\text{稳定流动（焓㶲）：} \\[8pt]
+E_x = (H - H_0) - T_0(S - S_0)
+\end{gathered}
 \]</div>
 <p>（忽略动能、位能；下标 0 表示工质与环境平衡时的状态。）</p>
 <h4 id="_41">㶲损与㶲平衡<a class="headerlink" href="#_41" title="Permanent link">¶</a></h4>
@@ -5659,7 +5666,12 @@
 <p><strong>求解</strong>：</p>
 <p>定容无功，需要的热量 <span class="arithmatex">\(Q = c_v\Delta T = 0.717 \times 100 = 71.7\,\text{kJ}\)</span>。</p>
 <p>空气的㶲增量（定容，<span class="arithmatex">\(\Delta V=0\)</span>）：</p>
-<div class="arithmatex">\[\Delta E_x = \Delta U - T_0\Delta S = 71.7 - 300 \times c_v\ln\frac{400}{300} = 71.7 - 300 \times 0.2063 = 9.82\ \text{kJ}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+\Delta E_x &amp;= \Delta U - T_0\Delta S = 71.7 - 300 \times c_v\ln\frac{400}{300} \\[8pt]
+&amp;= 71.7 - 300 \times 0.2063 = 9.82\ \text{kJ}
+\end{aligned}
+\]</div>
 <p><strong>(1) 直接加热</strong>——熵产 = 空气熵增 + 热源熵减：</p>
 <div class="arithmatex">\[S_g = \Delta S_{\text{air}} - \frac{Q}{T_{\text{源}}} = 0.2063 - \frac{71.7}{500} = 0.0629\ \text{kJ/K}\]</div>
 <div class="arithmatex">\[I = T_0 S_g = 300 \times 0.0629 = 18.9\ \text{kJ}\]</div>
@@ -6312,9 +6324,27 @@ u &amp;= u' + x(u'' - u')
 </table>
 <p>（<span class="arithmatex">\(v\)</span> 单位 <span class="arithmatex">\(\text{m}^3/\text{kg}\)</span>，<span class="arithmatex">\(h\)</span> 单位 <span class="arithmatex">\(\text{kJ/kg}\)</span>，<span class="arithmatex">\(s\)</span> 单位 <span class="arithmatex">\(\text{kJ/(kg·K)}\)</span>）</p>
 <p><strong>求解</strong>——按干度线性插值：</p>
-<div class="arithmatex">\[v = v' + x(v'' - v') = 0.001127 + 0.9 \times (0.1944 - 0.001127) = 0.1751\ \text{m}^3/\text{kg}\]</div>
-<div class="arithmatex">\[h = h' + x(h'' - h') = 762.8 + 0.9 \times (2778.1 - 762.8) = 2576.6\ \text{kJ/kg}\]</div>
-<div class="arithmatex">\[s = s' + x(s'' - s') = 2.138 + 0.9 \times (6.586 - 2.138) = 6.141\ \text{kJ/(kg·K)}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+v &amp;= v' + x(v'' - v') \\[8pt]
+&amp;= 0.001127 + 0.9 \times (0.1944 - 0.001127) \\[8pt]
+&amp;= 0.1751\ \text{m}^3/\text{kg}
+\end{aligned}
+\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+h &amp;= h' + x(h'' - h') \\[8pt]
+&amp;= 762.8 + 0.9 \times (2778.1 - 762.8) \\[8pt]
+&amp;= 2576.6\ \text{kJ/kg}
+\end{aligned}
+\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+s &amp;= s' + x(s'' - s') \\[8pt]
+&amp;= 2.138 + 0.9 \times (6.586 - 2.138) \\[8pt]
+&amp;= 6.141\ \text{kJ/(kg·K)}
+\end{aligned}
+\]</div>
 <p><strong>要点</strong>：湿蒸汽三个参数同用一个干度插值；<span class="arithmatex">\((p, x)\)</span> 已足够确定状态，无需也无法再用温度。</p>
 </details>
 <h3 id="_68">真题精选<a class="headerlink" href="#_68" title="Permanent link">¶</a></h3>
@@ -6445,7 +6475,12 @@ u &amp;= u' + x(u'' - u')
 <div class="arithmatex">\[M = \sum x_i M_i = 0.21 \times 32 + 0.79 \times 28 = 28.84\ \text{g/mol}\]</div>
 <div class="arithmatex">\[R_g = \frac{R}{M} = \frac{8.314}{0.02884} = 288.3\ \text{J/(kg·K)}\]</div>
 <p>分压由分压定律 <span class="arithmatex">\(p_i = x_i p\)</span>：</p>
-<div class="arithmatex">\[p_{\text{O}_2} = 0.21 \times 0.1 = 0.021\ \text{MPa}, \qquad p_{\text{N}_2} = 0.79 \times 0.1 = 0.079\ \text{MPa}\]</div>
+<div class="arithmatex">\[
+\begin{gathered}
+p_{\text{O}_2} = 0.21 \times 0.1 = 0.021\ \text{MPa}, \\[8pt]
+p_{\text{N}_2} = 0.79 \times 0.1 = 0.079\ \text{MPa}
+\end{gathered}
+\]</div>
 </details>
 <details class="example">
 <summary>例题 7-2：湿空气的含湿量与焓</summary>
@@ -6454,9 +6489,21 @@ u &amp;= u' + x(u'' - u')
 <p>查表得 <span class="arithmatex">\(25\,^\circ\text{C}\)</span> 时饱和压力 <span class="arithmatex">\(p_s \approx 3.169\,\text{kPa}\)</span>。水蒸气分压：</p>
 <div class="arithmatex">\[p_v = \varphi\, p_s = 0.6 \times 3.169 = 1.901\ \text{kPa}\]</div>
 <p>含湿量：</p>
-<div class="arithmatex">\[d = 0.622\,\frac{p_v}{p - p_v} = 0.622 \times \frac{1.901}{101.325 - 1.901} = 0.0119\ \text{kg/kg(干)}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+d &amp;= 0.622\,\frac{p_v}{p - p_v} \\[8pt]
+&amp;= 0.622 \times \frac{1.901}{101.325 - 1.901} \\[8pt]
+&amp;= 0.0119\ \text{kg/kg(干)}
+\end{aligned}
+\]</div>
 <p>比焓：</p>
-<div class="arithmatex">\[h = 1.005 t + d(2501 + 1.86 t) = 1.005 \times 25 + 0.0119 \times (2501 + 1.86 \times 25) \approx 55.4\ \text{kJ/kg(干)}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+h &amp;= 1.005 t + d(2501 + 1.86 t) \\[8pt]
+&amp;= 1.005 \times 25 + 0.0119 \times (2501 + 1.86 \times 25) \\[8pt]
+&amp;\approx 55.4\ \text{kJ/kg(干)}
+\end{aligned}
+\]</div>
 <p><strong>要点</strong>：含湿量与焓都以<strong>干空气</strong>为基准；先由 <span class="arithmatex">\(\varphi\)</span> 和饱和表得 <span class="arithmatex">\(p_v\)</span>，再依次求 <span class="arithmatex">\(d\)</span>、<span class="arithmatex">\(h\)</span>。</p>
 </details>
 <h3 id="_78">真题精选<a class="headerlink" href="#_78" title="Permanent link">¶</a></h3>
@@ -6483,7 +6530,12 @@ u &amp;= u' + x(u'' - u')
 <p><strong>解</strong> 近似取标准大气压。<span class="arithmatex">\(35^\circ\text{C}\)</span> 饱和水蒸气压约 <span class="arithmatex">\(5.63\ \text{kPa}\)</span>，<span class="arithmatex">\(\varphi = 80\%\)</span> 得 <span class="arithmatex">\(p_v = 4.50\ \text{kPa}\)</span>，</p>
 <div class="arithmatex">\[d_1 = 0.622\times\frac{4.50}{101.325 - 4.50} = 0.0289\ \text{kg/kg}_\text{da}.\]</div>
 <p>露点约 <span class="arithmatex">\(30.8^\circ\text{C}\)</span>，湿球温度约 <span class="arithmatex">\(32^\circ\text{C}\)</span>（查焓湿图近似）。降至 <span class="arithmatex">\(25^\circ\text{C}\)</span>、<span class="arithmatex">\(\varphi = 60\%\)</span>，<span class="arithmatex">\(p_v = 0.6\times 3.17 = 1.90\ \text{kPa}\)</span>，</p>
-<div class="arithmatex">\[d_2 = 0.0119\ \text{kg/kg}_\text{da},\qquad m_\text{cond} = d_1 - d_2 = 0.0170\ \text{kg/kg}_\text{da}.\]</div>
+<div class="arithmatex">\[
+\begin{gathered}
+d_2 = 0.0119\ \text{kg/kg}_\text{da}, \\[8pt]
+m_\text{cond} = d_1 - d_2 = 0.0170\ \text{kg/kg}_\text{da}.
+\end{gathered}
+\]</div>
 </details>
 <details class="question">
 <summary>20-21春夏 · 绝对湿度、相对湿度和含湿量之间的关系</summary>
@@ -6646,9 +6698,21 @@ u &amp;= u' + x(u'' - u')
 <p><strong>题目</strong>：空气从 <span class="arithmatex">\(p_1 = 0.1\,\text{MPa}\)</span>、<span class="arithmatex">\(t_1 = 20\,^\circ\text{C}\)</span> 多变压缩到 <span class="arithmatex">\(p_2 = 0.5\,\text{MPa}\)</span>，多变指数 <span class="arithmatex">\(n = 1.25\)</span>。取 <span class="arithmatex">\(R_g = 287\,\text{J/(kg·K)}\)</span>，<span class="arithmatex">\(c_v = 718\,\text{J/(kg·K)}\)</span>，<span class="arithmatex">\(\gamma = 1.4\)</span>。求终温 <span class="arithmatex">\(t_2\)</span>、膨胀功 <span class="arithmatex">\(w\)</span>、热量 <span class="arithmatex">\(q\)</span>。</p>
 <p><strong>求解</strong>：</p>
 <p>终温（<span class="arithmatex">\(T_1 = 293.15\,\text{K}\)</span>）：</p>
-<div class="arithmatex">\[T_2 = T_1\left(\frac{p_2}{p_1}\right)^{\frac{n-1}{n}} = 293.15 \times 5^{0.2} = 293.15 \times 1.380 = 404.5\ \text{K} \;\Rightarrow\; t_2 \approx 131.3\,^\circ\text{C}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+T_2 &amp;= T_1\left(\frac{p_2}{p_1}\right)^{\frac{n-1}{n}} = 293.15 \times 5^{0.2} \\[8pt]
+&amp;= 293.15 \times 1.380 = 404.5\ \text{K} \\[8pt]
+\Rightarrow&amp;\ t_2 \approx 131.3\,^\circ\text{C}
+\end{aligned}
+\]</div>
 <p>膨胀功：</p>
-<div class="arithmatex">\[w = \frac{R_g(T_1 - T_2)}{n-1} = \frac{287 \times (293.15 - 404.5)}{0.25} = -127.8\ \text{kJ/kg}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+w &amp;= \frac{R_g(T_1 - T_2)}{n-1} \\[8pt]
+&amp;= \frac{287 \times (293.15 - 404.5)}{0.25} \\[8pt]
+&amp;= -127.8\ \text{kJ/kg}
+\end{aligned}
+\]</div>
 <p>（<span class="arithmatex">\(w &lt; 0\)</span>，即外界对气体做压缩功）</p>
 <p>热量——多变比热 <span class="arithmatex">\(c_n = c_v\dfrac{n-\gamma}{n-1} = 718 \times \dfrac{1.25-1.4}{0.25} = -430.8\ \text{J/(kg·K)}\)</span>：</p>
 <div class="arithmatex">\[q = c_n(T_2 - T_1) = -430.8 \times 111.35 = -48.0\ \text{kJ/kg}\]</div>
@@ -6805,7 +6869,12 @@ u &amp;= u' + x(u'' - u')
 <p><strong>求解</strong>：</p>
 <p>临界压力 <span class="arithmatex">\(p_{cr} = \nu_{cr}\,p_1 = 0.528 \times 0.6 = 0.317\,\text{MPa}\)</span>。因背压 <span class="arithmatex">\(p_b = 0.1\,\text{MPa} &lt; p_{cr}\)</span>，须采用<strong>缩放喷管</strong>，气体可膨胀到背压。</p>
 <p>出口流速（<span class="arithmatex">\(T_1 = 473.15\,\text{K}\)</span>，<span class="arithmatex">\(c_1\approx0\)</span>）：</p>
-<div class="arithmatex">\[c_2 = \sqrt{2c_p T_1\left[1 - \left(\frac{p_2}{p_1}\right)^{\frac{\gamma-1}{\gamma}}\right]} = \sqrt{2 \times 1005 \times 473.15 \times \left[1 - 0.1667^{0.2857}\right]}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+c_2 &amp;= \sqrt{2c_p T_1\left[1 - \left(\frac{p_2}{p_1}\right)^{\frac{\gamma-1}{\gamma}}\right]} \\[8pt]
+&amp;= \sqrt{2 \times 1005 \times 473.15 \times \left[1 - 0.1667^{0.2857}\right]}
+\end{aligned}
+\]</div>
 <div class="arithmatex">\[= \sqrt{951031 \times (1 - 0.599)} = \sqrt{381\,100} \approx 617\ \text{m/s}\]</div>
 <p><strong>要点</strong>：先用临界压力比判断喷管类型，再用焓降（或理想气体温降公式）求出口流速。喉部流速等于当地声速。</p>
 </details>
@@ -6916,10 +6985,21 @@ u &amp;= u' + x(u'' - u')
 <p><strong>求解</strong>：</p>
 <p>最佳中间压力 <span class="arithmatex">\(p_x = \sqrt{p_1 p_3} = \sqrt{0.1 \times 1.6} = 0.4\,\text{MPa}\)</span>，每级增压比 <span class="arithmatex">\(= 4\)</span>。</p>
 <p>每级耗功（<span class="arithmatex">\(T_1 = 293.15\,\text{K}\)</span>）：</p>
-<div class="arithmatex">\[w_{\text{级}} = \frac{n}{n-1}R_g T_1\left[4^{\frac{n-1}{n}} - 1\right] = 4.333 \times 287 \times 293.15 \times (1.377 - 1) \approx 137.5\ \text{kJ/kg}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+w_{\text{级}} &amp;= \frac{n}{n-1}R_g T_1\left[4^{\frac{n-1}{n}} - 1\right] \\[8pt]
+&amp;= 4.333 \times 287 \times 293.15 \times (1.377 - 1) \\[8pt]
+&amp;\approx 137.5\ \text{kJ/kg}
+\end{aligned}
+\]</div>
 <p>两级总耗功 <span class="arithmatex">\(w_{2} = 2 \times 137.5 = 275\ \text{kJ/kg}\)</span>。</p>
 <p>单级压缩到 <span class="arithmatex">\(1.6\,\text{MPa}\)</span>（增压比 16）：</p>
-<div class="arithmatex">\[w_{1} = 4.333 \times 287 \times 293.15 \times \left[16^{0.2308} - 1\right] = 364.6 \times 0.896 \approx 327\ \text{kJ/kg}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+w_{1} &amp;= 4.333 \times 287 \times 293.15 \times \left[16^{0.2308} - 1\right] \\[8pt]
+&amp;= 364.6 \times 0.896 \approx 327\ \text{kJ/kg}
+\end{aligned}
+\]</div>
 <p><strong>结论</strong>：两级中间冷却比单级省功约 <span class="arithmatex">\(\dfrac{327-275}{327} \approx 16\%\)</span>，且各级排气温度更低。</p>
 </details>
 <h3 id="_97">真题精选<a class="headerlink" href="#_97" title="Permanent link">¶</a></h3>
@@ -6927,7 +7007,12 @@ u &amp;= u' + x(u'' - u')
 <summary>24-25春夏 · 等温与绝热压缩谁耗功少，画图说明，实际如何操作</summary>
 <p><strong>题</strong> 压气机的等温和绝热压缩谁消耗功量少，画图说明，在实际中是怎么操作的，画图说明。</p>
 <p><strong>答</strong> 同样压比下<strong>等温压缩功最小，绝热压缩功最大</strong>。理想气体单位质量压缩功</p>
-<div class="arithmatex">\[w_\text{iso} = RT_1\ln\frac{p_2}{p_1},\qquad w_\text{ad} = \frac{k}{k-1}RT_1\left[\left(\frac{p_2}{p_1}\right)^{(k-1)/k} - 1\right].\]</div>
+<div class="arithmatex">\[
+\begin{gathered}
+w_\text{iso} = RT_1\ln\frac{p_2}{p_1}, \\[8pt]
+w_\text{ad} = \frac{k}{k-1}RT_1\left[\left(\frac{p_2}{p_1}\right)^{(k-1)/k} - 1\right].
+\end{gathered}
+\]</div>
 <p>在 <span class="arithmatex">\(p\)</span>-<span class="arithmatex">\(v\)</span> 图上，绝热线比等温线陡，压缩到同一压力时绝热过程左侧面积更大。实际采用多级压缩、中间冷却、气缸水冷等方式接近等温压缩。</p>
 </details>
 <details class="question">
@@ -7065,11 +7150,28 @@ u &amp;= u' + x(u'' - u')
 <p><strong>求解</strong>：</p>
 <p>汽轮机绝热膨胀 <span class="arithmatex">\(s_2 = s_1 = 6.597\)</span>，求乏汽干度：</p>
 <div class="arithmatex">\[x_2 = \frac{s_2 - s'}{s'' - s'} = \frac{6.597 - 0.476}{8.394 - 0.476} = 0.773\]</div>
-<div class="arithmatex">\[h_2 = h' + x_2(h'' - h') = 137.8 + 0.773 \times (2561 - 137.8) = 2011\ \text{kJ/kg}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+h_2 &amp;= h' + x_2(h'' - h') \\[8pt]
+&amp;= 137.8 + 0.773 \times (2561 - 137.8) \\[8pt]
+&amp;= 2011\ \text{kJ/kg}
+\end{aligned}
+\]</div>
 <p>水泵功与给水焓：</p>
-<div class="arithmatex">\[w_p = v'(p_1 - p_2) = 0.001005 \times (10000 - 5) \approx 10.0\ \text{kJ/kg}, \quad h_4 = h_3 + w_p = 147.8\]</div>
+<div class="arithmatex">\[
+\begin{gathered}
+w_p = v'(p_1 - p_2) = 0.001005 \times (10000 - 5) \approx 10.0\ \text{kJ/kg}, \\[8pt]
+h_4 = h_3 + w_p = 147.8
+\end{gathered}
+\]</div>
 <p>热效率：</p>
-<div class="arithmatex">\[\eta_t = \frac{(h_1 - h_2) - w_p}{h_1 - h_4} = \frac{(3373 - 2011) - 10}{3373 - 147.8} = \frac{1352}{3225} \approx 41.9\%\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+\eta_t &amp;= \frac{(h_1 - h_2) - w_p}{h_1 - h_4} \\[8pt]
+&amp;= \frac{(3373 - 2011) - 10}{3373 - 147.8} \\[8pt]
+&amp;= \frac{1352}{3225} \approx 41.9\%
+\end{aligned}
+\]</div>
 <p><strong>要点</strong>：膨胀终点落在湿蒸汽区，须先由等熵求干度再求 <span class="arithmatex">\(h_2\)</span>；忽略水泵功时 <span class="arithmatex">\(\eta_t \approx 42.1\%\)</span>，差别很小。</p>
 </details>
 <h3 id="_104">真题精选<a class="headerlink" href="#_104" title="Permanent link">¶</a></h3>
@@ -7086,7 +7188,13 @@ u &amp;= u' + x(u'' - u')
 <p><strong>答</strong> 抽气回热循环用加热器能量平衡求抽气系数。混合式一级回热常用</p>
 <div class="arithmatex">\[\alpha h_b + (1-\alpha)h_2 = h_f(p_b),\]</div>
 <p>得 <span class="arithmatex">\(\alpha\)</span>。再按各质量份额求</p>
-<div class="arithmatex">\[q_1 = h_1 - h_\text{fw},\quad q_2 = (1-\alpha)(h_\text{exhaust} - h_c),\quad w_t = (h_1 - h_b) + (1-\alpha)(h_b - h_\text{exhaust}),\]</div>
+<div class="arithmatex">\[
+\begin{gathered}
+q_1 = h_1 - h_\text{fw}, \\[8pt]
+q_2 = (1-\alpha)(h_\text{exhaust} - h_c), \\[8pt]
+w_t = (h_1 - h_b) + (1-\alpha)(h_b - h_\text{exhaust}),
+\end{gathered}
+\]</div>
 <div class="arithmatex">\[w_\text{net} = w_t - w_p,\qquad \eta = w_\text{net}/q_1.\]</div>
 </details>
 <details class="question">
@@ -7222,7 +7330,12 @@ u &amp;= u' + x(u'' - u')
 <p>热效率只随 <span class="arithmatex">\(\pi\)</span> 升高；但<strong>净功</strong> <span class="arithmatex">\(w_{\text{net}}\)</span> 随 <span class="arithmatex">\(\pi\)</span> 先增后减，给定 <span class="arithmatex">\(\tau\)</span> 时存在使净功最大的最佳增压比。提高 <span class="arithmatex">\(\tau\)</span>（即提高燃气初温 <span class="arithmatex">\(T_3\)</span>）既能抬高 <span class="arithmatex">\(w_{\text{net,max}}\)</span>、又能抬高取得它的 <span class="arithmatex">\(\pi\)</span>，从而同时提升比功率与效率——所以在材料耐温允许下应<strong>尽量提高 <span class="arithmatex">\(T_3\)</span></strong>。增压比则受设备耐压耐温限制。</p>
 </div>
 <p><strong>实际循环</strong>计入压气机与透平的不可逆损失：</p>
-<div class="arithmatex">\[\eta_{C,s} = \frac{w_{C,\text{理论}}}{w_{C,\text{实际}}}\ (\text{压气机绝热效率}), \qquad \eta_{T} = \frac{w_{T,\text{实际}}}{w_{T,\text{理想}}}\ (\text{透平相对内效率})\]</div>
+<div class="arithmatex">\[
+\begin{gathered}
+\eta_{C,s} = \frac{w_{C,\text{理论}}}{w_{C,\text{实际}}}\ (\text{压气机绝热效率}), \\[8pt]
+\eta_{T} = \frac{w_{T,\text{实际}}}{w_{T,\text{理想}}}\ (\text{透平相对内效率})
+\end{gathered}
+\]</div>
 <p>内部热效率 <span class="arithmatex">\(\eta_i = w_{\text{net}}/q_1\)</span> 由二者共同决定。</p>
 <div class="admonition note">
 <p class="admonition-title">提高燃气轮机热效率的措施</p>
@@ -7242,7 +7355,12 @@ u &amp;= u' + x(u'' - u')
 <summary>例题 12-1：奥托循环热效率</summary>
 <p><strong>题目</strong>：某汽油机按奥托循环工作，压缩比 <span class="arithmatex">\(\varepsilon = 8\)</span>，工质取空气 <span class="arithmatex">\(\gamma = 1.4\)</span>。求理想热效率。</p>
 <p><strong>求解</strong>：</p>
-<div class="arithmatex">\[\eta_t = 1 - \frac{1}{\varepsilon^{\gamma-1}} = 1 - \frac{1}{8^{0.4}} = 1 - \frac{1}{2.297} = 1 - 0.435 = 56.5\%\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+\eta_t &amp;= 1 - \frac{1}{\varepsilon^{\gamma-1}} = 1 - \frac{1}{8^{0.4}} = 1 - \frac{1}{2.297} \\[8pt]
+&amp;= 1 - 0.435 = 56.5\%
+\end{aligned}
+\]</div>
 <p><strong>要点</strong>：理想热效率仅由压缩比决定。实际汽油机受爆震限制压缩比、并存在各种损失，实际效率远低于此（约 25–30%）。提高 <span class="arithmatex">\(\varepsilon\)</span> 是提升内燃机效率的根本方向。</p>
 </details>
 <h3 id="_109">真题精选<a class="headerlink" href="#_109" title="Permanent link">¶</a></h3>
@@ -7266,7 +7384,14 @@ u &amp;= u' + x(u'' - u')
 <summary>19春夏 · 燃气轮机装置（含部件效率）求净功效率与循环热效率（计算）</summary>
 <p><strong>题</strong> 燃气轮机循环装置，压缩机进口压力 <span class="arithmatex">\(100\ \text{kPa}\)</span>、进口温度 <span class="arithmatex">\(20^\circ\text{C}\)</span>，压缩比 <span class="arithmatex">\(6\)</span>，绝热效率 <span class="arithmatex">\(0.82\)</span>；燃气轮机进口温度 <span class="arithmatex">\(800^\circ\text{C}\)</span>，相对内效率 <span class="arithmatex">\(0.85\)</span>。(1) 定性画出 <span class="arithmatex">\(T\)</span>-<span class="arithmatex">\(s\)</span> 图；(2) 计算净功效率（净功/技术功）；(3) 计算循环热效率。</p>
 <p><strong>解</strong> 给定压气机效率 <span class="arithmatex">\(\eta_c\)</span> 和涡轮相对内效率 <span class="arithmatex">\(\eta_t\)</span>：</p>
-<div class="arithmatex">\[T_{2s} = T_1\pi^{(k-1)/k},\quad T_2 = T_1 + \frac{T_{2s} - T_1}{\eta_c},\quad T_{4s} = T_3/\pi^{(k-1)/k},\quad T_4 = T_3 - \eta_t(T_3 - T_{4s}).\]</div>
+<div class="arithmatex">\[
+\begin{gathered}
+T_{2s} = T_1\pi^{(k-1)/k}, \\[8pt]
+T_2 = T_1 + \frac{T_{2s} - T_1}{\eta_c}, \\[8pt]
+T_{4s} = T_3/\pi^{(k-1)/k}, \\[8pt]
+T_4 = T_3 - \eta_t(T_3 - T_{4s}).
+\end{gathered}
+\]</div>
 <p><span class="arithmatex">\(w_c = c_p(T_2 - T_1)\)</span>，<span class="arithmatex">\(w_t = c_p(T_3 - T_4)\)</span>，净功效率 <span class="arithmatex">\(= (w_t - w_c)/w_t\)</span>，热效率 <span class="arithmatex">\(= (w_t - w_c)/[c_p(T_3 - T_2)]\)</span>。代入 <span class="arithmatex">\(T_1 = 293\ \text{K}\)</span>，<span class="arithmatex">\(\pi = 6\)</span>，<span class="arithmatex">\(\eta_c = 0.82\)</span>，<span class="arithmatex">\(T_3 = 1073\ \text{K}\)</span>，<span class="arithmatex">\(\eta_t = 0.85\)</span> 得 <span class="arithmatex">\(T_2 \approx 532\ \text{K}\)</span>，<span class="arithmatex">\(T_4 \approx 708\ \text{K}\)</span>，净功效率约 <span class="arithmatex">\(34.6\%\)</span>，循环热效率约 <span class="arithmatex">\(23.4\%\)</span>。</p>
 </details>
 <details class="question">
@@ -7569,8 +7694,19 @@ u &amp;= u' + x(u'' - u')
 <p><strong>题目</strong>：求甲烷完全燃烧反应 <span class="arithmatex">\(\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O(g)}\)</span> 的标准反应焓。</p>
 <p><strong>已知标准生成焓</strong>（kJ/mol）：<span class="arithmatex">\(\Delta H_f^\circ(\text{CH}_4) = -74.8\)</span>，<span class="arithmatex">\(\Delta H_f^\circ(\text{CO}_2) = -393.5\)</span>，<span class="arithmatex">\(\Delta H_f^\circ(\text{H}_2\text{O,g}) = -241.8\)</span>，单质 <span class="arithmatex">\(\text{O}_2 = 0\)</span>。</p>
 <p><strong>求解</strong>：</p>
-<div class="arithmatex">\[\Delta H_r^\circ = \left[\Delta H_f^\circ(\text{CO}_2) + 2\Delta H_f^\circ(\text{H}_2\text{O})\right] - \left[\Delta H_f^\circ(\text{CH}_4) + 2\Delta H_f^\circ(\text{O}_2)\right]\]</div>
-<div class="arithmatex">\[= \left[-393.5 + 2\times(-241.8)\right] - \left[-74.8 + 0\right] = -877.1 + 74.8 = -802.3\ \text{kJ/mol}\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+\Delta H_r^\circ &amp;= \left[\Delta H_f^\circ(\text{CO}_2) + 2\Delta H_f^\circ(\text{H}_2\text{O})\right] \\[8pt]
+&amp;\quad - \left[\Delta H_f^\circ(\text{CH}_4) + 2\Delta H_f^\circ(\text{O}_2)\right]
+\end{aligned}
+\]</div>
+<div class="arithmatex">\[
+\begin{aligned}
+&amp;= \left[-393.5 + 2\times(-241.8)\right] - \left[-74.8 + 0\right] \\[8pt]
+&amp;= -877.1 + 74.8 \\[8pt]
+&amp;= -802.3\ \text{kJ/mol}
+\end{aligned}
+\]</div>
 <p><strong>要点</strong>：<span class="arithmatex">\(\Delta H_r^\circ &lt; 0\)</span>，反应放热 <span class="arithmatex">\(802.3\,\text{kJ/mol}\)</span>（这是甲烷的低位发热量，水以气态计）。生成焓法本质就是盖斯定律的应用。</p>
 </details>
 <h3 id="_122">真题精选<a class="headerlink" href="#_122" title="Permanent link">¶</a></h3>
