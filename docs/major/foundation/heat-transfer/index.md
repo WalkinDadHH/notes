@@ -686,7 +686,10 @@ $$
 
     $$
     \begin{gathered}
-    \Phi=\frac{t_{f1}-t_{f2}}{\dfrac{1}{h_1A}+\dfrac{\delta}{\lambda A}+\dfrac{1}{h_2A}}=kA\,(t_{f1}-t_{f2}),\\[4pt]
+    \begin{aligned}
+    \Phi&=\frac{t_{f1}-t_{f2}}{\dfrac{1}{h_1A}+\dfrac{\delta}{\lambda A}+\dfrac{1}{h_2A}}\\[4pt]
+    &=kA\,(t_{f1}-t_{f2}),
+    \end{aligned}\\[4pt]
     \frac1k=\frac{1}{h_1}+\frac{\delta}{\lambda}+\frac{1}{h_2}
     \end{gathered}
     $$
@@ -852,7 +855,10 @@ $$
 !!! key-point "导热微分方程（直角坐标）"
 
     $$
-    \underbrace{\rho c\frac{\partial t}{\partial\tau}}_{\text{①}}=\underbrace{\frac{\partial}{\partial x}\left(\lambda\frac{\partial t}{\partial x}\right)+\frac{\partial}{\partial y}\left(\lambda\frac{\partial t}{\partial y}\right)+\frac{\partial}{\partial z}\left(\lambda\frac{\partial t}{\partial z}\right)}_{\text{②}}+\underbrace{\dot\Phi}_{\text{③}}
+    \begin{aligned}
+    \underbrace{\rho c\frac{\partial t}{\partial\tau}}_{\text{①}}&=\underbrace{\begin{gathered}\frac{\partial}{\partial x}\left(\lambda\frac{\partial t}{\partial x}\right)+\frac{\partial}{\partial y}\left(\lambda\frac{\partial t}{\partial y}\right)\\[4pt]{}+\frac{\partial}{\partial z}\left(\lambda\frac{\partial t}{\partial z}\right)\end{gathered}}_{\text{②}}\\[4pt]
+    &\quad+\underbrace{\dot\Phi}_{\text{③}}
+    \end{aligned}
     $$
 
     ① 单位时间微元体热力学能的增量；② 单位时间净导入微元体的热量；③ 单位时间内热源的发热量（$\dot\Phi$ 单位 $\mathrm{W/m^3}$，放热为正）。
@@ -882,7 +888,10 @@ $$
     $y$、$z$ 方向同理。对微元体写能量守恒：**热力学能增量 = 净导入热量 + 内热源发热量**，
 
     $$
-    \rho c\frac{\partial t}{\partial\tau}\mathrm dx\,\mathrm dy\,\mathrm dz=\sum_{x,y,z}\left(\Phi_i-\Phi_{i+\mathrm di}\right)+\dot\Phi\,\mathrm dx\,\mathrm dy\,\mathrm dz
+    \begin{aligned}
+    \rho c\frac{\partial t}{\partial\tau}\mathrm dx\,\mathrm dy\,\mathrm dz&=\sum_{x,y,z}\left(\Phi_i-\Phi_{i+\mathrm di}\right)\\[4pt]
+    &\quad +\dot\Phi\,\mathrm dx\,\mathrm dy\,\mathrm dz
+    \end{aligned}
     $$
 
     两边除以 $\mathrm dx\,\mathrm dy\,\mathrm dz$ 即得导热微分方程。推导依据只有两条：**能量守恒定律和傅里叶定律**（填空原题）。
@@ -903,13 +912,20 @@ $$
     圆柱坐标 $(r,\varphi,z)$：
 
     $$
-    \rho c\frac{\partial t}{\partial\tau}=\frac{1}{r}\frac{\partial}{\partial r}\left(\lambda r\frac{\partial t}{\partial r}\right)+\frac{1}{r^2}\frac{\partial}{\partial\varphi}\left(\lambda\frac{\partial t}{\partial\varphi}\right)+\frac{\partial}{\partial z}\left(\lambda\frac{\partial t}{\partial z}\right)+\dot\Phi
+    \begin{aligned}
+    &\rho c\frac{\partial t}{\partial\tau}  =\frac{1}{r}\frac{\partial}{\partial r}\left(\lambda r\frac{\partial t}{\partial r}\right)\\[4pt]
+    &\quad +\frac{1}{r^2}\frac{\partial}{\partial\varphi}\left(\lambda\frac{\partial t}{\partial\varphi}\right) +\frac{\partial}{\partial z}\left(\lambda\frac{\partial t}{\partial z}\right) +\dot\Phi
+    \end{aligned}
     $$
 
     球坐标 $(r,\theta,\varphi)$：
 
     $$
-    \rho c\frac{\partial t}{\partial\tau}=\frac{1}{r^2}\frac{\partial}{\partial r}\left(\lambda r^2\frac{\partial t}{\partial r}\right)+\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\lambda\sin\theta\frac{\partial t}{\partial\theta}\right)+\frac{1}{r^2\sin^2\theta}\frac{\partial}{\partial\varphi}\left(\lambda\frac{\partial t}{\partial\varphi}\right)+\dot\Phi
+    \begin{aligned}
+    \rho c\frac{\partial t}{\partial\tau}&=\frac{1}{r^2}\frac{\partial}{\partial r}\left(\lambda r^2\frac{\partial t}{\partial r}\right)\\[4pt]
+    &\quad +\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\lambda\sin\theta\frac{\partial t}{\partial\theta}\right)\\[4pt]
+    &\quad +\frac{1}{r^2\sin^2\theta}\frac{\partial}{\partial\varphi}\left(\lambda\frac{\partial t}{\partial\varphi}\right) +\dot\Phi
+    \end{aligned}
     $$
 
 ??? example "题 2-2｜推导导热微分方程依据的基本定律（华中科大 2005 考研）"
@@ -961,7 +977,10 @@ $$
     能量微分方程是在固体导热微分方程的基础上，考虑宏观流动造成的影响，通过集中参数法分析，可得到如下能量微分方程：
 
     $$
-    \frac{\mathrm{d}t}{\mathrm{d}\tau}=\frac{\partial t}{\partial\tau}+u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}=a\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}\right)
+    \begin{aligned}
+    \frac{\mathrm{d}t}{\mathrm{d}\tau}&=\frac{\partial t}{\partial\tau} +u\frac{\partial t}{\partial x} +v\frac{\partial t}{\partial y}\\[4pt]
+    &=a\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}\right)
+    \end{aligned}
     $$
 
     对比上面两条方程可知，当 $u=0$、$v=0$ 时，即对于静止流体问题，两条方程可以相互转化。
@@ -1096,7 +1115,10 @@ $$
     同材料、同厚度、平壁面积取圆筒**内**表面积时，圆筒壁的热阻**更小**。因为 $\ln(1+x)<x$：
 
     $$
-    R_{\text{筒}}=\frac{\ln\left(1+\frac{2\delta}{d_1}\right)}{2\pi\lambda l}<\frac{2\delta/d_1}{2\pi\lambda l}=\frac{\delta}{\lambda\,\pi d_1l}=R_{\text{平}}
+    \begin{aligned}
+    R_{\text{筒}}&=\frac{\ln\left(1+\frac{2\delta}{d_1}\right)}{2\pi\lambda l} <\frac{2\delta/d_1}{2\pi\lambda l}\\[4pt]
+    &=\frac{\delta}{\lambda\,\pi d_1l} =R_{\text{平}}
+    \end{aligned}
     $$
 
     圆筒外侧的导热面积比内表面大，热量越走越宽。不少参考书这道选择题的答案给错了，见下面的题 2-41。
@@ -1113,7 +1135,10 @@ $$
 
     $$
     \begin{gathered}
-    q=\frac{T_{s,i}-T_{s,o}}{R}=\frac{580\ \mathrm{K}}{L_A/k_A+L_C/k_C+L_B/\lambda_B}\\[4pt]
+    \begin{aligned}
+    q&=\frac{T_{s,i}-T_{s,o}}{R}\\[4pt]
+    &=\frac{580\ \mathrm{K}}{L_A/k_A+L_C/k_C+L_B/\lambda_B}
+    \end{aligned}\\[4pt]
     \Rightarrow\ \lambda_B=1.53\ \mathrm{W/(m\cdot K)}
     \end{gathered}
     $$
@@ -1167,7 +1192,11 @@ $$
     - 圆管外侧换热热阻：$R_{h_2}=\dfrac{1}{\pi d_2h_2l}=\dfrac{1}{\pi\times0.058\times100}=5.49\times10^{-2}\ \mathrm{K/W}$
 
     $$
-    \Phi=\frac{t_1-t_2}{R_\Sigma}=\frac{90-20}{6.37\times10^{-4}+4.72\times10^{-4}+5.49\times10^{-2}}=1250\ \mathrm{W}
+    \begin{aligned}
+    \Phi&=\frac{t_1-t_2}{R_\Sigma}\\[4pt]
+    &=\frac{90-20}{(6.37+4.72+549)\times10^{-4}}\\[4pt]
+    &=1250\ \mathrm{W}
+    \end{aligned}
     $$
 
 ??? example "题 2-19｜名词解释：接触热阻（东南 2002 考研）"
@@ -1215,7 +1244,10 @@ $$
     根据傅里叶定律 $q=-\lambda\dfrac{\mathrm{d}T}{\mathrm{d}x}=-\lambda_0(1+bT)\dfrac{\mathrm{d}T}{\mathrm{d}x}$，分离变量，两边积分：$q\displaystyle\int_0^\delta\mathrm{d}x=\int_{T_1}^{T_2}-\lambda_0(1+bT)\,\mathrm{d}T$，
 
     $$
-    q=\frac{\lambda_0}{\delta}\left(T+\frac{b}{2}T^2\right)\bigg|_{T_2}^{T_1}=\frac{\lambda_0}{\delta}(T_1-T_2)\left\{1+\frac{b}{2}(T_1+T_2)\right\}
+    \begin{aligned}
+    q&=\frac{\lambda_0}{\delta}\left(T+\frac{b}{2}T^2\right)\bigg|_{T_2}^{T_1}\\[4pt]
+    &=\frac{\lambda_0}{\delta}(T_1-T_2)\left\{1+\frac{b}{2}(T_1+T_2)\right\}
+    \end{aligned}
     $$
 
 ??? example "题 2-61｜由温度曲线的凹凸判断导热系数随温度的变化（中科大 2000 考研，题号推定）"
@@ -1306,17 +1338,28 @@ $$
     (1)(2) $\dfrac{\mathrm{d}^2t}{\mathrm{d}x^2}+\dfrac{\dot\Phi}{\lambda}=0$，边界 $x=0,\ t=t_{w1}$；$x=\delta,\ t=t_{w2}$。通解 $t=-\dfrac{\dot\Phi}{2\lambda}x^2+c_1x+c_2$，可得 $c_2=t_{w1}$，$c_1=\dfrac{t_{w2}-t_{w1}+\frac{\dot\Phi}{2\lambda}\delta^2}{\delta}$，所以
 
     $$
-    t=-\frac{\dot\Phi}{2\lambda}x^2+\left[\frac{t_{w2}-t_{w1}+\frac{\dot\Phi}{2\lambda}\delta^2}{\delta}\right]x+t_{w1}
+    \begin{aligned}
+    t&=-\frac{\dot\Phi}{2\lambda}x^2 +\left[\frac{t_{w2}-t_{w1}+\frac{\dot\Phi}{2\lambda}\delta^2}{\delta}\right]x\\[4pt]
+    &\quad +t_{w1}
+    \end{aligned}
     $$
 
     (3) 令 $\dfrac{\mathrm{d}t}{\mathrm{d}x}=0$ 得最高温度点位置：
 
     $$
-    x_{\max}=\frac{\lambda}{\dot\Phi}\cdot\frac{t_{w2}-t_{w1}+\frac{\dot\Phi}{2\lambda}\delta^2}{\delta}=\frac{0.96}{200}\times\frac{24-36+\frac{200}{2\times0.96}\times0.48^2}{0.48}=0.12\ \mathrm{m}
+    \begin{aligned}
+    &x_{\max}  =\frac{\lambda}{\dot\Phi}\cdot\frac{t_{w2}-t_{w1}+\frac{\dot\Phi}{2\lambda}\delta^2}{\delta}\\[4pt]
+    &\quad =\frac{0.96}{200}\times\frac{24-36+\frac{200}{2\times0.96}\times0.48^2}{0.48}\\[4pt]
+    &\quad =0.12\ \mathrm{m}
+    \end{aligned}
     $$
 
     $$
-    t_{\max}=-\frac{200}{2\times0.96}\times0.12^2+\frac{24-36+\frac{200}{2\times0.96}\times0.48^2}{0.48}\times0.12+36=37.5\,^\circ\mathrm{C}
+    \begin{aligned}
+    &t_{\max}  =-\frac{200}{2\times0.96}\times0.12^2\\[4pt]
+    &\quad +\frac{24-36+\frac{200}{2\times0.96}\times0.48^2}{0.48}\times0.12\\[4pt]
+    &\quad +36 =37.5\,^\circ\mathrm{C}
+    \end{aligned}
     $$
 
     所以壁内最高温度点位置为 $x=0.12\ \mathrm{m}$，最高温度为 $t_{\max}=37.5\,^\circ\mathrm{C}$。
@@ -1430,7 +1473,10 @@ $$
     **④ 散热量。** 稳态时肋片散掉的热量全部从肋根导入：
 
     $$
-    \Phi=-\lambda A_c\left(\frac{\mathrm d\theta}{\mathrm dx}\right)_{x=0}=\sqrt{hP\lambda A_c}\;\theta_0\,\mathrm{th}(mH)
+    \begin{aligned}
+    \Phi&=-\lambda A_c\left(\frac{\mathrm d\theta}{\mathrm dx}\right)_{x=0}\\[4pt]
+    &=\sqrt{hP\lambda A_c}\;\theta_0\,\mathrm{th}(mH)
+    \end{aligned}
     $$
 
     肋端也散热时，用**假想肋高** $H'=H+\dfrac{\delta}{2}$（$\delta$ 为肋厚）代替 $H$，仍按肋端绝热计算。
@@ -1519,7 +1565,11 @@ $$
     取微元段 $\mathrm{d}x$。导入热 $\Phi_x=-\lambda(t)A(x)\dfrac{\mathrm{d}t}{\mathrm{d}x}$，导出热
 
     $$
-    \Phi_{x+\mathrm{d}x}=-\left[\lambda(t)+\frac{\partial\lambda}{\partial t}\mathrm{d}t\right]\left[A(x)+\frac{\partial A}{\partial x}\mathrm{d}x\right]\frac{\mathrm{d}}{\mathrm{d}x}\left(t+\frac{\partial t}{\partial x}\mathrm{d}x\right)
+    \begin{aligned}
+    \Phi_{x+\mathrm{d}x}&=-\left[\lambda(t)+\frac{\partial\lambda}{\partial t}\mathrm{d}t\right]\\[4pt]
+    &\quad\times\left[A(x)+\frac{\partial A}{\partial x}\mathrm{d}x\right]\\[4pt]
+    &\quad\times\frac{\mathrm{d}}{\mathrm{d}x}\left(t+\frac{\partial t}{\partial x}\mathrm{d}x\right)
+    \end{aligned}
     $$
 
     内热源生成热 $\Phi_r=\dot\Phi A(x)\,\mathrm{d}x$，表面换热量 $\Phi_s=P\,\mathrm{d}x\,h(t-t_\infty)$。由能量守恒，热平衡方程为
@@ -1572,7 +1622,10 @@ $$
     对上式求导：$\dfrac{\mathrm{d}\theta}{\mathrm{d}x}=m\theta_2\dfrac{\mathrm{ch}(mx)}{\mathrm{sh}(mL)}-m\theta_1\dfrac{\mathrm{ch}[m(L-x)]}{\mathrm{sh}(mL)}$。根据导热基本定律以及能量守恒可知，板的散热量为（从 $x=0$ 处进入、$x=L$ 处导出，两者之差即散到流体的热量）：
 
     $$
-    \Phi=\lambda A\left(\frac{\mathrm{d}\theta}{\mathrm{d}x}\bigg|_{x=L}-\frac{\mathrm{d}\theta}{\mathrm{d}x}\bigg|_{x=0}\right)=\lambda Am(\theta_1+\theta_2)\frac{\mathrm{ch}(mL)-1}{\mathrm{sh}(mL)}
+    \begin{aligned}
+    \Phi&=\lambda A\left(\frac{\mathrm{d}\theta}{\mathrm{d}x}\bigg|_{x=L}-\frac{\mathrm{d}\theta}{\mathrm{d}x}\bigg|_{x=0}\right)\\[4pt]
+    &=\lambda Am(\theta_1+\theta_2)\frac{\mathrm{ch}(mL)-1}{\mathrm{sh}(mL)}
+    \end{aligned}
     $$
 
 ??? example "题 2-24｜两端定温、水平放置铝板的温度分布（东南 2000 考研）"
@@ -1598,7 +1651,10 @@ $$
     $$
     \begin{gathered}
     \Phi_s=hP\,\mathrm{d}x\,(t-t_\infty)-q_rP\,\mathrm{d}x,\\[4pt]
-    \dot\Phi=\frac{-\Phi_s}{A_c\,\mathrm{d}x}=\frac{-hP(t-t_\infty)+q_rP}{A_c}=-\frac{hP}{A_c}\left(t-t_\infty-\frac{q_r}{h}\right)
+    \begin{aligned}
+    \dot\Phi&=\frac{-\Phi_s}{A_c\,\mathrm{d}x} =\frac{-hP(t-t_\infty)+q_rP}{A_c}\\[4pt]
+    &=-\frac{hP}{A_c}\left(t-t_\infty-\frac{q_r}{h}\right)
+    \end{aligned}
     \end{gathered}
     $$
 
@@ -1611,7 +1667,10 @@ $$
     为使该式成为齐次方程，定义 $\theta=t-t_\infty-\dfrac{q_r}{h}$，$m^2=\dfrac{hP}{\lambda A_c}$，于是 $\dfrac{\mathrm{d}^2\theta}{\mathrm{d}x^2}=m^2\theta$；边界 $x=0,\ \theta=\theta_0=t_0-t_\infty-\dfrac{q_r}{h}$；$x=\dfrac{s}{2},\ \dfrac{\mathrm{d}\theta}{\mathrm{d}x}=0$。通解 $\theta=c_1e^{mx}+c_2e^{-mx}$，解出
 
     $$
-    \theta=\theta_0\frac{\mathrm{ch}[m(x-H)]}{\mathrm{ch}(mH)}\ \Big|_{H=s/2}=\theta_0\frac{\mathrm{ch}\left[m\left(x-\frac{s}{2}\right)\right]}{\mathrm{ch}\left(m\frac{s}{2}\right)}
+    \begin{aligned}
+    \theta&=\theta_0\frac{\mathrm{ch}[m(x-H)]}{\mathrm{ch}(mH)}\ \Big|_{H=s/2}\\[4pt]
+    &=\theta_0\frac{\mathrm{ch}\left[m\left(x-\frac{s}{2}\right)\right]}{\mathrm{ch}\left(m\frac{s}{2}\right)}
+    \end{aligned}
     $$
 
     **讨论**：与前面分析的等截面直肋的不同在于增加了表面的辐射吸热量，但引入过余温度使方程齐次化后，得到完全相同的数学描写，可见过余温度概念的重要性。另外，由于对称性，本例中肋片顶端绝热是严格的条件，而不是近似的假设。
@@ -1687,7 +1746,10 @@ $$
     $$
     \begin{gathered}
     t_H-t_f=\frac{t_0-t_f}{\mathrm{ch}(mH)},\\[4pt]
-    m=\sqrt{\frac{hP}{\lambda A_c}}=\sqrt{\frac{h}{\lambda\delta}}\quad(P=\pi d,\ A_c=\pi d\delta)
+    \begin{aligned}
+    m&=\sqrt{\frac{hP}{\lambda A_c}}\\[4pt]
+    &=\sqrt{\frac{h}{\lambda\delta}} \ (P=\pi d,\ A_c=\pi d\delta)
+    \end{aligned}
     \end{gathered}
     $$
 
@@ -1833,8 +1895,11 @@ $$
 
     $$
     \begin{gathered}
-    \frac{hA}{\rho cV}\tau=\frac{h\,(V/A)}{\lambda}\cdot\frac{a\tau}{(V/A)^2}=Bi_V\cdot Fo_V\\[4pt]
-    \Rightarrow\  \frac{\theta}{\theta_0}=\exp\left(-Bi_V\,Fo_V\right)
+    \begin{aligned}
+    \frac{hA}{\rho cV}\tau&=\frac{h\,(V/A)}{\lambda}\cdot\frac{a\tau}{(V/A)^2}\\[4pt]
+    &=Bi_V\cdot Fo_V
+    \end{aligned}\\[4pt]
+    \Rightarrow\ \frac{\theta}{\theta_0}=\exp\left(-Bi_V\,Fo_V\right)
     \end{gathered}
     $$
 
@@ -1846,7 +1911,11 @@ $$
     从 $0$ 到 $\tau$ 交换的总热量：
 
     $$
-    Q_\tau=\int_0^{\tau}\Phi\,\mathrm d\tau=\rho cV\theta_0\left[1-\exp\left(-\frac{hA}{\rho cV}\tau\right)\right]=\rho cV\,(t_0-t)
+    \begin{aligned}
+    Q_\tau&=\int_0^{\tau}\Phi\,\mathrm d\tau\\[4pt]
+    &=\rho cV\theta_0\left[1-\exp\left(-\frac{hA}{\rho cV}\tau\right)\right]\\[4pt]
+    &=\rho cV\,(t_0-t)
+    \end{aligned}
     $$
 
     最后一个等号就是物体热力学能的变化量，加热、冷却都适用。
@@ -1878,7 +1947,10 @@ $$
     **③ 时间常数**：
 
     $$
-    \tau_c=\frac{\rho c}{h}\cdot\frac VA=\frac{7800\times460\times0.00167}{50}\approx120\ \mathrm s.
+    \begin{aligned}
+    \tau_c&=\frac{\rho c}{h}\cdot\frac VA =\frac{7800\times460\times0.00167}{50}\\[4pt]
+    &\approx120\ \mathrm s.
+    \end{aligned}
     $$
 
     **④ 代入指数式**：过余温度从 $400-20=380$ 降到 $60-20=40$ ℃，
@@ -1898,7 +1970,10 @@ $$
     集总参数法：$\dfrac{\theta}{\theta_0}=\exp\left(-\dfrac{\alpha A_s}{\rho cV}\tau\right)=\dfrac{t-t_f}{t_0-t_f}$，所以
 
     $$
-    t=t_f+(t_0-t_f)\exp\left(-\frac{\alpha A_s}{\rho cV}\tau\right)=f(\tau)
+    \begin{aligned}
+    t&=t_f +(t_0-t_f)\exp\left(-\frac{\alpha A_s}{\rho cV}\tau\right)\\[4pt]
+    &=f(\tau)
+    \end{aligned}
     $$
 
 ??? example "题 3-9｜集总参数法的适用条件与理由（北科大 2007 考研）"
@@ -1933,12 +2008,16 @@ $$
     $$
     \begin{gathered}
     \frac{\theta}{\theta_0}=e^{-\frac{hA}{\rho cV}\tau}\\[4pt]
-    \Rightarrow\ \frac{100-20}{500-20}=\exp\left(-\frac{78}{7701\times460}\cdot\frac{3}{1.5\times10^{-3}}\tau\right)
+    \Rightarrow\ \frac{100-20}{500-20}=e^{-C\tau},\\[4pt]
+    C=\frac{78}{7701\times460}\cdot\frac{3}{1.5\times10^{-3}}
     \end{gathered}
     $$
 
     $$
-    \tau=\ln\frac{480}{80}\times\frac{1.5\times10^{-3}}{3}\times\frac{7701\times460}{78}=40.7\ \mathrm{s}
+    \begin{aligned}
+    \tau&=\ln\frac{480}{80}\times\frac{1.5\times10^{-3}}{3}\\[4pt]
+    &\quad\times\frac{7701\times460}{78}=40.7\ \mathrm{s}
+    \end{aligned}
     $$
 
 ??? example "题 3-14｜铜球在水中冷却：时间常数与降温时间（上交 2001 考研）"
@@ -1962,13 +2041,19 @@ $$
     先检验是否可用集中参数法：
 
     $$
-    Bi=\frac{hR}{\lambda}=\frac{100\times0.1/2}{51.2}=0.098<0.1
+    \begin{aligned}
+    Bi&=\frac{hR}{\lambda} =\frac{100\times0.1/2}{51.2} =0.098\\[4pt]
+    &<0.1
+    \end{aligned}
     $$
 
     可以采用集中参数法。时间常数（长圆柱，$V/A$：$2\pi d^2\ll\pi dl$ 忽略端面）：
 
     $$
-    \tau_c=\frac{\rho cV}{hA}=\frac{\rho c}{h}\cdot\frac{\frac\pi4d^2l}{2\pi d^2+\pi dl}\approx\frac{\rho c}{h}\cdot\frac d4=1059.3\ \mathrm s
+    \begin{aligned}
+    \tau_c&=\frac{\rho cV}{hA} =\frac{\rho c}{h}\cdot\frac{\frac\pi4d^2l}{2\pi d^2+\pi dl}\\[4pt]
+    &\approx\frac{\rho c}{h}\cdot\frac d4 =1059.3\ \mathrm s
+    \end{aligned}
     $$
 
     由集中参数法温度场的分析解 $\dfrac{t-t_\infty}{t_0-t_\infty}=\exp\left(-\dfrac{\tau}{\tau_c}\right)$，代入 $t_0=300\ \mathrm K$、$t=800\ \mathrm K$、$t_\infty=1200\ \mathrm K$：$\dfrac{800-1200}{300-1200}=\exp\left(-\dfrac{\tau}{\tau_c}\right)$，得 $\tau=859.02\ \mathrm s=14.3\ \mathrm{min}$。
@@ -1989,7 +2074,10 @@ $$
     (3) 热平衡时 $\tau'\to\infty$，$\phi=0$（或 $\Phi_s=0$：$h_1(t_0-t)+h_2(t_1-t)=0$），
 
     $$
-    t=\frac{h_1t_0+h_2t_1}{h_1+h_2}=\frac{200\times100+40\times20}{240}\approx86.7\,^\circ\mathrm{C}
+    \begin{aligned}
+    t&=\frac{h_1t_0+h_2t_1}{h_1+h_2}\\[4pt]
+    &=\frac{200\times100+40\times20}{240} \approx86.7\,^\circ\mathrm{C}
+    \end{aligned}
     $$
 
     （原笔记写作 85℃，是取整，精确值约 86.7℃。）
@@ -2001,7 +2089,10 @@ $$
 
     $$
     \begin{gathered}
-    \frac{\mathrm{d}T}{\mathrm{d}\tau}=-\frac{\sigma A\left(T^4-T_\infty^4\right)+hA(T-T_\infty)}{\rho cV},\\[4pt]
+    \begin{aligned}
+    &\frac{\mathrm{d}T}{\mathrm{d}\tau} \\[4pt]
+    &\quad =-\frac{\sigma A\left(T^4-T_\infty^4\right)+hA(T-T_\infty)}{\rho cV},
+    \end{aligned}\\[4pt]
     \tau=0,\ T=T_0;\ \tau\to\infty,\ T\to T_\infty
     \end{gathered}
     $$
@@ -2012,19 +2103,31 @@ $$
     对于可以忽略内阻、温度与空间坐标无关的物体，利用集中参数法可得导热微分方程式 $\dfrac{\mathrm{d}T}{\mathrm{d}\tau}=\dfrac{\dot\Phi}{\rho c}$，其中 $\dot\Phi$ 为广义内热源。考虑铝滴表面换热与表面辐射换热，可得下热平衡方程式：
 
     $$
-    -\dot\Phi V=Ah(T_1-T_\infty)+A\varepsilon\sigma\left(T_1^4-T_\infty^4\right)
+    \begin{aligned}
+    -\dot\Phi V&=Ah(T_1-T_\infty)\\[4pt]
+    &\quad +A\varepsilon\sigma\left(T_1^4-T_\infty^4\right)
+    \end{aligned}
     $$
 
     由此可得下落铝滴的冷却速率为：
 
     $$
-    \frac{\mathrm{d}T}{\mathrm{d}\tau}\bigg|_{\tau=0}=-\frac{A}{V}\cdot\frac{1}{\rho c_p}\left[h(T_1-T_\infty)+\varepsilon\sigma\left(T_1^4-T_\infty^4\right)\right]=-\frac{6}{d\rho c_p}\left[h(T_1-T_\infty)+\varepsilon\sigma\left(T_1^4-T_\infty^4\right)\right]
+    \begin{aligned}
+    \frac{\mathrm{d}T}{\mathrm{d}\tau}\bigg|_{\tau=0}&=-\frac{A}{V}\cdot\frac{1}{\rho c_p}\Big[h(T_1-T_\infty)\\[4pt]
+    &\qquad+\varepsilon\sigma\left(T_1^4-T_\infty^4\right)\Big]\\[4pt]
+    &=-\frac{6}{d\rho c_p}\Big[h(T_1-T_\infty)\\[4pt]
+    &\qquad+\varepsilon\sigma\left(T_1^4-T_\infty^4\right)\Big]
+    \end{aligned}
     $$
 
     根据已知条件可知空气外掠球体的雷诺数为 $Re=\dfrac{ud}{\nu}=\dfrac{1\times0.5\times10^{-3}}{117.3\times10^{-6}}=4.2626$，由对流换热规律
 
     $$
-    Nu=2+\left(0.4\times4.2626^{0.5}+0.06\times4.2626^{0.667}\right)\times0.7^{0.4}=2.8529
+    \begin{aligned}
+    Nu&=2+\big(0.4\times4.2626^{0.5}\\[4pt]
+    &\quad+0.06\times4.2626^{0.667}\big)\times0.7^{0.4}\\[4pt]
+    &=2.8529
+    \end{aligned}
     $$
 
     （原书解答到此截断。补算：$h=Nu\dfrac{\lambda}{d}=2.8529\times\dfrac{0.067}{0.5\times10^{-3}}\approx382\ \mathrm{W/(m^2\cdot K)}$，$\dfrac{\mathrm{d}T}{\mathrm{d}\tau}\Big|_{\tau=0}\approx-\dfrac{6}{0.5\times10^{-3}\times2100\times1100}\left[382\times1400+0.2\times5.67\times10^{-8}\times(1700^4-300^4)\right]\approx-3.3\times10^3\ \mathrm{K/s}$。）
@@ -2271,19 +2374,36 @@ $$
     **平直边界节点**（半个元体，右侧为对流边界）：
 
     $$
-    \lambda\Delta y\frac{t_{m-1,n}-t_{m,n}}{\Delta x}+\lambda\frac{\Delta x}{2}\frac{t_{m,n+1}-t_{m,n}}{\Delta y}+\lambda\frac{\Delta x}{2}\frac{t_{m,n-1}-t_{m,n}}{\Delta y}+h\Delta y\,(t_f-t_{m,n})+\dot\Phi\frac{\Delta x\Delta y}{2}=0
+    \begin{aligned}
+    &\lambda\Delta y\frac{t_{m-1,n}-t_{m,n}}{\Delta x} \\[4pt]
+    &\quad +\lambda\frac{\Delta x}{2}\frac{t_{m,n+1}-t_{m,n}}{\Delta y}\\[4pt]
+    &\quad +\lambda\frac{\Delta x}{2}\frac{t_{m,n-1}-t_{m,n}}{\Delta y}\\[4pt]
+    &\quad +h\Delta y\,(t_f-t_{m,n}) +\dot\Phi\frac{\Delta x\Delta y}{2} =0
+    \end{aligned}
     $$
 
     **外角点**（1/4 个元体，两条边都是对流边界）：
 
     $$
-    \lambda\frac{\Delta y}{2}\frac{t_{m-1,n}-t_{m,n}}{\Delta x}+\lambda\frac{\Delta x}{2}\frac{t_{m,n-1}-t_{m,n}}{\Delta y}+h\frac{\Delta x+\Delta y}{2}(t_f-t_{m,n})+\dot\Phi\frac{\Delta x\Delta y}{4}=0
+    \begin{aligned}
+    &\lambda\frac{\Delta y}{2}\frac{t_{m-1,n}-t_{m,n}}{\Delta x} \\[4pt]
+    &\quad +\lambda\frac{\Delta x}{2}\frac{t_{m,n-1}-t_{m,n}}{\Delta y}\\[4pt]
+    &\quad +h\frac{\Delta x+\Delta y}{2}(t_f-t_{m,n}) +\dot\Phi\frac{\Delta x\Delta y}{4}\\[4pt]
+    &\quad =0
+    \end{aligned}
     $$
 
     **内角点**（3/4 个元体，两条半边是对流边界）：
 
     $$
-    \lambda\Delta y\frac{t_{m-1,n}-t_{m,n}}{\Delta x}+\lambda\Delta x\frac{t_{m,n+1}-t_{m,n}}{\Delta y}+\lambda\frac{\Delta y}{2}\frac{t_{m+1,n}-t_{m,n}}{\Delta x}+\lambda\frac{\Delta x}{2}\frac{t_{m,n-1}-t_{m,n}}{\Delta y}+h\frac{\Delta x+\Delta y}{2}(t_f-t_{m,n})+\frac34\dot\Phi\Delta x\Delta y=0
+    \begin{aligned}
+    &\lambda\Delta y\frac{t_{m-1,n}-t_{m,n}}{\Delta x} \\[4pt]
+    &\quad +\lambda\Delta x\frac{t_{m,n+1}-t_{m,n}}{\Delta y}\\[4pt]
+    &\quad +\lambda\frac{\Delta y}{2}\frac{t_{m+1,n}-t_{m,n}}{\Delta x}\\[4pt]
+    &\quad +\lambda\frac{\Delta x}{2}\frac{t_{m,n-1}-t_{m,n}}{\Delta y}\\[4pt]
+    &\quad +h\frac{\Delta x+\Delta y}{2}(t_f-t_{m,n})\\[4pt]
+    &\quad +\frac34\dot\Phi\Delta x\Delta y =0
+    \end{aligned}
     $$
 
     边界是绝热或给定热流时，把对流项换成 $0$ 或 $q_w\times$ 边界长度即可。$\Delta x=\Delta y$ 时对流项会出现 $\dfrac{h\Delta x}{\lambda}$，叫**网格毕渥数** $Bi_\Delta$。
@@ -2294,13 +2414,20 @@ $$
     **内部节点 $m$**（侧面对流）：
 
     $$
-    \lambda A_c\frac{t_{m-1}-t_m}{\Delta x}+\lambda A_c\frac{t_{m+1}-t_m}{\Delta x}+hP\Delta x\,(t_\infty-t_m)=0
+    \begin{aligned}
+    &\lambda A_c\frac{t_{m-1}-t_m}{\Delta x} \\[4pt]
+    &\quad +\lambda A_c\frac{t_{m+1}-t_m}{\Delta x} +hP\Delta x\,(t_\infty-t_m)\\[4pt]
+    &\quad =0
+    \end{aligned}
     $$
 
     **肋端节点 $M$**（半个元体，侧面和端面都对流）：
 
     $$
-    \lambda A_c\frac{t_{M-1}-t_M}{\Delta x}+h\left(P\frac{\Delta x}{2}+A_c\right)(t_\infty-t_M)=0
+    \begin{aligned}
+    &\lambda A_c\frac{t_{M-1}-t_M}{\Delta x} \\[4pt]
+    &\quad +h\left(P\frac{\Delta x}{2}+A_c\right)(t_\infty-t_M) =0
+    \end{aligned}
     $$
 
 ??? example "题 4-1｜有内热源的内角点节点方程（西交 2005 考研）"
@@ -2309,7 +2436,12 @@ $$
     节点 0 位于内角顶（代表 $3/4$ 个元体，下侧、右侧外边界为对流 $h,t_\infty$）。取导入为正，各邻点导入的热量、对流换热量与内热源之和为零：
 
     $$
-    \lambda\Delta y\frac{t_1-t_0}{\Delta x}+\lambda\frac{\Delta x}{2}\frac{t_4-t_0}{\Delta y}+\lambda\frac{\Delta y}{2}\frac{t_2-t_0}{\Delta x}+\lambda\Delta x\frac{t_3-t_0}{\Delta y}+h\frac{\Delta x+\Delta y}{2}(t_\infty-t_0)+\frac34\dot\Phi\Delta x\Delta y=0
+    \begin{aligned}
+    &\lambda\Delta y\frac{t_1-t_0}{\Delta x}  +\lambda\frac{\Delta x}{2}\frac{t_4-t_0}{\Delta y}\\[4pt]
+    &\quad +\lambda\frac{\Delta y}{2}\frac{t_2-t_0}{\Delta x} +\lambda\Delta x\frac{t_3-t_0}{\Delta y}\\[4pt]
+    &\quad +h\frac{\Delta x+\Delta y}{2}(t_\infty-t_0) +\frac34\dot\Phi\Delta x\Delta y\\[4pt]
+    &\quad =0
+    \end{aligned}
     $$
 
 ??? example "题 4-4｜内角点（3/4 元体）的节点方程（九校联考 2002 考研）"
@@ -2318,8 +2450,13 @@ $$
     如图 4-14 所示，0 单元为内部角点，代表 $3/4$ 个元体：
 
     $$
-    \left(-\lambda\Delta y\frac{t_0-t_1}{\Delta x}\right)+\left(-\lambda\frac{\Delta x}{2}\frac{t_0-t_4}{\Delta y}\right)+\dot\Phi\cdot\frac34\Delta x\Delta y+h(t_\infty-t_0)\frac{\Delta x+\Delta y}{2}
-    =\left(-\lambda\Delta x\frac{t_3-t_0}{\Delta y}\right)+\left(-\lambda\frac{\Delta y}{2}\frac{t_2-t_0}{\Delta x}\right)
+    \begin{aligned}
+    &\left(-\lambda\Delta y\frac{t_0-t_1}{\Delta x}\right)  +\left(-\lambda\frac{\Delta x}{2}\frac{t_0-t_4}{\Delta y}\right)\\[4pt]
+    &\quad +\dot\Phi\cdot\frac34\Delta x\Delta y\\[4pt]
+    &\quad +h(t_\infty-t_0)\frac{\Delta x+\Delta y}{2}\\[4pt]
+    &\quad =\left(-\lambda\Delta x\frac{t_3-t_0}{\Delta y}\right)\\[4pt]
+    &\quad +\left(-\lambda\frac{\Delta y}{2}\frac{t_2-t_0}{\Delta x}\right)
+    \end{aligned}
     $$
 
 ??? example "题 4-2｜两种材料交界处的边界节点（上交 2001 考研）"
@@ -2328,7 +2465,12 @@ $$
     节点 2 在顶部边界上，左半元体为材料 $A$，右半元体为材料 $B$：
 
     $$
-    \lambda_A\frac{\Delta y}{2}\frac{t_1-t_2}{\Delta x}+(\lambda_A+\lambda_B)\frac{\Delta x}{2}\frac{t_5-t_2}{\Delta y}+\lambda_B\frac{\Delta y}{2}\frac{t_3-t_2}{\Delta x}+h\Delta x\,(t_f-t_2)=0
+    \begin{aligned}
+    &\lambda_A\frac{\Delta y}{2}\frac{t_1-t_2}{\Delta x} \\[4pt]
+    &\quad +(\lambda_A+\lambda_B)\frac{\Delta x}{2}\frac{t_5-t_2}{\Delta y}\\[4pt]
+    &\quad +\lambda_B\frac{\Delta y}{2}\frac{t_3-t_2}{\Delta x} +h\Delta x\,(t_f-t_2)\\[4pt]
+    &\quad =0
+    \end{aligned}
     $$
 
 ??? example "题 4-3｜顶面对流加辐射、侧面绝热的角点（上交 2000 考研）"
@@ -2337,7 +2479,12 @@ $$
     取图 4-12 的灰色单元，有热传导、对流换热和热辐射，并且考虑内热源，得到的热平衡方程式：$\Phi_{\text{内}}+\Phi_{\text{热传导}}+\Phi_{\text{对流}}+\Phi_{\text{辐射}}=0$，即
 
     $$
-    h\frac{\Delta x}{2}(t_f-t_{i,j})+q_r\frac{\Delta x}{2}+\left(-\lambda\frac{\Delta y}{2}\frac{t_{i,j}-t_{i-1,j}}{\Delta x}\right)+\left(-\lambda\frac{\Delta x}{2}\frac{t_{i,j}-t_{i,j-1}}{\Delta y}\right)+\dot\Phi\frac{\Delta x\Delta y}{4}=0
+    \begin{aligned}
+    &h\frac{\Delta x}{2}(t_f-t_{i,j})  +q_r\frac{\Delta x}{2}\\[4pt]
+    &\quad +\left(-\lambda\frac{\Delta y}{2}\frac{t_{i,j}-t_{i-1,j}}{\Delta x}\right)\\[4pt]
+    &\quad +\left(-\lambda\frac{\Delta x}{2}\frac{t_{i,j}-t_{i,j-1}}{\Delta y}\right) +\dot\Phi\frac{\Delta x\Delta y}{4}\\[4pt]
+    &\quad =0
+    \end{aligned}
     $$
 
 ### 代数方程组的迭代解法 { #iteration .exam-skip }
@@ -2365,7 +2512,10 @@ $$
     $$
     \begin{gathered}
     \frac{t_n^{(i+1)}-t_n^{(i)}}{\Delta\tau}=a\frac{t_{n+1}^{(i)}-2t_n^{(i)}+t_{n-1}^{(i)}}{\Delta x^2}\\[4pt]
-    \Rightarrow\  t_n^{(i+1)}=Fo_\Delta\left(t_{n+1}^{(i)}+t_{n-1}^{(i)}\right)+\left(1-2Fo_\Delta\right)t_n^{(i)}
+    \begin{aligned}
+    \Rightarrow\ t_n^{(i+1)}&=Fo_\Delta\left(t_{n+1}^{(i)}+t_{n-1}^{(i)}\right)\\[4pt]
+    &\quad +\left(1-2Fo_\Delta\right)t_n^{(i)}
+    \end{aligned}
     \end{gathered}
     $$
 
@@ -2382,14 +2532,20 @@ $$
     节点 $N$ 在对流边界上，代表半个元体。热平衡：**元体热力学能增量 = 邻点导入 + 对流传入**，
 
     $$
-    \rho c\frac{\Delta x}{2}\cdot\frac{t_N^{(i+1)}-t_N^{(i)}}{\Delta\tau}=\lambda\frac{t_{N-1}^{(i)}-t_N^{(i)}}{\Delta x}+h\left(t_f-t_N^{(i)}\right)
+    \begin{aligned}
+    \rho c\frac{\Delta x}{2}\cdot\frac{t_N^{(i+1)}-t_N^{(i)}}{\Delta\tau}&=\lambda\frac{t_{N-1}^{(i)}-t_N^{(i)}}{\Delta x}\\[4pt]
+    &\quad +h\left(t_f-t_N^{(i)}\right)
+    \end{aligned}
     $$
 
     整理得
 
     $$
     \begin{gathered}
-    t_N^{(i+1)}=\left(1-2Fo_\Delta Bi_\Delta-2Fo_\Delta\right)t_N^{(i)}+2Fo_\Delta t_{N-1}^{(i)}+2Fo_\Delta Bi_\Delta t_f,\\[4pt]
+    \begin{aligned}
+    t_N^{(i+1)}&=\left(1-2Fo_\Delta Bi_\Delta-2Fo_\Delta\right)t_N^{(i)}\\[4pt]
+    &\quad +2Fo_\Delta t_{N-1}^{(i)} +2Fo_\Delta Bi_\Delta t_f,
+    \end{aligned}\\[4pt]
     Bi_\Delta=\frac{h\Delta x}{\lambda}
     \end{gathered}
     $$
@@ -2411,12 +2567,19 @@ $$
     $Fo=\dfrac{a\Delta\tau}{\Delta x^2}=\dfrac{\lambda\Delta\tau}{\rho c\Delta x^2}$，$Bi=\dfrac{h\Delta x}{\lambda}$。节点 1 代表半个元体，热力学能增量 $\mathrm{d}U=\Phi_\lambda+\Phi_h$：
 
     $$
-    \rho c\frac{\Delta x}{2}\frac{t_1^{k+1}-t_1^k}{\Delta\tau}=h\left(t_f-t_1^k\right)+\lambda\frac{t_2^k-t_1^k}{\Delta x}
+    \begin{aligned}
+    \rho c\frac{\Delta x}{2}\frac{t_1^{k+1}-t_1^k}{\Delta\tau}&=h\left(t_f-t_1^k\right)\\[4pt]
+    &\quad +\lambda\frac{t_2^k-t_1^k}{\Delta x}
+    \end{aligned}
     $$
 
     $$
-    t_1^{k+1}=t_1^k+\frac{2h\Delta\tau}{\rho c\Delta x}\left(t_f-t_1^k\right)+\frac{2\lambda\Delta\tau}{\rho c\Delta x^2}\left(t_2^k-t_1^k\right)
-    =\left(1-2Bi\,Fo-2Fo\right)t_1^k+2Fo\,t_2^k+2Bi\,Fo\,t_f
+    \begin{aligned}
+    t_1^{k+1}&=t_1^k +\frac{2h\Delta\tau}{\rho c\Delta x}\left(t_f-t_1^k\right)\\[4pt]
+    &\quad +\frac{2\lambda\Delta\tau}{\rho c\Delta x^2}\left(t_2^k-t_1^k\right)\\[4pt]
+    &=\left(1-2Bi\,Fo-2Fo\right)t_1^k +2Fo\,t_2^k\\[4pt]
+    &\quad +2Bi\,Fo\,t_f
+    \end{aligned}
     $$
 
     稳定性条件：$t_1^k$ 前的系数不能为负，$1-2Bi\,Fo-2Fo\ge0$，即
@@ -2503,7 +2666,10 @@ $$
     **动量方程**（纳维–斯托克斯方程，$x$ 方向；$y$ 方向同理）：
 
     $$
-    \rho\left(\frac{\partial u}{\partial\tau}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right)=F_x-\frac{\partial p}{\partial x}+\mu\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\right)
+    \begin{aligned}
+    &\rho\left(\frac{\partial u}{\partial\tau}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right) \\[4pt]
+    &\quad =F_x -\frac{\partial p}{\partial x} +\mu\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\right)
+    \end{aligned}
     $$
 
     **能量方程**（热力学第一定律用于控制容积）：
@@ -2527,7 +2693,10 @@ $$
     完整形式（笔记里 $\mu\frac{\partial t}{\partial x}$ 是印刷错误，应为 $u\frac{\partial t}{\partial x}$；内热源项也补上了 $\rho c_p$）：
 
     $$
-    \frac{\partial t}{\partial\tau}+u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}+w\frac{\partial t}{\partial z}=\frac{\lambda}{\rho c_p}\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}+\frac{\partial^2t}{\partial z^2}\right)+\frac{\dot\Phi}{\rho c_p}
+    \begin{aligned}
+    &\frac{\partial t}{\partial\tau}  +u\frac{\partial t}{\partial x} +v\frac{\partial t}{\partial y} +w\frac{\partial t}{\partial z}\\[4pt]
+    &\quad =\frac{\lambda}{\rho c_p}\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}+\frac{\partial^2t}{\partial z^2}\right) +\frac{\dot\Phi}{\rho c_p}
+    \end{aligned}
     $$
 
     题 5-16（浙大 2005）问 $u\frac{\partial t}{\partial x}+v\frac{\partial t}{\partial y}=a\frac{\partial^2t}{\partial y^2}$ 是什么方程、$a$ 是什么：二维、稳态、无内热源、不可压缩、常物性的对流传热能量守恒（边界层能量）方程，$a$ 为热扩散率。
@@ -2614,7 +2783,10 @@ $$
     **② 判流态**：
 
     $$
-    Re=\frac{5\times0.5}{17.0\times10^{-6}}=1.47\times10^5<5\times10^5
+    \begin{aligned}
+    Re&=\frac{5\times0.5}{17.0\times10^{-6}} =1.47\times10^5\\[4pt]
+    &<5\times10^5
+    \end{aligned}
     $$
 
     是层流，可以用 0.664 的公式。
@@ -2800,23 +2972,35 @@ $\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热�
     **解法一（用平均关联式）**：
 
     $$
-    Re_L=\frac{u_\infty L}{\nu}=\frac{10\times0.2}{16\times10^{-6}}=1.25\times10^5<5\times10^5\ (\text{层流})
+    \begin{aligned}
+    Re_L&=\frac{u_\infty L}{\nu} =\frac{10\times0.2}{16\times10^{-6}}\\[4pt]
+    &=1.25\times10^5 <5\times10^5 \ (\text{层流})
+    \end{aligned}
     $$
 
     $\bar h=2h_x\big|_{x=L}$（即 $Nu_L=0.664Re_L^{1/2}Pr^{1/3}$）$\approx27.84$ W/(m²·℃)，
 
     $$
-    \Phi=\bar h\,(0.02\times0.2)\times(40-20)\approx2.23\ \text{W}
+    \begin{aligned}
+    \Phi&=\bar h\,(0.02\times0.2)\times(40-20)\\[4pt]
+    &\approx2.23\ \text{W}
+    \end{aligned}
     $$
 
     **解法二（对局部公式沿 $x$ 积分）**：
 
     $$
-    h_x=\frac{\lambda}{x}\times0.332\left(\frac{10x}{16\times10^{-6}}\right)^{1/2}\times0.701^{1/3}=6.22\,x^{-1/2}
+    \begin{aligned}
+    h_x&=\frac{\lambda}{x}\times0.332\left(\frac{10x}{16\times10^{-6}}\right)^{1/2}\\[4pt]
+    &\quad\times0.701^{1/3}=6.22\,x^{-1/2}
+    \end{aligned}
     $$
 
     $$
-    \Phi=\int_0^{0.2}0.02\times h_x\times20\,\mathrm dx=2.49\int_0^{0.2}x^{-1/2}\,\mathrm dx=2.23\ \text{W}
+    \begin{aligned}
+    \Phi&=\int_0^{0.2}0.02\times h_x\times20\,\mathrm dx\\[4pt]
+    &=2.49\int_0^{0.2}x^{-1/2}\,\mathrm dx =2.23\ \text{W}
+    \end{aligned}
     $$
 
     两种方法结果一致，这也验证了 $\bar h=2h_x|_{x=L}$。
@@ -2851,8 +3035,15 @@ $\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热�
 
     $$
     \begin{gathered}
-    h=\frac{\lambda}{l}Nu=\frac{2.67\times10^{-2}}{0.4}\times361.2=24.1\ \text{W/(m}^2\cdot\text{K)},\\[4pt]
-    \Phi=hA\Delta t=24.1\times0.4\times1.2\times(35-25)=115.7\ \text{W}
+    \begin{aligned}
+    h&=\frac{\lambda}{l}Nu =\frac{2.67\times10^{-2}}{0.4}\times361.2\\[4pt]
+    &=24.1\ \text{W/(m}^2\cdot\text{K)},
+    \end{aligned}\\[4pt]
+    \begin{aligned}
+    \Phi&=hA\Delta t\\[4pt]
+    &=24.1\times0.4\times1.2\times(35-25)\\[4pt]
+    &=115.7\ \text{W}
+    \end{aligned}
     \end{gathered}
     $$
 
@@ -2965,9 +3156,10 @@ $\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热�
 
     $$
     \begin{aligned}
-    Nu&=0.023\times(2.50\times10^4)^{0.8}\times5.42^{0.4}\\[3pt]
-    &=149\\[3pt]
-    h&=149\times\frac{0.614}{0.02}=4580\ \mathrm{W/(m^2\cdot K)}.
+    Nu&=0.023\times(2.50\times10^4)^{0.8}\\[3pt]
+    &\quad\times5.42^{0.4}=149\\[3pt]
+    h&=149\times\frac{0.614}{0.02}\\[3pt]
+    &=4580\ \mathrm{W/(m^2\cdot K)}.
     \end{aligned}
     $$
 
@@ -2975,8 +3167,10 @@ $\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热�
 
     $$
     \begin{aligned}
-    q_m&=995.6\times1\times\frac{\pi}{4}\times0.02^2=0.313\ \mathrm{kg/s}\\[3pt]
-    \Phi&=0.313\times4180\times20=2.61\times10^4\ \mathrm W.
+    q_m&=995.6\times1\times\frac{\pi}{4}\times0.02^2\\[3pt]
+    &=0.313\ \mathrm{kg/s}\\[3pt]
+    \Phi&=0.313\times4180\times20\\[3pt]
+    &=2.61\times10^4\ \mathrm W.
     \end{aligned}
     $$
 
@@ -3030,7 +3224,10 @@ $\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热�
 
     $$
     \begin{gathered}
-    Re=\frac{ud}{\nu}=\frac{10\times0.02}{1.7\times10^{-5}}=11765>2300\ (\text{湍流}),\\[4pt]
+    \begin{aligned}
+    Re&=\frac{ud}{\nu} =\frac{10\times0.02}{1.7\times10^{-5}} =11765\\[4pt]
+    &>2300 \ (\text{湍流}),
+    \end{aligned}\\[4pt]
     Pr=\frac{\rho c_p\nu}{\lambda}=0.705
     \end{gathered}
     $$
@@ -3046,7 +3243,10 @@ $\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热�
 
     $$
     \begin{gathered}
-    hA\left[t_w-\frac{t_{in}+t_{out}}{2}\right]=c_p\,(t_{out}-t_{in})\,q_m,\\[4pt]
+    \begin{aligned}
+    &hA\left[t_w-\frac{t_{in}+t_{out}}{2}\right] \\[4pt]
+    &\quad =c_p\,(t_{out}-t_{in})\,q_m,
+    \end{aligned}\\[4pt]
     A=\pi dL
     \end{gathered}
     $$
@@ -3062,7 +3262,10 @@ $\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热�
 
     $$
     \begin{gathered}
-    u=\frac{q_m}{\rho\frac{\pi}{4}d^2}=\frac{0.2}{995.6\times\frac{\pi}{4}\times0.012^2}=1.78\ \text{m/s},\\[4pt]
+    \begin{aligned}
+    u&=\frac{q_m}{\rho\frac{\pi}{4}d^2} =\frac{0.2}{995.6\times\frac{\pi}{4}\times0.012^2}\\[4pt]
+    &=1.78\ \text{m/s},
+    \end{aligned}\\[4pt]
     Re_f=\frac{ud}{\nu}=26534>10^4
     \end{gathered}
     $$
@@ -3079,7 +3282,11 @@ $\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热�
     热平衡 $q_mc_p(t_{f2}-t_{f1})=h\pi d\,l\,(t_w-t_f)$（壁温恒定，笔记这里按局部温差 $t_w-t_f$ 取平均，没用对数平均）：
 
     $$
-    l=\frac{q_mc_p(t_{f2}-t_{f1})}{h\pi d\,(t_w-t_f)}=\frac{0.2\times4.174\times10^3\times(33-27)}{8054.6\times\pi\times0.012\times(50-30)}=0.825\ \text{m}
+    \begin{aligned}
+    l&=\frac{q_mc_p(t_{f2}-t_{f1})}{h\pi d\,(t_w-t_f)}\\[4pt]
+    &=\frac{0.2\times4.174\times10^3\times(33-27)}{8054.6\times\pi\times0.012\times(50-30)}\\[4pt]
+    &=0.825\ \text{m}
+    \end{aligned}
     $$
 
     检验：$l/d=68.75>60$，不必修正入口效应。（笔记原式分子印成了 $33-217$，应为 $33-27$；用对数平均温差会略有差别，考试时壁温恒定的题要用对数平均。）
@@ -3093,19 +3300,29 @@ $\nu$ 大说明粘性的影响传得远，速度边界层厚；$a$ 大说明热�
 
     $$
     \begin{gathered}
-    Nu=0.027Re^{0.8}Pr^{1/3}\left(\frac{\eta_f}{\eta_w}\right)^{0.14}=118,\\[4pt]
+    \begin{aligned}
+    Nu&=0.027Re^{0.8}Pr^{1/3}\left(\frac{\eta_f}{\eta_w}\right)^{0.14}\\[4pt]
+    &=118,
+    \end{aligned}\\[4pt]
     h=\frac{Nu\,\lambda_f}{d_e}=3747\ \text{W/(m}^2\cdot\text{K)}
     \end{gathered}
     $$
 
     $$
-    \Phi=q_mc_p(t''-t')=0.857\times4174\times(50-30)=71542\ \text{W}
+    \begin{aligned}
+    \Phi&=q_mc_p(t''-t')\\[4pt]
+    &=0.857\times4174\times(50-30)\\[4pt]
+    &=71542\ \text{W}
+    \end{aligned}
     $$
 
     壁温恒定，用对数平均温差：
 
     $$
-    \Delta t_m=\frac{t''-t'}{\ln\dfrac{t_w-t'}{t_w-t''}}=\frac{50-30}{\ln\dfrac{100-30}{100-50}}=59.4\ ℃
+    \begin{aligned}
+    \Delta t_m&=\frac{t''-t'}{\ln\dfrac{t_w-t'}{t_w-t''}} =\frac{50-30}{\ln\dfrac{100-30}{100-50}}\\[4pt]
+    &=59.4\ ℃
+    \end{aligned}
     $$
 
     由 $\Phi=h\pi d\,L\,\Delta t_m$（传热面是内管外表面，$d=0.04$ m）得 $L\approx2.5$ m（笔记写 2.532 m，按上面数字算得 2.556 m，差别来自取整）。出口截面局部热流密度 $q=h(t_w-t'')=3747\times(100-50)\approx1.87\times10^5$ W/m²。
@@ -3260,7 +3477,10 @@ $$
     $$
     \begin{gathered}
     h=\frac{Nu\,\lambda}{l}\approx2.65\ \text{W/(m}^2\cdot\text{℃)},\\[4pt]
-    \Phi=hA\Delta t=h\,(\pi\times0.275\times1.75)\times10\approx40\ \text{W}
+    \begin{aligned}
+    \Phi&=hA\Delta t =h\,(\pi\times0.275\times1.75)\times10\\[4pt]
+    &\approx40\ \text{W}
+    \end{aligned}
     \end{gathered}
     $$
 
@@ -3613,7 +3833,10 @@ $$
     对应最大光谱辐射力的波长 $\lambda_m$ 与温度 $T$ 成反比：
 
     $$
-    \lambda_m\,T=2.8976\times10^{-3}\ \text{m·K}\ (\approx2.9\times10^{-3}\ \text{m·K}=2897.6\ \mu\text{m·K})
+    \begin{aligned}
+    &\lambda_m\,T  =2.8976\times10^{-3}\ \text{m·K}\\[4pt]
+    &\quad \ (\approx2.9\times10^{-3}\ \text{m·K}=2897.6\ \mu\text{m·K})
+    \end{aligned}
     $$
 
     温度越高，最大辐射波长越短（题 8-16、8-20：浙大填空“维恩位移定律”）。
@@ -3715,7 +3938,10 @@ $$
     实际物体的吸收比 $\alpha$ 不仅取决于物体本身的 **材料种类、温度及表面性质**，还与 **投入辐射的波长分布** 有关，因此和投入辐射的 **发射体温度** 有关：
 
     $$
-    \alpha=\frac{\int_0^\infty\alpha(\lambda,T_1)\,\varepsilon(\lambda,T_2)\,E_{b\lambda}(T_2)\,\mathrm d\lambda}{\int_0^\infty\varepsilon(\lambda,T_2)\,E_{b\lambda}(T_2)\,\mathrm d\lambda}=f(T_1,T_2,\text{表面 1 性质},\text{表面 2 性质})
+    \begin{aligned}
+    \alpha&=\frac{\int_0^\infty\alpha(\lambda,T_1)\,\varepsilon(\lambda,T_2)\,E_{b\lambda}(T_2)\,\mathrm d\lambda}{\int_0^\infty\varepsilon(\lambda,T_2)\,E_{b\lambda}(T_2)\,\mathrm d\lambda}\\[4pt]
+    &=f(T_1,T_2,\text{表面 1 性质},\text{表面 2 性质})
+    \end{aligned}
     $$
 
     （$T_1$ 为吸收物体温度，$T_2$ 为投入辐射的发射体温度。）这点与发射率 $\varepsilon$ 只取决于自身不同。
@@ -3852,7 +4078,10 @@ $$
     2. **完整性**：封闭系统中任一表面对各表面的角系数之和为 1：
 
         $$
-        X_{1,1}+X_{1,2}+\cdots+X_{1,n}=\sum_{i=1}^nX_{1,i}=1
+        \begin{aligned}
+        &X_{1,1}  +X_{1,2} +\cdots +X_{1,n}\\[4pt]
+        &\quad =\sum_{i=1}^nX_{1,i} =1
+        \end{aligned}
         $$
 
         非凹表面 $X_{1,1}=0$；凹表面 $X_{1,1}\ne0$；
@@ -3869,7 +4098,11 @@ $$
     由 $X_{1,2}+X_{1,3}=1$、$X_{2,1}+X_{2,3}=1$、$X_{3,1}+X_{3,2}=1$ 与三个相对性，联立得
 
     $$
-    X_{1,2}=\frac{A_1+A_2-A_3}{2A_1},\quad X_{1,3}=\frac{A_1+A_3-A_2}{2A_1},\quad X_{2,3}=\frac{A_2+A_3-A_1}{2A_2}
+    \begin{gathered}
+    X_{1,2}=\frac{A_1+A_2-A_3}{2A_1},\\[4pt]
+    X_{1,3}=\frac{A_1+A_3-A_2}{2A_1},\\[4pt]
+    X_{2,3}=\frac{A_2+A_3-A_1}{2A_2}
+    \end{gathered}
     $$
 
     垂直纸面方向无限长时，$A$ 换成断面长度 $l$：$X_{1,2}=\dfrac{l_1+l_2-l_3}{2l_1}$（其余类推）。
@@ -3878,7 +4111,10 @@ $$
     对 **垂直于纸面方向无限延伸** 的二维系统，用辅助线构成封闭腔：
 
     $$
-    X_{ab,cd}=\frac{(bc+ad)-(ac+bd)}{2\,ab}=\frac{\text{交叉线之和}-\text{不交叉线之和}}{2\times\text{表面 }A_1\text{ 的断面长度}}
+    \begin{aligned}
+    X_{ab,cd}&=\frac{(bc+ad)-(ac+bd)}{2\,ab}\\[4pt]
+    &=\frac{\text{交叉线之和}-\text{不交叉线之和}}{2\times\text{表面 }A_1\text{ 的断面长度}}
+    \end{aligned}
     $$
 
 ??? example "题 9-2｜求图 9-7 中表面 1 对表面 4 的角系数 $X_{1,4}$（华中科大 2005）"
@@ -3886,7 +4122,10 @@ $$
 
     $$
     \begin{gathered}
-    A_{1+2}\left(X_{1+2,3+4}-X_{1+2,3}\right)=A_1X_{1,4}+A_2X_{2,4},\\[4pt]
+    \begin{aligned}
+    A_{1+2}\left(X_{1+2,3+4}-X_{1+2,3}\right)&=A_1X_{1,4}\\[4pt]
+    &\quad +A_2X_{2,4},
+    \end{aligned}\\[4pt]
     A_2X_{2,4}=A_2\left(X_{2,3+4}-X_{2,3}\right)
     \end{gathered}
     $$
@@ -3894,7 +4133,10 @@ $$
     所以
 
     $$
-    X_{1,4}=\frac{A_{1+2}\left(X_{1+2,3+4}-X_{1+2,3}\right)-A_2\left(X_{2,3+4}-X_{2,3}\right)}{A_1}
+    \begin{aligned}
+    X_{1,4}&=\frac{1}{A_1}\Big[A_{1+2}\left(X_{1+2,3+4}-X_{1+2,3}\right)\\[4pt]
+    &\qquad-A_2\left(X_{2,3+4}-X_{2,3}\right)\Big]
+    \end{aligned}
     $$
 
 ### 两个表面的封闭腔 { #two-surface }
@@ -3907,7 +4149,10 @@ $$
     黑体表面 1、2 之间的辐射传热量：
 
     $$
-    \Phi_{1,2}=A_1X_{1,2}E_{b1}-A_2X_{2,1}E_{b2}=A_1X_{1,2}(E_{b1}-E_{b2})=\frac{E_{b1}-E_{b2}}{\dfrac{1}{A_1X_{1,2}}}
+    \begin{aligned}
+    &\Phi_{1,2}  =A_1X_{1,2}E_{b1} -A_2X_{2,1}E_{b2}\\[4pt]
+    &\quad =A_1X_{1,2}(E_{b1}-E_{b2}) =\frac{E_{b1}-E_{b2}}{\dfrac{1}{A_1X_{1,2}}}
+    \end{aligned}
     $$
 
     $\dfrac{1}{A_1X_{1,2}}$ 称 **空间辐射热阻**（取决于几何，$A$ 取决于工艺条件，要改变它需调整辐射角系数）。符号约定：辐射 **离开为正、进入为负**，$\Phi_{1,2}=-\Phi_{2,1}$。
@@ -3963,7 +4208,10 @@ $$
 
 $$
 \begin{gathered}
-\Phi_{1,2}=\frac{A_1(E_{b1}-E_{b2})}{\left(\dfrac1{\varepsilon_1}-1\right)+\dfrac{1}{X_{1,2}}+\dfrac{A_1}{A_2}\left(\dfrac1{\varepsilon_2}-1\right)}=\varepsilon_sA_1(E_{b1}-E_{b2}),\\[4pt]
+\begin{aligned}
+&\Phi_{1,2}=\varepsilon_sA_1(E_{b1}-E_{b2})\\[4pt]
+&=\frac{A_1(E_{b1}-E_{b2})}{\left(\dfrac1{\varepsilon_1}-1\right)+\dfrac{1}{X_{1,2}}+\dfrac{A_1}{A_2}\left(\dfrac1{\varepsilon_2}-1\right)},
+\end{aligned}\\[4pt]
 \varepsilon_s=\frac{1}{\dfrac1{\varepsilon_1}+\dfrac{A_1}{A_2}\left(\dfrac1{\varepsilon_2}-1\right)}
 \end{gathered}
 $$
@@ -4079,7 +4327,10 @@ $$
     **③ 三个辐射力**，温度取 1100、600、300 K：
 
     $$
-    E_{b1}=83014,\quad E_{b2}=7348,\quad E_{b3}=459
+    \begin{gathered}
+    E_{b1}=83014,\quad E_{b2}=7348,\\[4pt]
+    E_{b3}=459
+    \end{gathered}
     $$
 
     单位都是 W/m²。
@@ -4160,13 +4411,19 @@ $$
     **解**：大房间为表面 3，视为黑体；表面 1 为 500 K、$\varepsilon_1=0.6$ 的圆盘；表面 2 为绝热圆盘（重辐射面，$J_2=E_{b2}$）。$A=\dfrac{\pi}{4}\times0.4^2=0.1257$ m²；
 
     $$
-    X_{1,3}=1-X_{1,2}=0.38,\quad X_{2,1}=X_{1,2}=0.62,\quad X_{2,3}=0.38
+    \begin{gathered}
+    X_{1,3}=1-X_{1,2}=0.38,\\[4pt]
+    X_{2,1}=X_{1,2}=0.62,\quad X_{2,3}=0.38
+    \end{gathered}
     $$
 
     网络：$E_{b1}$ —$R_1=\dfrac{1-\varepsilon_1}{\varepsilon_1A_1}$— $J_1$，$J_1$ 到 $J_3=E_{b3}$ 有两条路：直达 $\dfrac{1}{A_1X_{1,3}}$；经 $J_2$：$\dfrac{1}{A_1X_{1,2}}$ 串 $\dfrac{1}{A_2X_{2,3}}$。
 
     $$
-    \Phi_{1,3}=\frac{E_{b1}-E_{b3}}{R_1+\dfrac{R_{1,3}(R_{1,2}+R_{2,3})}{R_{1,3}+R_{1,2}+R_{2,3}}}=169.1\ \text{W}
+    \begin{aligned}
+    \Phi_{1,3}&=\frac{E_{b1}-E_{b3}}{R_1+\dfrac{R_{1,3}(R_{1,2}+R_{2,3})}{R_{1,3}+R_{1,2}+R_{2,3}}}\\[4pt]
+    &=169.1\ \text{W}
+    \end{aligned}
     $$
 
     再由 $J_2=E_{b2}$ 在重辐射面上无净换热求出 $E_{b2}=E_{b3}+\dfrac{R_{2,3}}{R_{1,2}+R_{2,3}}(J_1-E_{b3})$，最后
@@ -4181,13 +4438,20 @@ $$
     **解**：1 为炉底，2 为内腔四周（绝热，重辐射面），3 为环境（顶部开口，黑体）。
 
     $$
-    X_{1,3}=0.2,\quad X_{1,2}=0.8,\quad X_{2,3}=0.2\ \text{（由 }A_2X_{2,3}=A_3X_{3,2}\text{ 得，}A_2=4\times0.04=0.16\ \text{m}^2\text{）}
+    \begin{gathered}
+    X_{1,3}=0.2,\quad X_{1,2}=0.8,\quad X_{2,3}=0.2\\[4pt]
+    \text{（由 }A_2X_{2,3}=A_3X_{3,2}\text{ 得，}\\[4pt]
+    A_2=4\times0.04=0.16\ \text{m}^2\text{）}
+    \end{gathered}
     $$
 
     $R_1=\dfrac{1-\varepsilon_1}{\varepsilon_1A_1}=6.25$，$E_{b1}=\sigma T_1^4=13614$ W/m²，$E_{b3}=459.3$ W/m²；两条通路并联：$\dfrac{1}{A_1X_{1,3}}=125$ 与 $\dfrac{1}{A_1X_{1,2}}+\dfrac{1}{A_2X_{2,3}}=31.25+31.25=62.5$，并联为 $R^*=41.67$：
 
     $$
-    \Phi=\frac{E_{b1}-E_{b3}}{R_1+R^*}=\frac{13614-459.3}{6.25+41.67}=274.5\ \text{W}
+    \begin{aligned}
+    \Phi&=\frac{E_{b1}-E_{b3}}{R_1+R^*} =\frac{13614-459.3}{6.25+41.67}\\[4pt]
+    &=274.5\ \text{W}
+    \end{aligned}
     $$
 
     保持炉底温度的电功率就是 $\Phi\approx274.5$ W。
@@ -4198,7 +4462,13 @@ $$
     **解**（笔记给出角系数与网络，数值我补算）：用断面长度：$l_1=l_3=0.5$ m，弧 $l_2=\dfrac{\pi}{2}\times0.5=0.785$ m；$A_2$ 对 $A_1$ 与它的弦 $A_{2'}$（长 $0.707$ m）等价，所以
 
     $$
-    X_{1,2}=X_{1,2'}=\frac{l_1+l_{2'}-l_3}{2l_1}=\frac{0.5+0.707-0.5}{2\times0.5}=0.707,\quad X_{1,3}=0.293,\quad X_{3,2}=0.707
+    \begin{gathered}
+    \begin{aligned}
+    X_{1,2}&=X_{1,2'} =\frac{l_1+l_{2'}-l_3}{2l_1}\\[4pt]
+    &=\frac{0.5+0.707-0.5}{2\times0.5} =0.707,
+    \end{aligned}\\[4pt]
+    X_{1,3}=0.293,\quad X_{3,2}=0.707
+    \end{gathered}
     $$
 
     网络与例 9-1 同型（$J_3$ 悬浮，$\Phi_3=0$）。$A_1=A_3=5$ m²，$A_2=7.854$ m²，$R_1=\dfrac{0.2}{0.8\times5}=0.05$，$R_2=\dfrac{0.4}{0.6\times7.854}=0.0849$，$R_{1,2}=\dfrac{1}{A_1X_{1,2}}=0.283$，$R_{1,3}=0.683$，$R_{3,2}=0.283$。补算：$\Phi_{1,2}\approx394$ W，$t_3\approx38.9$℃（介于 30℃ 与 50℃ 之间，合理）。
@@ -4214,7 +4484,10 @@ $$
     **解**：取 **单位长度**（设 $A_1=A_2$，对无限长取单位长）。用交叉线/代数法：
 
     $$
-    X_{1,2}=\frac{5+5-3-3}{2\times4}=0.5,\quad X_{1,3}=1-0.5=0.5,\quad X_{2,3}=0.5
+    \begin{gathered}
+    X_{1,2}=\frac{5+5-3-3}{2\times4}=0.5,\\[4pt]
+    X_{1,3}=1-0.5=0.5,\quad X_{2,3}=0.5
+    \end{gathered}
     $$
 
     （$5$ 为对角线长，$3$ 为侧面高。）网络总热阻 $R=\dfrac{1-\varepsilon_1}{\varepsilon_1A_1}+\dfrac{1}{A_1X_{1,2}+\left(\dfrac{1}{A_1X_{1,3}}+\dfrac{1}{A_2X_{2,3}}\right)^{-1}}+\dfrac{1-\varepsilon_2}{\varepsilon_2A_2}$，$\Phi_{1,2}=q_1=\dfrac{\sigma(T_1^4-T_2^4)}{R}$，$q_2=-q_1$。**补算**：$q_1\approx37.0$ W/m²，$q_2\approx-37.0$ W/m²；绝热面 3 的温度由 $J_3=E_{b3}$ 且对称，位于两者之间（约 $(T_1^4+T_2^4)/2$ 的四次方根，≈292 K，即 19℃ 左右，补算）。
@@ -4300,7 +4573,10 @@ $$
     两块无限大平行平板之间插入一块遮热板，单位面积的总热阻（$X=1$）是
 
     $$
-    r=\frac{1-\varepsilon_1}{\varepsilon_1}+1+\frac{1-\varepsilon_A}{\varepsilon_A}+\frac{1-\varepsilon_B}{\varepsilon_B}+1+\frac{1-\varepsilon_2}{\varepsilon_2}
+    \begin{aligned}
+    r&=\frac{1-\varepsilon_1}{\varepsilon_1} +1 +\frac{1-\varepsilon_A}{\varepsilon_A} +\frac{1-\varepsilon_B}{\varepsilon_B}\\[4pt]
+    &\quad +1 +\frac{1-\varepsilon_2}{\varepsilon_2}
+    \end{aligned}
     $$
 
     1. **平移遮热板**：无限大平板之间角系数始终为 1，上式各项都不变，**隔热效果不变**。
@@ -4316,7 +4592,10 @@ $$
     **解**：总损失 = 辐射 + 自然对流。管道在大房间内（小物体、大空间），辐射：
 
     $$
-    \Phi_1=\varepsilon\,\pi d\times1\times\sigma\left(T_w^4-T_f^4\right)\quad(\text{大空间中小物体，}\varepsilon_s=\varepsilon)
+    \begin{aligned}
+    \Phi_1&=\varepsilon\,\pi d\times1\times\sigma\left(T_w^4-T_f^4\right)\\[4pt]
+    &\quad \ (\text{大空间中小物体，}\varepsilon_s=\varepsilon)
+    \end{aligned}
     $$
 
     对流：定性温度 $t_m=\dfrac{60+20}{2}=40$℃，$\alpha_v=\dfrac{1}{T_m}=\dfrac{1}{313}$，$Gr=\dfrac{g\alpha_v\Delta t\,d^3}{\nu^2}$（特征长度取外径，横圆柱），$h=\dfrac{\lambda}{d}Nu$，$\Phi_2=\pi d\,h\,(t_w-t_f)$。**补算**（40℃ 空气物性取第六章例 6-2 里的数据 $\nu=16.96\times10^{-6}$ m²/s，$\lambda=0.0276$ W/(m·℃)，$Pr=0.699$）：$Gr\approx1.47\times10^7$，$Nu\approx27.2$，$h\approx5.0$ W/(m²·℃)；$\Phi_1\approx105$ W/m，$\Phi_2\approx94$ W/m，总损失约 **200 W/m**。
@@ -4454,7 +4733,10 @@ $$
 **污垢热阻**：换热器运行一段时间后表面结垢，相当于再串联一层热阻 $r_f$（单位 m²·K/W），以外表面为基准：
 
 $$
-k_o=\frac{1}{\dfrac{1}{h_i}\dfrac{A_o}{A_i}+r_i\dfrac{A_o}{A_i}+r_w\dfrac{A_o}{A_i}+\dfrac{r_o}{\eta_o}+\dfrac{1}{h_o\eta_o}}
+\begin{aligned}
+k_o&=\bigg[\dfrac{1}{h_i}\dfrac{A_o}{A_i}+r_i\dfrac{A_o}{A_i}+r_w\dfrac{A_o}{A_i}\\[4pt]
+&\qquad+\dfrac{r_o}{\eta_o}+\dfrac{1}{h_o\eta_o}\bigg]^{-1}
+\end{aligned}
 $$
 
 !!! example "空气–水换热器结垢，污垢热阻对哪一侧影响大（2023–2024 期末）"
@@ -4493,7 +4775,10 @@ $$
 管外包保温层，保温层越厚，导热热阻越大，但 **外表面积也越大，外侧对流热阻越小**。两个热阻一增一减，总热阻不一定单调增加。单位管长、保温层外径 $d$ 时：
 
 $$
-R_l(d)=\frac{1}{h_i\pi d_i}+\frac{1}{2\pi\lambda_w}\ln\frac{d_o}{d_i}+\frac{1}{2\pi\lambda_{\text{ins}}}\ln\frac{d}{d_o}+\frac{1}{h_o\pi d}
+\begin{aligned}
+R_l(d)&=\frac{1}{h_i\pi d_i} +\frac{1}{2\pi\lambda_w}\ln\frac{d_o}{d_i}\\[4pt]
+&\quad +\frac{1}{2\pi\lambda_{\text{ins}}}\ln\frac{d}{d_o} +\frac{1}{h_o\pi d}
+\end{aligned}
 $$
 
 对 $d$ 求导令其为零：
@@ -4582,7 +4867,10 @@ $$
 
     $$
     \begin{gathered}
-    \mathrm d(\Delta t)=\mathrm dt_h-\mathrm dt_c=-\left(\frac1{C_h}+\frac1{C_c}\right)\mathrm d\Phi=-\mu\,\mathrm d\Phi,\\[4pt]
+    \begin{aligned}
+    \mathrm d(\Delta t)&=\mathrm dt_h -\mathrm dt_c\\[4pt]
+    &=-\left(\frac1{C_h}+\frac1{C_c}\right)\mathrm d\Phi =-\mu\,\mathrm d\Phi,
+    \end{aligned}\\[4pt]
     \mu=\frac1{C_h}+\frac1{C_c}
     \end{gathered}
     $$
@@ -4719,8 +5007,13 @@ $$
     **③ 管内 $h_i$**：
 
     $$
-    u=\frac{0.0795}{971.8\times\frac\pi4\times0.02^2}=0.260\ \text{m/s},\quad
-    Re=\frac{0.260\times0.02}{0.365\times10^{-6}}=1.43\times10^4\ (\text{湍流})
+    \begin{gathered}
+    u=\frac{0.0795}{971.8\times\frac\pi4\times0.02^2}=0.260\ \text{m/s},\\[4pt]
+    \begin{aligned}
+    Re&=\frac{0.260\times0.02}{0.365\times10^{-6}}\\[4pt]
+    &=1.43\times10^4 \ (\text{湍流})
+    \end{aligned}
+    \end{gathered}
     $$
 
     $$
@@ -4734,8 +5027,11 @@ $$
 
     $$
     \begin{gathered}
-    \frac1{k_o}=\underbrace{\frac{0.024}{2070\times0.020}}_{5.80\times10^{-4}}+\underbrace{\frac{0.024}{2\times50}\ln\frac{24}{20}}_{4.4\times10^{-5}}+\underbrace{\frac{1}{3000}}_{3.33\times10^{-4}}\\[4pt]
-    \Rightarrow\  k_o=1045\ \text{W/(m}^2\cdot\text{K)}
+    \begin{aligned}
+    \frac1{k_o}&=\underbrace{\frac{0.024}{2070\times0.020}}_{5.80\times10^{-4}} +\underbrace{\frac{0.024}{2\times50}\ln\frac{24}{20}}_{4.4\times10^{-5}}\\[4pt]
+    &\quad +\underbrace{\frac{1}{3000}}_{3.33\times10^{-4}}
+    \end{aligned}\\[4pt]
+    \Rightarrow\ k_o=1045\ \text{W/(m}^2\cdot\text{K)}
     \end{gathered}
     $$
 

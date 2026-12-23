@@ -1,5 +1,12 @@
 # Maintenance Log
 
+## 2026-12-22 — 传热学长公式全部适配手机宽度
+
+- Scope: `docs/major/foundation/heat-transfer/index.md`。
+- Changed: 剩余 87 条超宽公式在等号、加减号处断行；个别算式改了写法（如公因子提到括号外），数值不变。
+- Why: 手机上要左右滑才能看完整，读例题很费劲。
+- Validation: 390 px 宽度下连测三次，超宽公式为 0，页面无横向溢出；MathJax 无报错；断行后的公式逐条看过渲染图；校验构建通过。
+
 ## 2026-12-22 — 传热学按零基础标准改写，三门讲义插图全部重画
 
 - Scope: `docs/major/foundation/{heat-transfer,refrigeration,automatic-control}/`、`scripts/figures/`。
