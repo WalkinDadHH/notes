@@ -1,5 +1,15 @@
 # Maintenance Log
 
+## 2026-12-23 — 工程热力学长公式适配手机宽度
+
+Scope: `docs/major/foundation/thermodynamics/index.md`。
+
+Changed: 25 条超宽的块级公式在等号、逗号处拆行，公式内容和数值不变。
+
+Why: 公式恢复正常大小后，这些在手机上要横滑才能看完。
+
+Validation: 脚本逐条比对拆行前后内容一致；390 px、展开全部折叠框，块级公式无一超宽，页面无横向溢出，MathJax 无报错。
+
 ## 2026-12-23 — 甲Ⅱ讲义补齐推导来历，修复全站公式过小
 
 Scope: `docs/major/foundation/fluid-mechanics-2/index.md`、`docs/javascripts/mathjax.js`（影响全站）、更新记录。
@@ -14,8 +24,6 @@ Changed:
 Why: 所有者要求零基础也能看懂、从基本原理讲起；公式过小在手机上几乎看不清。
 
 Validation: 新增公式和数值用 Python 核对过；构建后无残留 `$`，站内锚点全部有效。390 px、展开全部折叠框：甲Ⅱ、传热学、制冷、自控的块级公式无一超宽，五门课页面无横向溢出，MathJax 无报错。
-
-已知问题：工程热力学还有 25 条块级公式在手机上需要横滑。
 
 ## 2026-12-23 — 甲Ⅱ讲义加入六个讲解视频
 

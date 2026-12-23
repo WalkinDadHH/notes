@@ -441,7 +441,12 @@ $$Q_{\text{net}} = W_{\text{net}}$$
 
 开口系能量方程（通用形式）：
 
-$$\delta Q = \mathrm{d}E_{\text{cv}} + \left(h_2 + \frac{c_2^2}{2} + gz_2\right)\delta m_2 - \left(h_1 + \frac{c_1^2}{2} + gz_1\right)\delta m_1 + \delta W_i$$
+$$
+\begin{aligned}
+\delta Q &= \mathrm{d}E_{\text{cv}} + \left(h_2 + \frac{c_2^2}{2} + gz_2\right)\delta m_2 \\[8pt]
+&\quad - \left(h_1 + \frac{c_1^2}{2} + gz_1\right)\delta m_1 + \delta W_i
+\end{aligned}
+$$
 
 其中 $E_{\text{cv}}$ 为控制体内的总储存能（内能 + 动能 + 势能）。
 
@@ -723,10 +728,12 @@ $$E_{x,Q} = \int\left(1 - \frac{T_0}{T}\right)\delta Q$$
 工质相对环境所具有的做功能力：
 
 $$
-\begin{aligned}
-\text{闭口系（无流动）：}\quad & E_x = (U - U_0) - T_0(S - S_0) + p_0(V - V_0) \\[4pt]
-\text{稳定流动（焓㶲）：}\quad & E_x = (H - H_0) - T_0(S - S_0)
-\end{aligned}
+\begin{gathered}
+\text{闭口系（无流动）：} \\[8pt]
+E_x = (U - U_0) - T_0(S - S_0) + p_0(V - V_0) \\[8pt]
+\text{稳定流动（焓㶲）：} \\[8pt]
+E_x = (H - H_0) - T_0(S - S_0)
+\end{gathered}
 $$
 
 （忽略动能、位能；下标 0 表示工质与环境平衡时的状态。）
@@ -767,7 +774,12 @@ $$\eta_{ex} = \frac{\text{收益㶲}}{\text{耗费㶲}}$$
 
     空气的㶲增量（定容，$\Delta V=0$）：
 
-    $$\Delta E_x = \Delta U - T_0\Delta S = 71.7 - 300 \times c_v\ln\frac{400}{300} = 71.7 - 300 \times 0.2063 = 9.82\ \text{kJ}$$
+    $$
+    \begin{aligned}
+    \Delta E_x &= \Delta U - T_0\Delta S = 71.7 - 300 \times c_v\ln\frac{400}{300} \\[8pt]
+    &= 71.7 - 300 \times 0.2063 = 9.82\ \text{kJ}
+    \end{aligned}
+    $$
 
     **(1) 直接加热**——熵产 = 空气熵增 + 热源熵减：
 
@@ -1363,11 +1375,29 @@ $$\ln\frac{p_{s,2}}{p_{s,1}} = \frac{r}{R_g}\left(\frac{1}{T_{s,1}} - \frac{1}{T
 
     **求解**——按干度线性插值：
 
-    $$v = v' + x(v'' - v') = 0.001127 + 0.9 \times (0.1944 - 0.001127) = 0.1751\ \text{m}^3/\text{kg}$$
+    $$
+    \begin{aligned}
+    v &= v' + x(v'' - v') \\[8pt]
+    &= 0.001127 + 0.9 \times (0.1944 - 0.001127) \\[8pt]
+    &= 0.1751\ \text{m}^3/\text{kg}
+    \end{aligned}
+    $$
 
-    $$h = h' + x(h'' - h') = 762.8 + 0.9 \times (2778.1 - 762.8) = 2576.6\ \text{kJ/kg}$$
+    $$
+    \begin{aligned}
+    h &= h' + x(h'' - h') \\[8pt]
+    &= 762.8 + 0.9 \times (2778.1 - 762.8) \\[8pt]
+    &= 2576.6\ \text{kJ/kg}
+    \end{aligned}
+    $$
 
-    $$s = s' + x(s'' - s') = 2.138 + 0.9 \times (6.586 - 2.138) = 6.141\ \text{kJ/(kg·K)}$$
+    $$
+    \begin{aligned}
+    s &= s' + x(s'' - s') \\[8pt]
+    &= 2.138 + 0.9 \times (6.586 - 2.138) \\[8pt]
+    &= 6.141\ \text{kJ/(kg·K)}
+    \end{aligned}
+    $$
 
     **要点**：湿蒸汽三个参数同用一个干度插值；$(p, x)$ 已足够确定状态，无需也无法再用温度。
 
@@ -1506,7 +1536,12 @@ $$h = \underbrace{1.005\, t}_{\text{干空气}} + \underbrace{d(2501 + 1.86\, t)
 
     分压由分压定律 $p_i = x_i p$：
 
-    $$p_{\text{O}_2} = 0.21 \times 0.1 = 0.021\ \text{MPa}, \qquad p_{\text{N}_2} = 0.79 \times 0.1 = 0.079\ \text{MPa}$$
+    $$
+    \begin{gathered}
+    p_{\text{O}_2} = 0.21 \times 0.1 = 0.021\ \text{MPa}, \\[8pt]
+    p_{\text{N}_2} = 0.79 \times 0.1 = 0.079\ \text{MPa}
+    \end{gathered}
+    $$
 
 ??? example "例题 7-2：湿空气的含湿量与焓"
     **题目**：湿空气 $t = 25\,^\circ\text{C}$，相对湿度 $\varphi = 60\%$，总压 $p = 101.325\,\text{kPa}$。求含湿量 $d$ 与比焓 $h$。
@@ -1519,11 +1554,23 @@ $$h = \underbrace{1.005\, t}_{\text{干空气}} + \underbrace{d(2501 + 1.86\, t)
 
     含湿量：
 
-    $$d = 0.622\,\frac{p_v}{p - p_v} = 0.622 \times \frac{1.901}{101.325 - 1.901} = 0.0119\ \text{kg/kg(干)}$$
+    $$
+    \begin{aligned}
+    d &= 0.622\,\frac{p_v}{p - p_v} \\[8pt]
+    &= 0.622 \times \frac{1.901}{101.325 - 1.901} \\[8pt]
+    &= 0.0119\ \text{kg/kg(干)}
+    \end{aligned}
+    $$
 
     比焓：
 
-    $$h = 1.005 t + d(2501 + 1.86 t) = 1.005 \times 25 + 0.0119 \times (2501 + 1.86 \times 25) \approx 55.4\ \text{kJ/kg(干)}$$
+    $$
+    \begin{aligned}
+    h &= 1.005 t + d(2501 + 1.86 t) \\[8pt]
+    &= 1.005 \times 25 + 0.0119 \times (2501 + 1.86 \times 25) \\[8pt]
+    &\approx 55.4\ \text{kJ/kg(干)}
+    \end{aligned}
+    $$
 
     **要点**：含湿量与焓都以**干空气**为基准；先由 $\varphi$ 和饱和表得 $p_v$，再依次求 $d$、$h$。
 
@@ -1557,7 +1604,12 @@ $$h = \underbrace{1.005\, t}_{\text{干空气}} + \underbrace{d(2501 + 1.86\, t)
 
     露点约 $30.8^\circ\text{C}$，湿球温度约 $32^\circ\text{C}$（查焓湿图近似）。降至 $25^\circ\text{C}$、$\varphi = 60\%$，$p_v = 0.6\times 3.17 = 1.90\ \text{kPa}$，
 
-    $$d_2 = 0.0119\ \text{kg/kg}_\text{da},\qquad m_\text{cond} = d_1 - d_2 = 0.0170\ \text{kg/kg}_\text{da}.$$
+    $$
+    \begin{gathered}
+    d_2 = 0.0119\ \text{kg/kg}_\text{da}, \\[8pt]
+    m_\text{cond} = d_1 - d_2 = 0.0170\ \text{kg/kg}_\text{da}.
+    \end{gathered}
+    $$
 
 ??? question "20-21春夏 · 绝对湿度、相对湿度和含湿量之间的关系"
     **题** 绝对湿度、相对湿度和含湿量之间的关系。
@@ -1677,11 +1729,23 @@ $$c_n = c_v\,\frac{n-\gamma}{n-1}, \qquad q = c_n(T_2 - T_1), \qquad \Delta s = 
 
     终温（$T_1 = 293.15\,\text{K}$）：
 
-    $$T_2 = T_1\left(\frac{p_2}{p_1}\right)^{\frac{n-1}{n}} = 293.15 \times 5^{0.2} = 293.15 \times 1.380 = 404.5\ \text{K} \;\Rightarrow\; t_2 \approx 131.3\,^\circ\text{C}$$
+    $$
+    \begin{aligned}
+    T_2 &= T_1\left(\frac{p_2}{p_1}\right)^{\frac{n-1}{n}} = 293.15 \times 5^{0.2} \\[8pt]
+    &= 293.15 \times 1.380 = 404.5\ \text{K} \\[8pt]
+    \Rightarrow&\ t_2 \approx 131.3\,^\circ\text{C}
+    \end{aligned}
+    $$
 
     膨胀功：
 
-    $$w = \frac{R_g(T_1 - T_2)}{n-1} = \frac{287 \times (293.15 - 404.5)}{0.25} = -127.8\ \text{kJ/kg}$$
+    $$
+    \begin{aligned}
+    w &= \frac{R_g(T_1 - T_2)}{n-1} \\[8pt]
+    &= \frac{287 \times (293.15 - 404.5)}{0.25} \\[8pt]
+    &= -127.8\ \text{kJ/kg}
+    \end{aligned}
+    $$
 
     （$w < 0$，即外界对气体做压缩功）
 
@@ -1829,7 +1893,12 @@ $$h_1 = h_2$$
 
     出口流速（$T_1 = 473.15\,\text{K}$，$c_1\approx0$）：
 
-    $$c_2 = \sqrt{2c_p T_1\left[1 - \left(\frac{p_2}{p_1}\right)^{\frac{\gamma-1}{\gamma}}\right]} = \sqrt{2 \times 1005 \times 473.15 \times \left[1 - 0.1667^{0.2857}\right]}$$
+    $$
+    \begin{aligned}
+    c_2 &= \sqrt{2c_p T_1\left[1 - \left(\frac{p_2}{p_1}\right)^{\frac{\gamma-1}{\gamma}}\right]} \\[8pt]
+    &= \sqrt{2 \times 1005 \times 473.15 \times \left[1 - 0.1667^{0.2857}\right]}
+    \end{aligned}
+    $$
 
     $$= \sqrt{951031 \times (1 - 0.599)} = \sqrt{381\,100} \approx 617\ \text{m/s}$$
 
@@ -1958,13 +2027,24 @@ $$
 
     每级耗功（$T_1 = 293.15\,\text{K}$）：
 
-    $$w_{\text{级}} = \frac{n}{n-1}R_g T_1\left[4^{\frac{n-1}{n}} - 1\right] = 4.333 \times 287 \times 293.15 \times (1.377 - 1) \approx 137.5\ \text{kJ/kg}$$
+    $$
+    \begin{aligned}
+    w_{\text{级}} &= \frac{n}{n-1}R_g T_1\left[4^{\frac{n-1}{n}} - 1\right] \\[8pt]
+    &= 4.333 \times 287 \times 293.15 \times (1.377 - 1) \\[8pt]
+    &\approx 137.5\ \text{kJ/kg}
+    \end{aligned}
+    $$
 
     两级总耗功 $w_{2} = 2 \times 137.5 = 275\ \text{kJ/kg}$。
 
     单级压缩到 $1.6\,\text{MPa}$（增压比 16）：
 
-    $$w_{1} = 4.333 \times 287 \times 293.15 \times \left[16^{0.2308} - 1\right] = 364.6 \times 0.896 \approx 327\ \text{kJ/kg}$$
+    $$
+    \begin{aligned}
+    w_{1} &= 4.333 \times 287 \times 293.15 \times \left[16^{0.2308} - 1\right] \\[8pt]
+    &= 364.6 \times 0.896 \approx 327\ \text{kJ/kg}
+    \end{aligned}
+    $$
 
     **结论**：两级中间冷却比单级省功约 $\dfrac{327-275}{327} \approx 16\%$，且各级排气温度更低。
 
@@ -1975,7 +2055,12 @@ $$
 
     **答** 同样压比下**等温压缩功最小，绝热压缩功最大**。理想气体单位质量压缩功
 
-    $$w_\text{iso} = RT_1\ln\frac{p_2}{p_1},\qquad w_\text{ad} = \frac{k}{k-1}RT_1\left[\left(\frac{p_2}{p_1}\right)^{(k-1)/k} - 1\right].$$
+    $$
+    \begin{gathered}
+    w_\text{iso} = RT_1\ln\frac{p_2}{p_1}, \\[8pt]
+    w_\text{ad} = \frac{k}{k-1}RT_1\left[\left(\frac{p_2}{p_1}\right)^{(k-1)/k} - 1\right].
+    \end{gathered}
+    $$
 
     在 $p$-$v$ 图上，绝热线比等温线陡，压缩到同一压力时绝热过程左侧面积更大。实际采用多级压缩、中间冷却、气缸水冷等方式接近等温压缩。
 
@@ -2099,15 +2184,32 @@ $$\eta_t = \frac{w_{\text{net}}}{q_1} = \frac{(h_1 - h_2) - (h_4 - h_3)}{h_1 - h
 
     $$x_2 = \frac{s_2 - s'}{s'' - s'} = \frac{6.597 - 0.476}{8.394 - 0.476} = 0.773$$
 
-    $$h_2 = h' + x_2(h'' - h') = 137.8 + 0.773 \times (2561 - 137.8) = 2011\ \text{kJ/kg}$$
+    $$
+    \begin{aligned}
+    h_2 &= h' + x_2(h'' - h') \\[8pt]
+    &= 137.8 + 0.773 \times (2561 - 137.8) \\[8pt]
+    &= 2011\ \text{kJ/kg}
+    \end{aligned}
+    $$
 
     水泵功与给水焓：
 
-    $$w_p = v'(p_1 - p_2) = 0.001005 \times (10000 - 5) \approx 10.0\ \text{kJ/kg}, \quad h_4 = h_3 + w_p = 147.8$$
+    $$
+    \begin{gathered}
+    w_p = v'(p_1 - p_2) = 0.001005 \times (10000 - 5) \approx 10.0\ \text{kJ/kg}, \\[8pt]
+    h_4 = h_3 + w_p = 147.8
+    \end{gathered}
+    $$
 
     热效率：
 
-    $$\eta_t = \frac{(h_1 - h_2) - w_p}{h_1 - h_4} = \frac{(3373 - 2011) - 10}{3373 - 147.8} = \frac{1352}{3225} \approx 41.9\%$$
+    $$
+    \begin{aligned}
+    \eta_t &= \frac{(h_1 - h_2) - w_p}{h_1 - h_4} \\[8pt]
+    &= \frac{(3373 - 2011) - 10}{3373 - 147.8} \\[8pt]
+    &= \frac{1352}{3225} \approx 41.9\%
+    \end{aligned}
+    $$
 
     **要点**：膨胀终点落在湿蒸汽区，须先由等熵求干度再求 $h_2$；忽略水泵功时 $\eta_t \approx 42.1\%$，差别很小。
 
@@ -2131,7 +2233,13 @@ $$\eta_t = \frac{w_{\text{net}}}{q_1} = \frac{(h_1 - h_2) - (h_4 - h_3)}{h_1 - h
 
     得 $\alpha$。再按各质量份额求
 
-    $$q_1 = h_1 - h_\text{fw},\quad q_2 = (1-\alpha)(h_\text{exhaust} - h_c),\quad w_t = (h_1 - h_b) + (1-\alpha)(h_b - h_\text{exhaust}),$$
+    $$
+    \begin{gathered}
+    q_1 = h_1 - h_\text{fw}, \\[8pt]
+    q_2 = (1-\alpha)(h_\text{exhaust} - h_c), \\[8pt]
+    w_t = (h_1 - h_b) + (1-\alpha)(h_b - h_\text{exhaust}),
+    \end{gathered}
+    $$
 
     $$w_\text{net} = w_t - w_p,\qquad \eta = w_\text{net}/q_1.$$
 
@@ -2258,7 +2366,12 @@ $$\eta_t = 1 - \frac{1}{\varepsilon^{\gamma-1}}\cdot\frac{\lambda\rho^\gamma - 1
 
 **实际循环**计入压气机与透平的不可逆损失：
 
-$$\eta_{C,s} = \frac{w_{C,\text{理论}}}{w_{C,\text{实际}}}\ (\text{压气机绝热效率}), \qquad \eta_{T} = \frac{w_{T,\text{实际}}}{w_{T,\text{理想}}}\ (\text{透平相对内效率})$$
+$$
+\begin{gathered}
+\eta_{C,s} = \frac{w_{C,\text{理论}}}{w_{C,\text{实际}}}\ (\text{压气机绝热效率}), \\[8pt]
+\eta_{T} = \frac{w_{T,\text{实际}}}{w_{T,\text{理想}}}\ (\text{透平相对内效率})
+\end{gathered}
+$$
 
 内部热效率 $\eta_i = w_{\text{net}}/q_1$ 由二者共同决定。
 
@@ -2279,7 +2392,12 @@ $$\eta_{C,s} = \frac{w_{C,\text{理论}}}{w_{C,\text{实际}}}\ (\text{压气机
 
     **求解**：
 
-    $$\eta_t = 1 - \frac{1}{\varepsilon^{\gamma-1}} = 1 - \frac{1}{8^{0.4}} = 1 - \frac{1}{2.297} = 1 - 0.435 = 56.5\%$$
+    $$
+    \begin{aligned}
+    \eta_t &= 1 - \frac{1}{\varepsilon^{\gamma-1}} = 1 - \frac{1}{8^{0.4}} = 1 - \frac{1}{2.297} \\[8pt]
+    &= 1 - 0.435 = 56.5\%
+    \end{aligned}
+    $$
 
     **要点**：理想热效率仅由压缩比决定。实际汽油机受爆震限制压缩比、并存在各种损失，实际效率远低于此（约 25–30%）。提高 $\varepsilon$ 是提升内燃机效率的根本方向。
 
@@ -2307,7 +2425,14 @@ $$\eta_{C,s} = \frac{w_{C,\text{理论}}}{w_{C,\text{实际}}}\ (\text{压气机
 
     **解** 给定压气机效率 $\eta_c$ 和涡轮相对内效率 $\eta_t$：
 
-    $$T_{2s} = T_1\pi^{(k-1)/k},\quad T_2 = T_1 + \frac{T_{2s} - T_1}{\eta_c},\quad T_{4s} = T_3/\pi^{(k-1)/k},\quad T_4 = T_3 - \eta_t(T_3 - T_{4s}).$$
+    $$
+    \begin{gathered}
+    T_{2s} = T_1\pi^{(k-1)/k}, \\[8pt]
+    T_2 = T_1 + \frac{T_{2s} - T_1}{\eta_c}, \\[8pt]
+    T_{4s} = T_3/\pi^{(k-1)/k}, \\[8pt]
+    T_4 = T_3 - \eta_t(T_3 - T_{4s}).
+    \end{gathered}
+    $$
 
     $w_c = c_p(T_2 - T_1)$，$w_t = c_p(T_3 - T_4)$，净功效率 $= (w_t - w_c)/w_t$，热效率 $= (w_t - w_c)/[c_p(T_3 - T_2)]$。代入 $T_1 = 293\ \text{K}$，$\pi = 6$，$\eta_c = 0.82$，$T_3 = 1073\ \text{K}$，$\eta_t = 0.85$ 得 $T_2 \approx 532\ \text{K}$，$T_4 \approx 708\ \text{K}$，净功效率约 $34.6\%$，循环热效率约 $23.4\%$。
 
@@ -2591,9 +2716,20 @@ $$\frac{\mathrm{d}\ln K_p}{\mathrm{d}T} = \frac{\Delta H_r}{RT^2}$$
 
     **求解**：
 
-    $$\Delta H_r^\circ = \left[\Delta H_f^\circ(\text{CO}_2) + 2\Delta H_f^\circ(\text{H}_2\text{O})\right] - \left[\Delta H_f^\circ(\text{CH}_4) + 2\Delta H_f^\circ(\text{O}_2)\right]$$
+    $$
+    \begin{aligned}
+    \Delta H_r^\circ &= \left[\Delta H_f^\circ(\text{CO}_2) + 2\Delta H_f^\circ(\text{H}_2\text{O})\right] \\[8pt]
+    &\quad - \left[\Delta H_f^\circ(\text{CH}_4) + 2\Delta H_f^\circ(\text{O}_2)\right]
+    \end{aligned}
+    $$
 
-    $$= \left[-393.5 + 2\times(-241.8)\right] - \left[-74.8 + 0\right] = -877.1 + 74.8 = -802.3\ \text{kJ/mol}$$
+    $$
+    \begin{aligned}
+    &= \left[-393.5 + 2\times(-241.8)\right] - \left[-74.8 + 0\right] \\[8pt]
+    &= -877.1 + 74.8 \\[8pt]
+    &= -802.3\ \text{kJ/mol}
+    \end{aligned}
+    $$
 
     **要点**：$\Delta H_r^\circ < 0$，反应放热 $802.3\,\text{kJ/mol}$（这是甲烷的低位发热量，水以气态计）。生成焓法本质就是盖斯定律的应用。
 
