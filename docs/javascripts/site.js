@@ -68,4 +68,88 @@
   update();
 })();
 
+// 讲解视频按清晰度排了几个来源：R2 上的 4K、R2 上的 1080p、本站自带的 1080p。
+// 浏览器只在开头打不开时会自己换来源，这里补上三种情况：设备放 4K 吃力、播到一半出错、长时间收不到数据。
+(function () {
+  document.querySelectorAll(".md-content video").forEach((video) => {
+    const sources = [...video.querySelectorAll("source")];
+    if (sources.length < 2) return;
+    const urls = sources.map((source) => source.src);
+    const last = urls.length - 1;
+    const current = () => Math.max(urls.indexOf(video.currentSrc), 0);
+    let timer;
+    let last4k = null;
+    let slow = 0;
+
+    const switchTo = (index) => {
+      const time = video.currentTime;
+      const playing = !video.paused;
+      clearTimeout(timer);
+      video.addEventListener(
+        "loadedmetadata",
+        () => {
+          if (time) video.currentTime = time;
+          if (playing) video.play().catch(() => {});
+        },
+        { once: true }
+      );
+      video.src = urls[index];
+      video.load();
+    };
+
+    video.addEventListener("error", () => {
+      if (video.error && current() < last) switchTo(current() + 1);
+    });
+
+    // 15 秒一点数据都没收到才算断线，网速慢不换
+    const buffered = () => {
+      let total = 0;
+      for (let i = 0; i < video.buffered.length; i++) total += video.buffered.end(i) - video.buffered.start(i);
+      return total;
+    };
+    const watch = () => {
+      clearTimeout(timer);
+      const before = buffered();
+      timer = setTimeout(() => {
+        if (video.paused || video.readyState > 2 || current() === last) return;
+        if (buffered() > before) watch();
+        else switchTo(last);
+      }, 15000);
+    };
+    video.addEventListener("play", watch);
+    video.addEventListener("waiting", watch);
+    ["playing", "pause"].forEach((name) => video.addEventListener(name, () => clearTimeout(timer)));
+
+    // 手机没有硬件解码时放 4K 会卡、会发烫，直接用 1080p；电脑先放 4K，掉帧多了再换
+    const best = sources[0].type;
+    if (!best.includes("av01")) return;
+    const drops = setInterval(() => {
+      if (current() !== 0) return clearInterval(drops);
+      if (video.paused || document.hidden || video.readyState < 3) {
+        last4k = null;
+        return;
+      }
+      const now = video.getVideoPlaybackQuality();
+      if (last4k) {
+        const total = now.totalVideoFrames - last4k.totalVideoFrames;
+        const lost = now.droppedVideoFrames - last4k.droppedVideoFrames;
+        slow = total > 60 && lost / total > 0.2 ? slow + 1 : 0;
+        if (slow === 2) switchTo(1);
+      }
+      last4k = now;
+    }, 4000);
+
+    if (!navigator.mediaCapabilities || !matchMedia("(pointer: coarse)").matches) return;
+    navigator.mediaCapabilities
+      .decodingInfo({
+        type: "file",
+        video: { contentType: best, width: 3840, height: 2160, bitrate: 2500000, framerate: 60 },
+      })
+      .then((info) => {
+        if (!(info.supported && info.smooth && info.powerEfficient) && current() === 0) switchTo(1);
+      })
+      .catch(() => {});
+  });
+})();
+
 console.log("%c流离之人，追逐幻影。%c\nψ = U (r − a²/r) sin θ", "color:#b5331f;font-size:14px", "color:#565b66");

@@ -1,5 +1,20 @@
 # Maintenance Log
 
+## 2026-12-24 — 甲Ⅱ六个视频换成 4K 版，视频改放 Cloudflare R2
+
+Scope: `docs/major/foundation/fluid-mechanics-2/`（`index.md`、`videos/`、封面）、`docs/javascripts/site.js`、`CLAUDE.md`、`notes-guide.md`。
+
+Changed:
+- 六个视频重新渲染：背景流场的粒子减到原来的三分之一，内容、配音、时长不变。
+- 每个视频有三个来源：R2 上的 4K AV1、R2 上的 1080p H.264、站内 `videos/` 的 1080p 备用。浏览器从上往下选能播的。
+- `site.js` 加了自动切换：来源打不开就换下一个，15 秒没有数据就用站内备用；手机没有 AV1 硬件解码时用 1080p；电脑持续掉帧时降到 1080p，并接着原位置播放。
+
+Why: 旧的压缩版太糊；粒子太密，看着晕。
+
+Validation: 本地构建页面上六个视频都加载到 3840×2160，从中间播放 5 秒，掉帧为 0；手机宽度下用 1080p，页面无横向溢出。R2 上 12 个文件都能分段读取。之前测过：来源失效和中途出错都能切换。未测：微信内打开、没有 AV1 的旧 iPhone。
+
+已知问题：R2 用的是 `r2.dev` 临时网址，Cloudflare 会限速，访问量大时可能变慢，届时会落到站内备用版。以后有域名可以换掉，地址集中在讲义的六个 `<video>` 里。
+
 ## 2026-12-23 — 工程热力学长公式适配手机宽度
 
 Scope: `docs/major/foundation/thermodynamics/index.md`。

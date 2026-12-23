@@ -966,8 +966,10 @@ $$
 
 动画只拧一个旋钮：把背压从 700 kPa 一路降下去，看**壅塞、管内正激波、激波到出口、斜激波、设计工况、膨胀波**依次出现。数值和后面的例题一致。英文配音，配中英字幕，约 3 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/laval-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
-  <source src="videos/laval.mp4?v=20261223a" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/laval-video-poster.jpg?v=20261224a" style="width:100%;border-radius:8px">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/laval-4k.mp4?v=20261224a" type="video/mp4; codecs=av01.0.13M.10">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/laval-1080.mp4?v=20261224a" type="video/mp4">
+  <source src="videos/laval.mp4?v=20261224a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/laval.mp4">下载后观看</a>。
 </video>
 
@@ -1167,8 +1169,10 @@ $$
 
 动画把一个小十字放进流动里，看它**自己转不转**。绕圈的流动可以无旋，走直线的流动可以有旋；再用环量和斯托克斯定理解释自由涡为什么只有中心一点有旋。英文配音，配中英字幕，约 3 分钟。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/rotation-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
-  <source src="videos/rotation.mp4?v=20261223a" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/rotation-video-poster.jpg?v=20261224a" style="width:100%;border-radius:8px">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/rotation-4k.mp4?v=20261224a" type="video/mp4; codecs=av01.0.13M.10">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/rotation-1080.mp4?v=20261224a" type="video/mp4">
+  <source src="videos/rotation.mp4?v=20261224a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/rotation.mp4">下载后观看</a>。
 </video>
 
@@ -1387,8 +1391,10 @@ $$
 
 动画讲两个函数各自凭什么存在：$\varphi$ 靠**无旋**，$\psi$ 靠**不可压、二维**；再看流网为什么处处垂直，最后走一遍已知 $u,v$ 求 $\psi$ 的考题。英文配音，配中英字幕，约 2 分 50 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/potential-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
-  <source src="videos/potential.mp4?v=20261223a" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/potential-video-poster.jpg?v=20261224a" style="width:100%;border-radius:8px">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/potential-4k.mp4?v=20261224a" type="video/mp4; codecs=av01.0.13M.10">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/potential-1080.mp4?v=20261224a" type="video/mp4">
+  <source src="videos/potential.mp4?v=20261224a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/potential.mp4">下载后观看</a>。
 </video>
 
@@ -1532,8 +1538,10 @@ $$
 
 动画从一脚香蕉球讲起：源和汇怎样靠拢成**偶极流**，偶极流加均匀流为什么正好是**绕圆柱**，再加一个环量，升力 $\rho V_\infty\Gamma$ 就出来了。后面的绕圆柱、有环量绕流两节也用得上。英文配音，配中英字幕，约 5 分 50 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/doublet-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
-  <source src="videos/doublet.mp4?v=20261223a" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/doublet-video-poster.jpg?v=20261224a" style="width:100%;border-radius:8px">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/doublet-4k.mp4?v=20261224a" type="video/mp4; codecs=av01.0.13M.10">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/doublet-1080.mp4?v=20261224a" type="video/mp4">
+  <source src="videos/doublet.mp4?v=20261224a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/doublet.mp4">下载后观看</a>。
 </video>
 
@@ -1887,8 +1895,10 @@ $$
 
 这一个不为考试，是想**谢谢写出这行方程的人**：从欧拉、纳维、圣维南、斯托克斯，讲到勒雷和拉德任斯卡娅，再到 2026 年 OpenAI 公布的解。最后一部分的进展截至 2026 年 12 月，还在核验中。英文配音，配中英字幕，约 6 分 10 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/navier-stokes-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
-  <source src="videos/navier-stokes.mp4?v=20261223a" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/navier-stokes-video-poster.jpg?v=20261224a" style="width:100%;border-radius:8px">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/navier-stokes-4k.mp4?v=20261224a" type="video/mp4; codecs=av01.0.13M.10">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/navier-stokes-1080.mp4?v=20261224a" type="video/mp4">
+  <source src="videos/navier-stokes.mp4?v=20261224a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/navier-stokes.mp4">下载后观看</a>。
 </video>
 
@@ -2106,8 +2116,10 @@ $$
 
 动画把三种厚度画成看得见的面积：$\delta$ 是人为划的边，$\delta^*$ 数**少掉的流量**，$\delta^{**}$ 数**少掉的动量**。再用一个控制体推出动量积分方程，并完整算一遍二次速度分布。英文配音，配中英字幕，约 4 分 30 秒。配音由开源模型 Fish Audio S2 Pro 生成。
 
-<video controls preload="metadata" playsinline poster="imgs/thickness-video-poster.jpg?v=20261223a" style="width:100%;border-radius:8px">
-  <source src="videos/thickness.mp4?v=20261223a" type="video/mp4">
+<video controls preload="metadata" playsinline poster="imgs/thickness-video-poster.jpg?v=20261224a" style="width:100%;border-radius:8px">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/thickness-4k.mp4?v=20261224a" type="video/mp4; codecs=av01.0.13M.10">
+  <source src="https://pub-f1a4dac8e53046978700056c724cb8b7.r2.dev/fluid-mechanics-2/thickness-1080.mp4?v=20261224a" type="video/mp4">
+  <source src="videos/thickness.mp4?v=20261224a" type="video/mp4">
   你的浏览器不支持视频播放，可以<a href="videos/thickness.mp4">下载后观看</a>。
 </video>
 

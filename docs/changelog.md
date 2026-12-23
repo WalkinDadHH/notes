@@ -6,6 +6,7 @@
 
 ## 2026
 
+- `12-24` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)的六段动画换成了 4K 版，之前压得太糊了。背景里的粒子也减了，看着不那么晕。手机放不动 4K 会自动换成 1080p。[工程热力学](major/foundation/thermodynamics/index.md)里手机上放不下的长公式也拆成了几行。
 - `12-23` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)把每个公式的来历补上了。第零章多了一张[总表](major/foundation/fluid-mechanics-2/index.md#first-principles)，整门课就靠五条规则，忘了公式可以从那里推回来。另外修了一个老毛病：以前全站的公式有时会缩得很小，手机上看着费劲，现在和正文一样大了。
 - `12-23` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)加了六段动画。五段讲考点：[偶极流和香蕉球](major/foundation/fluid-mechanics-2/index.md#doublet)、[三种厚度](major/foundation/fluid-mechanics-2/index.md#thickness)、[拉瓦尔喷管](major/foundation/fluid-mechanics-2/index.md#nozzle-off)、[有旋无旋](major/foundation/fluid-mechanics-2/index.md#rotational)、[流函数和势函数](major/foundation/fluid-mechanics-2/index.md#phi-psi)。最后一段[讲 N-S 方程的历史](major/foundation/fluid-mechanics-2/index.md#ns)，基本不考，是我自己想做的，想谢谢写出这行方程的人。
 - `12-22` [传热学](major/foundation/heat-transfer/index.md)也改成了没听过课能从头看的写法。[制冷原理](major/foundation/refrigeration/index.md)、[自动控制理论](major/foundation/automatic-control/index.md)和传热学的插图全部重画，设备画成了实物的样子，不再是一堆方框。
