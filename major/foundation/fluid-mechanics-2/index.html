@@ -4105,8 +4105,13 @@
 </tr>
 <tr>
 <td><strong>必须会推</strong></td>
-<td><a href="#sound">声速</a>、<a href="#basic-eq">能量方程</a>、<a href="#isentropic"><span class="arithmatex">\(T_0/T\)</span> 与马赫数</a>、<a href="#area">截面积与速度</a></td>
+<td><a href="#basic-eq">连续性方程的微分形式</a>、<a href="#sound">声速</a>、<a href="#basic-eq">能量方程</a>、<a href="#isentropic"><span class="arithmatex">\(T_0/T\)</span> 与马赫数</a>、<a href="#area">截面积与速度</a></td>
 <td>白纸推导，写清假设</td>
+</tr>
+<tr>
+<td><strong>背下来</strong></td>
+<td>牛顿内摩擦定律 <span class="arithmatex">\(\tau=\mu\,\mathrm du/\mathrm dy\)</span> 的<a href="#constitutive">适用范围</a></td>
+<td>只用于平面平行的层流，一般流动要用广义形式</td>
 </tr>
 <tr>
 <td><strong>背下来</strong></td>
@@ -6742,7 +6747,7 @@ u=\frac{G}{4\mu}(R^2-r^2),\qquad Q=\frac{\pi R^4}{8\mu}G
 </tr>
 </tbody>
 </table>
-<p>圆管层流的沿程阻力系数 <span class="arithmatex">\(\lambda=64/\mathrm{Re}\)</span>，压降与速度的<strong>一次方</strong>成正比；湍流时是 <strong>1.75 到 2 次方</strong>。所以算阻力之前，总要先用雷诺数判断是层流还是湍流。</p>
+<p>圆管层流的沿程阻力系数 <span class="arithmatex">\(\lambda=64/\mathrm{Re}\)</span>，光滑管湍流用布拉修斯公式 <span class="arithmatex">\(\lambda=0.3164/\mathrm{Re}^{0.25}\)</span>（<span class="arithmatex">\(\mathrm{Re}&lt;10^5\)</span>）。层流压降与速度的<strong>一次方</strong>成正比；湍流时是 <strong>1.75 到 2 次方</strong>。所以算阻力之前，总要先用雷诺数判断是层流还是湍流。</p>
 <h4 id="_7">斜面上的液膜（课上重点例题）<a class="headerlink" href="#_7" title="Permanent link">¶</a></h4>
 <p>厚度为 <span class="arithmatex">\(h\)</span> 的液膜在重力作用下沿倾角 <span class="arithmatex">\(\theta\)</span> 的斜面定常流下，液面与空气接触，忽略空气摩擦。求速度和压强分布。</p>
 <p>取 <span class="arithmatex">\(x\)</span> 沿斜面向下，<span class="arithmatex">\(y\)</span> 垂直斜面向上，则 <span class="arithmatex">\(f_x=g\sin\theta\)</span>，<span class="arithmatex">\(f_y=-g\cos\theta\)</span>。液面处处是大气压，所以 <span class="arithmatex">\(\partial p/\partial x=0\)</span>。N-S 方程化简为</p>
@@ -7129,7 +7134,7 @@ F_D=0.0021\times\frac12\times1.2\times100\times0.6\times1=0.0756\ \mathrm N
 <div class="arithmatex">\[
 \boxed{\delta=\frac{4.64\,x}{\sqrt{\mathrm{Re}_x}}},\qquad \tau_w=0.323\frac{\rho U^2}{\sqrt{\mathrm{Re}_x}},\qquad C_D=\frac{1.292}{\sqrt{\mathrm{Re}_L}}
 \]</div>
-<p>这是近似解，布拉修斯的 5.0、0.332、1.328 是精确解，相差 3% 到 7%。答题时用哪套都可以，写明是近似解还是精确解，不要混着用。</p>
+<p>这是近似解，布拉修斯的 5.0、0.332、1.328 是精确解，相差 3% 到 7%。题目指定了方法就按题目来；没指定时，写明用的是近似解还是精确解，不要混着用。</p>
 <p>换成别的速度分布，照这四步做就行（<a href="#past-calc">往年考过二次分布</a>）：</p>
 <table>
 <thead>
