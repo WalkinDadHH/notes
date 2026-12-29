@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-30 — 甲Ⅱ按 12 月 29 日复习课和提纲 2 更新
+
+Scope: `docs/major/foundation/fluid-mechanics-2/index.md`、更新记录。
+
+Changed:
+- 考前部分新增“12 月 29 日复习课说了什么”：题型、点名内容、不考内容；老师划的重点表同步更新，开尔文定理改标必考。
+- 新增“提纲 2 的例题与补充”一节：七道例题重写解答、和课堂讲义不同的记号与系数对照、面积比公式；指出提纲 2 里三处笔误。
+- 新增辨析 8 道、四选一 8 道；补起动涡、圆管层流对照、喷管设计与校核、混合边界层合成公式。
+
+Why: 最后一次复习课给了新的题型信息和重点，提纲 2 有几处系数、正负号和讲义不同，不说明容易混用。
+
+Validation: 提纲 2 的例题数值用 Python 全部重算；逐字稿全文通读。构建后无残留 `$`，锚点全部有效；390 px、展开全部折叠框，块级公式无一超宽，页面无横向溢出，MathJax 无报错。逐字稿、提纲原件只放在本地 `references/`，未提交。
+
 ## 2026-12-24 — 甲Ⅱ六个视频换成 4K 版，视频改放 Cloudflare R2
 
 Scope: `docs/major/foundation/fluid-mechanics-2/`（`index.md`、`videos/`、封面）、`docs/javascripts/site.js`、`CLAUDE.md`、`notes-guide.md`。
