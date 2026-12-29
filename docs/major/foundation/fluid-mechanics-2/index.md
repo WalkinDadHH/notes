@@ -1249,7 +1249,7 @@ $\boldsymbol\omega$ 是一个点上的性质。要说清**一片区域**转得�
 - **涡量** $\boldsymbol\Omega=\nabla\times\boldsymbol V=2\boldsymbol\omega$；**旋涡强度**（加起来）：$I=\displaystyle\iint_A\boldsymbol\Omega\cdot\boldsymbol n\,\mathrm dA$，也叫涡通量。
 
 !!! key-point "斯托克斯定理"
-    沿封闭曲线的速度环量，等于穿过它所围面积的旋涡强度：
+    沿封闭曲线 $L$ 的速度环量，等于它所包围的**单连通区域** $A$ 上的旋涡强度。这句话要能默写：
 
     $$
     \Gamma=\oint_L\boldsymbol V\cdot\mathrm d\boldsymbol s=\iint_A(\nabla\times\boldsymbol V)\cdot\boldsymbol n\,\mathrm dA=I
