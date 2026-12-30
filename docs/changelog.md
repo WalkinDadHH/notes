@@ -6,6 +6,7 @@
 
 ## 2026
 
+- `12-29` 传热学期末题型按助教在群里发的更新了：填空 10–12 道、每道 2 分
 - `12-30` 更正：[工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)没有填空题，之前题型写错了，已经改过来。
 - `12-30` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)重新排了一遍[复习重点](major/foundation/fluid-mechanics-2/index.md#review-class)，按优先级往下做就行。加了七道[综合例题](major/foundation/fluid-mechanics-2/index.md#outline2)，还有[辨析题和选择题](major/foundation/fluid-mechanics-2/index.md#drill-1229)。
 - `12-24` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)的六段动画换成了 4K 版，之前压得太糊了。背景里的粒子也减了，看着不那么晕。手机放不动 4K 会自动换成 1080p。[工程热力学](major/foundation/thermodynamics/index.md)里手机上放不下的长公式也拆成了几行。

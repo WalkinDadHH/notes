@@ -1,5 +1,17 @@
 # Maintenance Log
 
+## 2026-12-29 — 传热学（甲）讲义：按课程群通知更新期末题型
+
+Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
+
+Changed:
+- “课程信息”和“题型与复习策略”表里的题型改成助教 12-29 在课程群里发的版本：填空 10–12 道、每道 2 分；简答 8 道、每道 5 分；计算 3 道。
+- 群里没说计算题分值，保留“往年共 36 分”作参考；填空注明往年是 12 题 24 空、每空 1 分。
+
+Why: 所有者转来课程群通知，原来写的填空题数和计分方式与通知不一致。
+
+Validation: `./scripts/validate-mkdocs.sh` 构建通过；推送后核对 Actions 运行和线上页面。
+
 ## 2026-12-30 — 甲Ⅱ更正题型说明
 
 Scope: `docs/major/foundation/fluid-mechanics-2/index.md`。
