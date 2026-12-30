@@ -1,5 +1,18 @@
 # Maintenance Log
 
+## 2026-12-29 — 传热学（甲）讲义：按新题型调整复习策略表
+
+Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`
+
+Changed:
+- “题型与复习策略”表按课程群通知重排：按分值从高到低排成简答、计算、填空，新增“约占”一列。计算题分值群里没给，按总分 100 推算为 36–40 分，表前注明是推算。
+- 各题型的准备方法补了与新分值相关的要点：简答先背高频清单，计算按步骤给分，填空每题 2 分、可能有两个空。
+- 表下加一句时间不够时的复习顺序。
+
+Why: 填空从每空 1 分改为每题 2 分、题量变为 10–12，所有者要求复习策略跟着调整。
+
+Validation: `./scripts/validate-mkdocs.sh` 构建通过；推送后核对线上页面。
+
 ## 2026-12-30 — 自控讲义重排复习重点，补全第九章
 
 Scope: `docs/major/foundation/automatic-control/`、`scripts/figures/automatic_control.py`、`docs/changelog.md`

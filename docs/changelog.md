@@ -6,6 +6,7 @@
 
 ## 2026
 
+- `12-29` 传热学复习策略表按新题型重排了，按分值先简答、再计算、最后填空
 - `12-30` [自动控制理论](major/foundation/automatic-control/index.md)重新排了[复习重点](major/foundation/automatic-control/index.md#scope)，按优先级往下做就行。[第九章](major/foundation/automatic-control/index.md#ch9)写完了，作业四类题都有解答。前六章补了不少“这个量变大会怎样”的定性内容，每章末尾也加了对应的小题。
 - `12-29` 传热学期末题型按助教在群里发的更新了：填空 10–12 道、每道 2 分
 - `12-30` 更正：[工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)没有填空题，之前题型写错了，已经改过来。
