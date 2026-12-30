@@ -521,6 +521,60 @@ def fig_compensation():
     save(fig, out("06-compensation.svg"))
 
 
+def fig_add():
+    """同一对开环极点，加零点或加极点以后根轨迹怎么变。"""
+    Ks = np.concatenate([[0], np.logspace(-3, 3, 6000)])
+    cases = [("原系统", [], [0, -2], BLUE), ("加零点 −4", [-4], [0, -2], GREEN), ("加极点 −4", [], [0, -2, -4], RED)]
+    fig, axs = plt.subplots(1, 3, figsize=(W, 3.9), sharey=True, gridspec_kw={"wspace": 0.08})
+    for ax, (name, zs, ps, c) in zip(axs, cases):
+        num, den = np.poly(zs), np.poly(ps)
+        R = track_roots(lambda K: np.polyadd(den, K * np.atleast_1d(num)), Ks)
+        ax.axvspan(0, 2.5, color=RED_FILL, lw=0, zorder=0)
+        ax.axhline(0, color=MUTED, lw=0.8, zorder=1)
+        ax.axvline(0, color=INK, lw=1, zorder=1)
+        for k in range(R.shape[1]):
+            re, im = R[:, k].real, R[:, k].imag
+            ax.plot(re, im, color=c, lw=2.3)
+            hit = np.where(np.abs(im) > 1.9)[0]
+            if len(hit):
+                mid_arrow(ax, re, im, hit[0], color=c, ms=15)
+        ax.plot(ps, [0] * len(ps), "x", color=INK, ms=9, mew=2.2, zorder=5, ls="none")
+        if zs:
+            ax.plot(zs, [0], "o", mfc="white", mec=INK, ms=8, mew=1.8, zorder=5)
+        ax.set_title(name, fontsize=13, color=c)
+        ax.set(xlim=(-8, 2.5), ylim=(-5, 5), xlabel=r"$\mathrm{Re}\,s$")
+        ax.set_xticks([-8, -4, 0], labels=["−8", "−4", "0"])
+        ax.set_yticks([-4, 0, 4], labels=["−4", "0", "4"])
+        ax.set_aspect("equal")
+    axs[0].set_ylabel(r"$\mathrm{Im}\,s$")
+    save(fig, out("04-add.svg"))
+
+
+def fig_laglead():
+    """滞后-超前网络：低频滞后，中频超前。"""
+    w = np.logspace(-3, 3.3, 1200)
+    s = 1j * w
+    H = (1 + s / 0.5) * (1 + s / 5) / ((1 + s / 0.05) * (1 + s / 50))
+    L, p = 20 * np.log10(np.abs(H)), np.degrees(np.angle(H))
+    w1 = np.sqrt(0.05 * 50)
+    fig, am, ap = bode_axes(5.6, (1, 1))
+    for a, y in ((am, L), (ap, p)):
+        a.axvspan(1e-3, w1, color=RED_FILL, lw=0, zorder=0)
+        a.axvspan(w1, 2e3, color=GREEN_FILL, lw=0, zorder=0)
+        a.axhline(0, color=INK, lw=1)
+        a.plot(w, y, color=BLUE, lw=2.4)
+    am.text(0.0016, -17, "滞后部分", color=RED, fontsize=12.5, va="center")
+    am.text(900, -17, "超前部分", color=GREEN, fontsize=12.5, va="center", ha="right")
+    ap.plot(w1, 0, "o", color=INK, ms=6, zorder=5)
+    ap.annotate("相角由负变正", (w1, 0), (0.02, 38), fontsize=11.5, ha="center", va="center",
+                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.9))
+    am.set_ylim(-25, 6)
+    am.set_yticks([-20, -10, 0], labels=["−20", "−10", "0"])
+    ap.set(ylim=(-70, 70), xlim=(1e-3, 2e3))
+    ap.set_yticks([-60, -30, 0, 30, 60], labels=["−60", "−30", "0", "30", "60"])
+    save(fig, out("06-laglead.svg"))
+
+
 if __name__ == "__main__":
     fig_poles()
     fig_feedback()
@@ -534,3 +588,5 @@ if __name__ == "__main__":
     fig_nyquist()
     fig_margins()
     fig_compensation()
+    fig_add()
+    fig_laglead()

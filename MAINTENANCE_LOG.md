@@ -1,5 +1,19 @@
 # Maintenance Log
 
+## 2026-12-30 — 自控讲义重排复习重点，补全第九章
+
+Scope: `docs/major/foundation/automatic-control/`、`scripts/figures/automatic_control.py`、`docs/changelog.md`
+
+Changed:
+- 考试范围改成优先级表，只列题目和掌握程度，措辞从简；更新考试形式和第九章任课教师。
+- 第九章由存根写成完整一章：标准型、状态方程的解、能控能观、李雅普诺夫、状态反馈与观测器，作业四类题带解答。
+- 第一至六章补定性内容：传递函数三种写法、赫尔维茨判据、减小稳态误差的办法、极点位置与性能、低频段三特征、增益变化的影响、滞后-超前校正等；检验题相应增加。
+- 新增图 4-2（附加零极点）、图 6-2（滞后-超前网络）。
+
+Why: 考前整理，补齐缺的章节和定性题。
+
+Validation: 第九章例题数值用 Python 重算；构建后无残留 `$`，锚点有效无重复；390 px 下块级公式无一超宽，页面无横向溢出。
+
 ## 2026-12-29 — 传热学（甲）讲义：按课程群通知更新期末题型
 
 Scope: `docs/major/foundation/heat-transfer/index.md`、`docs/changelog.md`

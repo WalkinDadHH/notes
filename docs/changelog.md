@@ -6,6 +6,7 @@
 
 ## 2026
 
+- `12-30` [自动控制理论](major/foundation/automatic-control/index.md)重新排了[复习重点](major/foundation/automatic-control/index.md#scope)，按优先级往下做就行。[第九章](major/foundation/automatic-control/index.md#ch9)写完了，作业四类题都有解答。前六章补了不少“这个量变大会怎样”的定性内容，每章末尾也加了对应的小题。
 - `12-29` 传热学期末题型按助教在群里发的更新了：填空 10–12 道、每道 2 分
 - `12-30` 更正：[工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)没有填空题，之前题型写错了，已经改过来。
 - `12-30` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)重新排了一遍[复习重点](major/foundation/fluid-mechanics-2/index.md#review-class)，按优先级往下做就行。加了七道[综合例题](major/foundation/fluid-mechanics-2/index.md#outline2)，还有[辨析题和选择题](major/foundation/fluid-mechanics-2/index.md#drill-1229)。
