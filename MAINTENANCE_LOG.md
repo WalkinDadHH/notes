@@ -1,5 +1,17 @@
 # Maintenance Log
 
+## 2026-12-30 — 甲Ⅱ更正题型说明
+
+Scope: `docs/major/foundation/fluid-mechanics-2/index.md`。
+
+Changed:
+- 题型改为选择、辨析、问答、证明、计算，删掉误写的填空；简算和综合合并成计算。
+- 原来的“填空 10 题”保留，改名为概念自测，注明考试没有这个题型。
+
+Why: 对照两年回忆卷，甲Ⅱ没有填空题，之前写错了。
+
+Validation: 构建通过，无残留 `$`，锚点有效。
+
 ## 2026-12-30 — 甲Ⅱ重排复习重点，新增综合例题
 
 Scope: `docs/major/foundation/fluid-mechanics-2/index.md`、更新记录。

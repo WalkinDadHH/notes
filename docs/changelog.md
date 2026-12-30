@@ -6,6 +6,7 @@
 
 ## 2026
 
+- `12-30` 更正：[工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)没有填空题，之前题型写错了，已经改过来。
 - `12-30` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)重新排了一遍[复习重点](major/foundation/fluid-mechanics-2/index.md#review-class)，按优先级往下做就行。加了七道[综合例题](major/foundation/fluid-mechanics-2/index.md#outline2)，还有[辨析题和选择题](major/foundation/fluid-mechanics-2/index.md#drill-1229)。
 - `12-24` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)的六段动画换成了 4K 版，之前压得太糊了。背景里的粒子也减了，看着不那么晕。手机放不动 4K 会自动换成 1080p。[工程热力学](major/foundation/thermodynamics/index.md)里手机上放不下的长公式也拆成了几行。
 - `12-23` [工程流体力学（甲）Ⅱ](major/foundation/fluid-mechanics-2/index.md)把每个公式的来历补上了。第零章多了一张[总表](major/foundation/fluid-mechanics-2/index.md#first-principles)，整门课就靠五条规则，忘了公式可以从那里推回来。另外修了一个老毛病：以前全站的公式有时会缩得很小，手机上看着费劲，现在和正文一样大了。
