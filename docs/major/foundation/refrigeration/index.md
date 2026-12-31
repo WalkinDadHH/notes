@@ -2446,6 +2446,6 @@ $$\dot Q_c=\alpha IT_c-\frac{1}{2}I^2R-K(T_h-T_c).$$
 
 ## 资料说明 { #sources }
 
-本届内容据 9 月 14 日至 12 月 14 日的正课投屏、包士然老师第一章三份课件和相应课堂讲解整理。参考《Principle of Refrigeration》复习笔记及配套问答，教材例 3-2 用题附表值。三份回忆帖提供题型和部分条件。讨论课、实验和讲座内容按小节注明用途，不据此推定本届题目。
+本届内容据 9 月 14 日至 12 月 14 日的正课投屏、第一章三份课件和相应课堂讲解整理。参考《Principle of Refrigeration》复习笔记及配套问答，教材例 3-2 用题附表值。三份回忆帖提供题型和部分条件。讨论课、实验和讲座内容按小节注明用途，不据此推定本届题目。
 
 [3.8 节](#r22)的 R22 底图和两张压焓图由物性表绘出，热泵水路图单独绘制。其余插图由仓库里的 `scripts/figures/refrigeration.py` 生成：压焓图、温熵图、相图按 CoolProp 物性真实计算，系统原理图只表示设备、流向和点号，点号随题目而定。补算采用 CoolProp 8.1.0 的 [R22](https://coolprop.org/fluid_properties/fluids/R22.html)、[R134a](https://coolprop.org/fluid_properties/fluids/R134a.html)、[R744](https://coolprop.org/fluid_properties/fluids/CarbonDioxide.html)、R32 和 R410A 物性。不同表的焓基准可能不同，同一工质的焓差要在同一基准下求。
